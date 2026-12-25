@@ -1,0 +1,4051 @@
+{
+  "schema": 1,
+  "revision": "2026-12-15.1",
+  "rules": [
+    {
+      "match": "^(?:.*)(?:-discount)?$",
+      "zcodeMatch": ".*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": false,
+      "tools": true
+    },
+    {
+      "match": "^(?:glm-5)(?:-discount)?$",
+      "zcodeMatch": ".*glm-5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 64000,
+      "vision": false
+    },
+    {
+      "match": "^(?:GLM-5\\.2)(?:-discount)?$",
+      "zcodeMatch": ".*GLM-5\\.2.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": false
+    },
+    {
+      "match": "^(?:GLM-5-Turbo)(?:-discount)?$",
+      "zcodeMatch": ".*GLM-5-Turbo.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 64000,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-5\\.3)(?:-discount)?$",
+      "zcodeMatch": ".*glm-5\\.3.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-5\\.3-flash)(?:-discount)?$",
+      "zcodeMatch": ".*glm-5\\.3-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-5\\.1)(?:-discount)?$",
+      "zcodeMatch": ".*glm-5\\.1.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 64000,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-5\\.1-highspeed)(?:-discount)?$",
+      "zcodeMatch": ".*glm-5\\.1-highspeed.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 64000,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-5v-turbo)(?:-discount)?$",
+      "zcodeMatch": ".*glm-5v-turbo.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-4\\.7)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.7.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4\\.7-flash)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.7-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4\\.7-flashx)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.7-flashx.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4\\.6)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.6.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4\\.5)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 98304,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4\\.5-air)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.5-air.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 98304,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4\\.6v)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.6v.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 32768,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-4\\.6v-flash)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.6v-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 32768,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-4\\.6v-flashx)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.6v-flashx.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 32768,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-4\\.1v-thinking-flash)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.1v-thinking-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 65536,
+      "maxOutput": 32768,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-4\\.1v-thinking-flashx)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4\\.1v-thinking-flashx.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 65536,
+      "maxOutput": 32768,
+      "vision": true
+    },
+    {
+      "match": "^(?:glm-4-flashx-250414)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4-flashx-250414.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 16384,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4-flash-250414)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4-flash-250414.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 16384,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-4v-flash)(?:-discount)?$",
+      "zcodeMatch": ".*glm-4v-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 16384,
+      "maxOutput": 1024,
+      "vision": true
+    },
+    {
+      "match": "^(?:codegeex-4)(?:-discount)?$",
+      "zcodeMatch": ".*codegeex-4.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 32768,
+      "vision": false
+    },
+    {
+      "match": "^(?:charglm-4)(?:-discount)?$",
+      "zcodeMatch": ".*charglm-4.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 8192,
+      "maxOutput": 4096,
+      "vision": false
+    },
+    {
+      "match": "^(?:emohaa)(?:-discount)?$",
+      "zcodeMatch": ".*emohaa.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 8192,
+      "maxOutput": 4096,
+      "vision": false
+    },
+    {
+      "match": "^(?:gpt-5\\.6)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-5\\.6.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "vision": true
+    },
+    {
+      "match": "^(?:gpt-5\\.3-codex)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-5\\.3-codex.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 400000,
+      "vision": true
+    },
+    {
+      "match": "^(?:gpt-6-astra)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-6-astra.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "vision": true,
+      "tools": true,
+      "maxOutput": 128000,
+      "note": "Efforts: Responses rejected an invalid word with the same list as gpt-6.1-sol. Max output 128000 from x6 and models.dev. A 16x16 PNG gave wrong colours; a 256x256 red PNG answered red on Responses. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:gpt-5\\.4)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-5\\.4.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 1050000,
+      "vision": true
+    },
+    {
+      "match": "^(?:gpt-5\\.4-pro)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-5\\.4-pro.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 1050000,
+      "vision": true
+    },
+    {
+      "match": "^(?:gpt-5\\.4-mini)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-5\\.4-mini.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 400000,
+      "vision": true
+    },
+    {
+      "match": "^(?:gpt-5\\.4-nano)(?:-discount)?$",
+      "zcodeMatch": ".*gpt-5\\.4-nano.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 400000,
+      "vision": true
+    },
+    {
+      "match": "^(?:claude-(?:fable|opus|sonnet)-5)(?:-discount)?$",
+      "zcodeMatch": ".*claude-(?:fable|opus|sonnet)-5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "vision": true
+    },
+    {
+      "match": "^(?:claude-haiku-4[.-]5)(?:-discount)?$",
+      "zcodeMatch": ".*claude-haiku-4[.-]5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 200000,
+      "maxOutput": 64000,
+      "vision": true
+    },
+    {
+      "match": "^(?:claude-(?:fable|mythos)-5[.-]1)(?:-discount)?$",
+      "zcodeMatch": ".*claude-(?:fable|mythos)-5[.-]1.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "vision": true
+    },
+    {
+      "match": "^(?:grok-4\\.6)(?:-discount)?$",
+      "zcodeMatch": ".*grok-4\\.6.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 500000,
+      "vision": true
+    },
+    {
+      "match": "^(?:grok-build-0\\.1)(?:-discount)?$",
+      "zcodeMatch": ".*grok-build-0\\.1.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 256000,
+      "vision": true
+    },
+    {
+      "match": "^(?:grok-4\\.3)(?:-discount)?$",
+      "zcodeMatch": ".*grok-4\\.3.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "vision": true
+    },
+    {
+      "match": "^(?:kimi-k3)(?:-discount)?$",
+      "zcodeMatch": ".*kimi-k3.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:k3)(?:-discount)?$",
+      "zcodeMatch": ".*k3.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:k3-256k)(?:-discount)?$",
+      "zcodeMatch": ".*k3-256k.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 262144,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:kimi-k2\\.7-code)(?:-discount)?$",
+      "zcodeMatch": ".*kimi-k2\\.7-code.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 98304,
+      "vision": true
+    },
+    {
+      "match": "^(?:kimi-k2\\.6)(?:-discount)?$",
+      "zcodeMatch": ".*kimi-k2\\.6.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 98304,
+      "vision": true
+    },
+    {
+      "match": "^(?:kimi-k2\\.5)(?:-discount)?$",
+      "zcodeMatch": ".*kimi-k2\\.5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 98304,
+      "vision": true
+    },
+    {
+      "match": "^(?:moonshot-v1-8k)(?:-discount)?$",
+      "zcodeMatch": ".*moonshot-v1-8k.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 8192,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:moonshot-v1-32k)(?:-discount)?$",
+      "zcodeMatch": ".*moonshot-v1-32k.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 32768,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:moonshot-v1-128k)(?:-discount)?$",
+      "zcodeMatch": ".*moonshot-v1-128k.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:moonshot-v1-8k-vision-preview)(?:-discount)?$",
+      "zcodeMatch": ".*moonshot-v1-8k-vision-preview.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 8192,
+      "maxOutput": 32000,
+      "vision": true
+    },
+    {
+      "match": "^(?:moonshot-v1-32k-vision-preview)(?:-discount)?$",
+      "zcodeMatch": ".*moonshot-v1-32k-vision-preview.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 32768,
+      "maxOutput": 32000,
+      "vision": true
+    },
+    {
+      "match": "^(?:moonshot-v1-128k-vision-preview)(?:-discount)?$",
+      "zcodeMatch": ".*moonshot-v1-128k-vision-preview.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 131072,
+      "maxOutput": 32000,
+      "vision": true
+    },
+    {
+      "match": "^(?:MiniMax-M3)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M3.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 32000,
+      "vision": true
+    },
+    {
+      "match": "^(?:MiniMax-M2)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:MiniMax-M2\\.7)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2\\.7.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:MiniMax-M2\\.7-highspeed)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2\\.7-highspeed.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:MiniMax-M2\\.5)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2\\.5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:MiniMax-M2\\.5-highspeed)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2\\.5-highspeed.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:MiniMax-M2\\.1)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2\\.1.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:MiniMax-M2\\.1-highspeed)(?:-discount)?$",
+      "zcodeMatch": ".*MiniMax-M2\\.1-highspeed.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 204800,
+      "maxOutput": 32000,
+      "vision": false
+    },
+    {
+      "match": "^(?:deepseek-v4-flash)(?:-discount)?$",
+      "zcodeMatch": ".*deepseek-v4-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "maxOutput": 384000,
+      "vision": false
+    },
+    {
+      "match": "^(?:deepseek-v4-pro)(?:-discount)?$",
+      "zcodeMatch": ".*deepseek-v4-pro.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "maxOutput": 384000,
+      "vision": false
+    },
+    {
+      "match": "^(?:deepseek-flash)(?:-discount)?$",
+      "zcodeMatch": ".*deepseek-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "maxOutput": 384000,
+      "vision": true,
+      "tools": true,
+      "context": 1048576,
+      "note": "Context from x6 /v1/models and models.dev (agree). x6 serves it as deepseek-v4-1-flash (models.dev canonical id deepseek-v4.1-flash). Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:deepseek-v4[.-]1-flash)(?:-discount)?$",
+      "zcodeMatch": ".*deepseek-v4[.-]1-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "maxOutput": 384000,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.8-(?:max|flash))(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.8-(?:max|flash).*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.5-plus)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.5-plus.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.5-flash)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.5-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3-max)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3-max.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 65536,
+      "vision": false
+    },
+    {
+      "match": "^(?:qwen-plus)(?:-discount)?$",
+      "zcodeMatch": ".*qwen-plus.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 32768,
+      "vision": false
+    },
+    {
+      "match": "^(?:qwen-flash)(?:-discount)?$",
+      "zcodeMatch": ".*qwen-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 32768,
+      "vision": false
+    },
+    {
+      "match": "^(?:qwen3-vl-plus)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3-vl-plus.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 32768,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.7-max)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.7-max.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:qwen3\\.7-plus)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.7-plus.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.7-flash)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.7-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.6-plus)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.6-plus.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.6-flash)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.6-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.7-max-2026-06-08)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.7-max-2026-06-08.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.8-omni-flash)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.8-omni-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 65536,
+      "maxOutput": 16384,
+      "vision": true
+    },
+    {
+      "match": "^(?:mimo-v2\\.6-(?:pro|flash))(?:-discount)?$",
+      "zcodeMatch": ".*mimo-v2\\.6-(?:pro|flash).*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:mimo-v2\\.5)(?:-discount)?$",
+      "zcodeMatch": ".*mimo-v2\\.5.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:mimo-v2\\.5-pro)(?:-discount)?$",
+      "zcodeMatch": ".*mimo-v2\\.5-pro.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:mimo-v2-pro)(?:-discount)?$",
+      "zcodeMatch": ".*mimo-v2-pro.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:mimo-v2-omni)(?:-discount)?$",
+      "zcodeMatch": ".*mimo-v2-omni.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:mimo-v2-flash)(?:-discount)?$",
+      "zcodeMatch": ".*mimo-v2-flash.*",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 65536,
+      "vision": false
+    },
+    {
+      "match": "^(?:(?:ox-alpha|glm-x-preview-f|x-preview-f-free))(?:-discount)?$",
+      "zcodeMatch": ".*(?:ox-alpha|glm-x-preview-f|x-preview-f-free).*",
+      "layer": "modelApiRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ]
+    },
+    {
+      "match": "^(?:glm-5\\.3-flash)(?:-discount)?$",
+      "zcodeMatch": "glm-5\\.3-flash",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:glm-5\\.3)(?:-discount)?$",
+      "zcodeMatch": "glm-5\\.3",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": false,
+      "tools": true,
+      "note": "Image confirmed unsupported on x6 (400 'value range [text]'). Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:glm-5\\.2)(?:-discount)?$",
+      "zcodeMatch": "glm-5\\.2",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:glm-5\\.1)(?:-discount)?$",
+      "zcodeMatch": "glm-5\\.1",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "context": 202752,
+      "maxOutput": 32768,
+      "vision": false
+    },
+    {
+      "match": "^(?:kimi-k3)(?:-discount)?$",
+      "zcodeMatch": "kimi-k3",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "Image: messages answered red, chat returned 400 'invalid parameters' twice (x6 chat path), so prefer messages for images. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:kimi-k2\\.7-code)(?:-discount)?$",
+      "zcodeMatch": "kimi-k2\\.7-code",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "context": 262144,
+      "maxOutput": 262144,
+      "vision": true
+    },
+    {
+      "match": "^(?:kimi-k2\\.6)(?:-discount)?$",
+      "zcodeMatch": "kimi-k2\\.6",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "context": 262144,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:deepseek-v4\\.1-flash)(?:-discount)?$",
+      "zcodeMatch": "deepseek-v4\\.1-flash",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 384000,
+      "vision": true
+    },
+    {
+      "match": "^(?:deepseek-v4-pro)(?:-discount)?$",
+      "zcodeMatch": "deepseek-v4-pro",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 384000,
+      "vision": false,
+      "tools": true,
+      "note": "Efforts measured 2026-12-12: chat rejected an invalid word with 'must be one of: low, medium, high, xhigh, max'. Image confirmed unsupported (answered white / 'unable to determine'), matching models.dev text-only. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:deepseek-v4-flash)(?:-discount)?$",
+      "zcodeMatch": "deepseek-v4-flash",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 384000,
+      "vision": false
+    },
+    {
+      "match": "^(?:deepseek-v4-flash-vision-exp)(?:-discount)?$",
+      "zcodeMatch": "deepseek-v4-flash-vision-exp",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 384000,
+      "vision": true
+    },
+    {
+      "match": "^(?:mimo-v2\\.5)(?:-discount)?$",
+      "zcodeMatch": "mimo-v2\\.5",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": "openai-chat-completions",
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:mimo-v2\\.5-pro)(?:-discount)?$",
+      "zcodeMatch": "mimo-v2\\.5-pro",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models"
+      ],
+      "api": "openai-chat-completions",
+      "context": 1048576,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "x6 2026-12-12: image answered red on chat and messages, upstream reported mimo-v2.5-pro; x6 /v1/models lists image. Was false from ZCode. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:hy4-preview)(?:-discount)?$",
+      "zcodeMatch": "hy4-preview",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "none",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 64000,
+      "vision": false
+    },
+    {
+      "match": "^(?:hy3)(?:-discount)?$",
+      "zcodeMatch": "hy3",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "none",
+        "low",
+        "high"
+      ],
+      "context": 256000,
+      "maxOutput": 128000,
+      "vision": false
+    },
+    {
+      "match": "^(?:minimax-m3)(?:-discount)?$",
+      "zcodeMatch": "minimax-m3",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:minimax-m2\\.7)(?:-discount)?$",
+      "zcodeMatch": "minimax-m2\\.7",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "context": 204800,
+      "maxOutput": 131072,
+      "vision": false
+    },
+    {
+      "match": "^(?:minimax-m2\\.5)(?:-discount)?$",
+      "zcodeMatch": "minimax-m2\\.5",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "context": 204800,
+      "maxOutput": 65536,
+      "vision": false
+    },
+    {
+      "match": "^(?:qwen3\\.8-max)(?:-discount)?$",
+      "zcodeMatch": "qwen3\\.8-max",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.8-flash)(?:-discount)?$",
+      "zcodeMatch": "qwen3\\.8-flash",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.7-max)(?:-discount)?$",
+      "zcodeMatch": "qwen3\\.7-max",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": "anthropic-messages",
+      "context": 1000000,
+      "maxOutput": 65536,
+      "vision": false,
+      "tools": true,
+      "note": "x6 2026-12-12: chat and messages report upstream gpt-6-luna and the model calls itself ChatGPT on all three protocols, so x6 is not serving Qwen here; vision kept false from ZCode and models.dev (text-only). Needs an x6 fix. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:qwen3\\.7-plus)(?:-discount)?$",
+      "zcodeMatch": "qwen3\\.7-plus",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "context": 1000000,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:qwen3\\.6-plus)(?:-discount)?$",
+      "zcodeMatch": "qwen3\\.6-plus",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "anthropic-messages",
+      "context": 1000000,
+      "maxOutput": 65536,
+      "vision": true
+    },
+    {
+      "match": "^(?:gpt-5\\.6-luna)(?:-discount)?$",
+      "zcodeMatch": "gpt-5\\.6-luna",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": "openai-responses",
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true
+    },
+    {
+      "match": "^(?:grok-4\\.6)(?:-discount)?$",
+      "zcodeMatch": "grok-4\\.6",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": "openai-responses",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 500000,
+      "maxOutput": 500000,
+      "vision": true,
+      "tools": true,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30. Vision checked 2026-12-12 17:50: a 16x16 PNG gets 400 from xAI (too small) on every protocol, but a 256x256 PNG answered red, so vision is on."
+    },
+    {
+      "match": "^(?:deepseek-v4-flash(?:-vision-exp)?)(?:-discount)?$",
+      "zcodeMatch": "deepseek-v4-flash(?:-vision-exp)?",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": ".*",
+      "vision": true
+    },
+    {
+      "match": "^(?:deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?)(?:-discount)?$",
+      "zcodeMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": ".*",
+      "context": 1048576
+    },
+    {
+      "match": "^(?:qwen3\\.7-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?)(?:-discount)?$",
+      "zcodeMatch": ".*qwen3\\.7-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": ".*",
+      "maxOutput": 65536
+    },
+    {
+      "match": "^(?:qwen/qwen3\\.8-max-0902)(?:-discount)?$",
+      "zcodeMatch": "qwen/qwen3\\.8-max-0902",
+      "layer": "providerSiteRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": ".*",
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    {
+      "match": "^(?:gpt-6.1-terra)(?:-discount)?$",
+      "zcodeMatch": "gpt-6.1-terra",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Efforts: Responses rejected an invalid word with the same list as gpt-6.1-sol (none to max). Image answered red. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:openai/gpt-6.1-sol)(?:-discount)?$",
+      "zcodeMatch": "openai/gpt-6.1-sol",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "vision": true
+    },
+    {
+      "match": "^(?:openai/gpt-6-luna)(?:-discount)?$",
+      "zcodeMatch": "openai/gpt-6-luna",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "vision": true
+    },
+    {
+      "match": "^(?:anthropic/claude-haiku-5.5)(?:-discount)?$",
+      "zcodeMatch": "anthropic/claude-haiku-5.5",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "vision": true
+    },
+    {
+      "match": "^(?:x-ai/grok-4.7)(?:-discount)?$",
+      "zcodeMatch": "x-ai/grok-4.7",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 500000,
+      "maxOutput": 450000,
+      "vision": true
+    },
+    {
+      "match": "^(?:z-ai/glm-5.3-flashx)(?:-discount)?$",
+      "zcodeMatch": "z-ai/glm-5.3-flashx",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1048576,
+      "maxOutput": 131072
+    },
+    {
+      "match": "^(?:xiaomi/mimo-v2.6-pro)(?:-discount)?$",
+      "zcodeMatch": "xiaomi/mimo-v2.6-pro",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1048576
+    },
+    {
+      "match": "^(?:xiaomi/mimo-v2.6-flash)(?:-discount)?$",
+      "zcodeMatch": "xiaomi/mimo-v2.6-flash",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1048576
+    },
+    {
+      "match": "^(?:gpt-6.1-sol)(?:-discount)?$",
+      "zcodeMatch": "gpt-6.1-sol",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "vision": true,
+      "tools": true,
+      "maxOutput": 128000,
+      "note": "Efforts measured 2026-12-12: Responses rejected an invalid word with exactly none, minimal, low, medium, high, xhigh, max. Max output 128000 from x6 and models.dev (input limit 922000 of the 1050000 window per models.dev). A 16x16 PNG gave wrong colours; a 256x256 red PNG answered red on Responses. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:gpt-6-luna)(?:-discount)?$",
+      "zcodeMatch": "gpt-6-luna",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "vision": true
+    },
+    {
+      "match": "^(?:grok-4.7)(?:-discount)?$",
+      "zcodeMatch": "grok-4.7",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 500000,
+      "vision": true,
+      "tools": true,
+      "maxOutput": 128000,
+      "note": "Max output 128000 is x6 /v1/models (models.dev says 500000; gateway does not enforce either). Tools: get_weather called on x6 2026-12-12 17:30. Vision checked 2026-12-12 17:50: a 16x16 PNG gets 400 from xAI (too small) on every protocol, but a 256x256 PNG answered red, so vision is on."
+    },
+    {
+      "match": "^(?:claude-haiku-5-5)(?:-discount)?$",
+      "zcodeMatch": "claude-haiku-5-5",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "vision": true,
+      "tools": true,
+      "context": 1000000,
+      "maxOutput": 128000,
+      "note": "Context and max output from x6 /v1/models and models.dev (agree); not measurable through the gateway. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:hy3)(?:-discount)?$",
+      "zcodeMatch": "hy3",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "high"
+      ],
+      "context": 256000,
+      "tools": true,
+      "vision": false,
+      "note": "Image refused on x6 ('this model does not support image / tools / structured output' on messages); models.dev text-only. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:hy4-preview)(?:-discount)?$",
+      "zcodeMatch": "hy4-preview",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 64000
+    },
+    {
+      "match": "^(?:doubao-seed-evolving)(?:-discount)?$",
+      "zcodeMatch": "doubao-seed-evolving",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 256000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:doubao-seed-2-1-pro-260915)(?:-discount)?$",
+      "zcodeMatch": "doubao-seed-2-1-pro-260915",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 256000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:doubao-seed-2-1-lite-260915)(?:-discount)?$",
+      "zcodeMatch": "doubao-seed-2-1-lite-260915",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 256000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:doubao-seed-2-1-turbo-260628)(?:-discount)?$",
+      "zcodeMatch": "doubao-seed-2-1-turbo-260628",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 256000,
+      "maxOutput": 256000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:doubao-seed-2.1-pro)(?:-discount)?$",
+      "zcodeMatch": "doubao-seed-2.1-pro",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 256000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:doubao-seed-2.1-lite)(?:-discount)?$",
+      "zcodeMatch": "doubao-seed-2.1-lite",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1024000,
+      "maxOutput": 256000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:step-5-preview)(?:-discount)?$",
+      "zcodeMatch": "step-5-preview",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1000000,
+      "maxOutput": 64000,
+      "vision": true,
+      "tools": true,
+      "note": "ZCode r53 stepfun template says image and no video. StepFun's guide also accepts video (MP4 under 128 MB, under 5 minutes recommended); x6 /v1/models lists video input too. Video is not probed. Probed 2026-12-12 on x6: chat, responses and messages answer; image and tools work on chat. The gateway accepted every effort word, including an invalid one, so the levels are ZCode's, not measured. x6 answers report a different upstream model: chat=gpt-6-luna, messages=gpt-6-luna. The model id may not be served by StepFun itself; reported to the operator, capability values stay on the vendor sources above."
+    },
+    {
+      "match": "^(?:step-3.7-flash)(?:-discount)?$",
+      "zcodeMatch": "step-3.7-flash",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 262144,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:zai-org/GLM-5.3)(?:-discount)?$",
+      "zcodeMatch": "zai-org/GLM-5.3",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1048576,
+      "maxOutput": 128000,
+      "vision": false,
+      "tools": true
+    },
+    {
+      "match": "^(?:deepseek-ai/DeepSeek-V4-Flash)(?:-discount)?$",
+      "zcodeMatch": "deepseek-ai/DeepSeek-V4-Flash",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 393216,
+      "vision": false,
+      "tools": true
+    },
+    {
+      "match": "^(?:moonshotai/Kimi-K2.7-Code)(?:-discount)?$",
+      "zcodeMatch": "moonshotai/Kimi-K2.7-Code",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 98304,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:qwen3.7-plus)(?:-discount)?$",
+      "zcodeMatch": "qwen3.7-plus",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 1000000,
+      "maxOutput": 65536,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:qwen3.8-max)(?:-discount)?$",
+      "zcodeMatch": "qwen3.8-max",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:qwen3.8-flash)(?:-discount)?$",
+      "zcodeMatch": "qwen3.8-flash",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "x6 2026-12-12: chat and messages report upstream deepseek-v4-1-flash and the model calls itself ChatGPT; x6 routing problem, needs an x6 fix. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:k3)(?:-discount)?$",
+      "zcodeMatch": "k3",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:k3-256k)(?:-discount)?$",
+      "zcodeMatch": "k3-256k",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 262144,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:kimi-for-coding)(?:-discount)?$",
+      "zcodeMatch": "kimi-for-coding",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:kimi-for-coding-highspeed)(?:-discount)?$",
+      "zcodeMatch": "kimi-for-coding-highspeed",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "context": 262144,
+      "maxOutput": 98304,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:MiniMax-M3.1-Flash-Preview)(?:-discount)?$",
+      "zcodeMatch": "MiniMax-M3.1-Flash-Preview",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 32000,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:kimi-k3.1-pro-highspeed)(?:-discount)?$",
+      "zcodeMatch": "kimi-k3.1-pro-highspeed",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:k3.1-pro)(?:-discount)?$",
+      "zcodeMatch": "k3.1-pro",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:k3.1-pro-highspeed)(?:-discount)?$",
+      "zcodeMatch": "k3.1-pro-highspeed",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:moonshotai/kimi-k3.1-pro)(?:-discount)?$",
+      "zcodeMatch": "moonshotai/kimi-k3.1-pro",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 943718,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:kimi-k3.1-pro)(?:-discount)?$",
+      "zcodeMatch": "kimi-k3.1-pro",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "ZCode r53 moonshot-kimi template lists low, high, and max. The earlier row listed max only. Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^(?:minimax/minimax-m3.1-flash)(?:-discount)?$",
+      "zcodeMatch": "minimax/minimax-m3.1-flash",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1048576,
+      "maxOutput": 524288,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "match": "^(?:minimax-m3.1-flash)(?:-discount)?$",
+      "zcodeMatch": "minimax-m3.1-flash",
+      "layer": "templateModelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "efforts": [
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30."
+    },
+    {
+      "match": "^glm-5\\.4(?:-discount)?$",
+      "layer": "docs",
+      "sources": [
+        "docs:https://docs.bigmodel.cn/cn/guide/start/migrate-to-glm-new",
+        "docs:https://docs.bigmodel.cn/cn/guide/start/concept-param"
+      ],
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "defaultEffort": "max",
+      "thinking": "forced",
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "effortField": "reasoning_effort",
+      "outputField": "max_tokens",
+      "note": "thinking.type must be enabled; disabled errors. clear_thinking defaults false. temperature 1, top_p 0.95."
+    },
+    {
+      "match": "^glm-5\\.3(?:-flashx|-flash)?(?:-discount)?$",
+      "layer": "docs",
+      "sources": [
+        "docs:https://docs.bigmodel.cn/cn/guide/start/concept-param"
+      ],
+      "efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "defaultEffort": "max",
+      "thinking": "forced",
+      "context": 1000000,
+      "maxOutput": 131072,
+      "effortField": "reasoning_effort",
+      "outputField": "max_tokens"
+    },
+    {
+      "match": "^glm-5\\.2(?:-discount)?$",
+      "layer": "docs",
+      "sources": [
+        "docs:https://docs.bigmodel.cn/cn/guide/start/concept-param"
+      ],
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "defaultEffort": "max",
+      "thinking": "auto",
+      "maxOutput": 131072,
+      "effortField": "reasoning_effort",
+      "outputField": "max_tokens",
+      "note": "none and minimal skip thinking; low and medium are mapped to high; xhigh is mapped to max."
+    },
+    {
+      "match": "^(?:qwen4-max)(?:-discount)?$",
+      "zcodeMatch": "qwen4-max",
+      "layer": "modelRules",
+      "sources": [
+        "docs:https://docs.qwencloud.com/developer-guides/getting-started/latest-model",
+        "probe:x6-2026-12-12"
+      ],
+      "api": "openai-chat-completions",
+      "efforts": [
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "context": 1000000,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "ZCode r53 has no qwen4-max, so this is Qwen's guide, not the qwen3.8-max rule. Video input is supported, up to 2 hours or 2 GB. Non-thinking output is 131072 tokens; thinking plus the answer can be 262144. reasoning_effort is low, high, or xhigh; medium is mapped to high and max to xhigh. x6 /v1/models lists the same efforts, context and output. Probed 2026-12-12 on x6: chat, responses and messages answer; image (base64 PNG) and tools work on chat. The gateway accepted every effort word, so the levels are the guide's, not measured. x6 answers report a different upstream model: chat=deepseek-v4-1-flash, messages=gpt-6-luna. The model id may not be served by Qwen itself; reported to the operator, capability values stay on the vendor sources above."
+    },
+    {
+      "match": "^(?:minimax-m4)(?:-discount)?$",
+      "zcodeMatch": "minimax-m4",
+      "layer": "modelRules",
+      "sources": [
+        "zcode:config/provider/zcode-builtin.json",
+        "probe:x6-2026-12-12"
+      ],
+      "api": "anthropic-messages",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 262144,
+      "vision": true,
+      "tools": true,
+      "note": "ZCode r53 minimax template (also covers MiniMax-M4; matching ignores case). Video input is supported there and in MiniMax's guide (up to 30 minutes). x6 /v1/models lists the same efforts, context and output. Probed 2026-12-12 on x6: messages, chat and responses answer; image and tools work on messages. The gateway accepted every effort word, including an invalid one, so the levels are ZCode's, not measured. x6 answers report a different upstream model: chat=gpt-6-luna, messages=gpt-6-luna. The model id may not be served by MiniMax itself; reported to the operator, capability values stay on the vendor sources above."
+    },
+    {
+      "match": "^(?:gemini-4-neon)(?:-discount|-default)?$",
+      "zcodeMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12",
+        "zcode:config/provider/zcode-builtin.json",
+        "x6:/v1/models",
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "vision": true,
+      "tools": true,
+      "note": "New on x6 2026-12-12 as google/gemini-4-neon-default. ZCode r53 gemini-4 rule: 1048576 context, 65536 max output, image, video, audio and PDF input; its neon/hydrogen rule gives low, medium, high, xhigh. x6 /v1/models lists the same context, output and efforts. Probed 2026-12-12: image and tools work; the gateway accepted every effort word, so the levels are ZCode's, not measured. Context not probed. Probed 2026-12-12 on x6 with curl and with real agents: chat, responses and messages all answer; base64 image and tools work on each, and streams finish. Claude Code and Pi ran real tasks on it (file edit, shell, image)."
+    },
+    {
+      "match": "^(?:gemini-4-hydrogen)(?:-discount|-default)?$",
+      "zcodeMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "zcode:config/provider/zcode-builtin.json",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "vision": true,
+      "tools": true,
+      "note": "On x6 as google/gemini-4-hydrogen-default. ZCode r53 gemini-4 rule: 1048576 context, 65536 max output, image, video, audio and PDF input. Probed 2026-12-12 on x6 with curl and with real agents: chat, responses and messages all answer; base64 image and tools work on each, and streams finish. Claude Code (messages) and Pi (chat, responses, messages) each fixed a file, ran it and read a PNG. The gateway accepts any effort word and any max_tokens up to 200000 without error, so levels and output cap cannot be measured; they follow ZCode r53 (x6 /v1/models lists low/medium/high and 131072 output). Context not probed."
+    },
+    {
+      "match": "^(?:gemini-4-carbon)(?:-discount|-default)?$",
+      "zcodeMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "zcode:config/provider/zcode-builtin.json",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "vision": true,
+      "tools": true,
+      "note": "On x6 as google/gemini-4-carbon-default. ZCode r53 gemini-4 rule: 1048576 context, 65536 max output, image, video, audio and PDF input. Probed 2026-12-12 on x6 with curl and with real agents: chat and responses answer reliably, messages is slow and once returned 400 on a 64-token budget (see the probe row); base64 image and tools work on each, and streams finish. Claude Code (messages, second try) and Pi (chat, responses) each fixed a file, ran it and read a PNG. The gateway accepts any effort word and any max_tokens up to 200000 without error, so levels and output cap cannot be measured; they follow ZCode r53 (x6 /v1/models lists low/medium/high and 131072 output). Context not probed."
+    },
+    {
+      "match": "^(?:gemini-4-argon)(?:-discount|-default)?$",
+      "zcodeMatch": ".*gemini-4-(?:carbon|neon|hydrogen|argon).*",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "zcode:config/provider/zcode-builtin.json",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 1048576,
+      "maxOutput": 65536,
+      "vision": true,
+      "tools": true,
+      "note": "On x6 as google/gemini-4-argon-default. ZCode r53 gemini-4 rule: 1048576 context, 65536 max output, image, video, audio and PDF input. Probed 2026-12-12 on x6 with curl and with real agents: chat, responses and messages all answer; base64 image and tools work on each, and streams finish. Claude Code (messages) and Pi (chat, responses, messages) each fixed a file, ran it and read a PNG. The gateway accepts any effort word and any max_tokens up to 200000 without error, so levels and output cap cannot be measured; they follow ZCode r53 (x6 /v1/models lists low/medium/high and 131072 output). Context not probed."
+    },
+    {
+      "match": "^(?:gpt-6\\.3-astra)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12",
+        "x6:/v1/models",
+        "probe:x6-2026-12-14-persistent",
+        "magpie:abf64d513"
+      ],
+      "api": null,
+      "efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "persistentEffort": "disabled",
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Persistent (Codex 持续, 2026-12-15.1): persistentEffort names the Responses API word sent for it, \"disabled\" (x6 2026-12-14: disabled 200, persistent 400; yetone/magpie abf64d513). Launchers from v0.1.29 offer Persistent after max and send it as disabled on Responses, max on chat/messages; older launchers ignore the field. It is not in efforts on purpose. New on x6 2026-12-12 as openai/gpt-6.3-astra-discount. ZCode r53 has no gpt-6.3-astra (its .*gpt-6-astra.* rule does not match it). Efforts are measured: Responses accepted none, minimal, low, medium, high, xhigh and max, and rejected an invalid word with exactly that list. Context 1050000 and max output 128000 are x6 /v1/models (not probed; the same context as ZCode's gpt-6-astra). Image and tools work on Responses. x6 lists audio and video input too, not probed."
+    },
+    {
+      "match": "^(?:claude-fable-5-2)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on anthropic and the second protocol; tools called get_weather on anthropic. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:claude-opus-4-6)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on anthropic and the second protocol; tools called get_weather on anthropic. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:claude-opus-4-7)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on anthropic and the second protocol; tools called get_weather on anthropic. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:claude-opus-4-8)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on anthropic and the second protocol; tools called get_weather on anthropic. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:claude-opus-5-5)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on anthropic and the second protocol; tools called get_weather on anthropic. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:claude-sonnet-5-5)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1000000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on anthropic and the second protocol; tools called get_weather on anthropic. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:gpt-5\\.6-sol)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on responses and the second protocol; tools called get_weather on responses. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:gpt-5\\.6-terra)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on responses and the second protocol; tools called get_weather on responses. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it. On chat the image request was answered by upstream model deepseek-v4.1-flash (x6 routing), so use Responses."
+    },
+    {
+      "match": "^(?:gpt-6-sol)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on responses and the second protocol; tools called get_weather on responses. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:gpt-6\\.2-astra)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on responses and the second protocol; tools called get_weather on responses. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:gpt-6\\.2-sol)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "context": 1050000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image (16x16 red PNG) answered correctly on responses and the second protocol; tools called get_weather on responses. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it."
+    },
+    {
+      "match": "^(?:grok-4\\.5)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "context": 500000,
+      "maxOutput": 128000,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image: a 16x16 PNG failed on chat; tools called get_weather on chat. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it. Vision corrected 2026-12-12 17:50: a 16x16 PNG gets 400 from xAI (too small) on every protocol, but a 256x256 PNG answered red on chat and responses, so vision is on."
+    },
+    {
+      "match": "^(?:hy4)(?:-discount|-default)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12c",
+        "x6:/v1/models"
+      ],
+      "api": null,
+      "context": 1048576,
+      "maxOutput": 131072,
+      "vision": true,
+      "tools": true,
+      "note": "Capability row added 2026-12-12: before this the model fell to the catch-all rule (vision false). Probed on x6 2026-12-12 16:15: Image failed on chat; tools called get_weather on chat. Context, max output and efforts are x6 /v1/models (not probed); ZCode r53 has no capability numbers for it. x6 lists no effort levels. Vision stays on (2026-12-04 probe and models.dev list image input): on 2026-12-12 every image request (16x16 and 256x256 PNG, chat and messages) returned 400 '服务暂时不可用' while text and tools worked, which reads as an x6/upstream outage to report, not a missing capability."
+    },
+    {
+      "match": "^(?:glm-5\\.4)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true
+    },
+    {
+      "match": "^(?:claude-fable-5-1)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "note": "Context and max output from x6 /v1/models and models.dev (agree); not measurable through the gateway. Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true,
+      "context": 1000000,
+      "maxOutput": 128000
+    },
+    {
+      "match": "^(?:claude-fable-5)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "note": "Context and max output from x6 /v1/models and models.dev (agree); the gateway accepted max_tokens 256000 so the cap is not measurable. Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true,
+      "context": 1000000,
+      "maxOutput": 128000
+    },
+    {
+      "match": "^(?:claude-opus-5)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "note": "Context and max output from x6 /v1/models and models.dev (agree); not measurable through the gateway. Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true,
+      "context": 1000000,
+      "maxOutput": 128000
+    },
+    {
+      "match": "^(?:mimo-v2\\.6-flash)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "note": "Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true
+    },
+    {
+      "match": "^(?:mimo-v2\\.6-pro)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d"
+      ],
+      "api": null,
+      "note": "x6 2026-12-12: chat and messages report upstream mimo-v2.6-flash (x6 routing). Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true
+    },
+    {
+      "match": "^(?:claude-sonnet-5)(?:-discount)?$",
+      "layer": "modelRules",
+      "sources": [
+        "probe:x6-2026-12-12d",
+        "x6:/v1/models",
+        "models.dev:api.json (magpie catalog)"
+      ],
+      "api": null,
+      "note": "Context and max output from x6 /v1/models and models.dev (agree); not measurable through the gateway. Tools: get_weather called on x6 2026-12-12 17:30.",
+      "tools": true,
+      "context": 1000000,
+      "maxOutput": 128000
+    },
+    {
+      "match": "^claude\\-fable\\-5\\-1(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ]
+    },
+    {
+      "match": "^claude\\-fable\\-5\\-2(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "responses"
+      ]
+    },
+    {
+      "match": "^claude\\-fable\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ]
+    },
+    {
+      "match": "^claude\\-haiku\\-5\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^claude\\-opus\\-4\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "responses"
+      ]
+    },
+    {
+      "match": "^claude\\-opus\\-4\\-6(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "responses"
+      ]
+    },
+    {
+      "match": "^claude\\-opus\\-4\\-7(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^claude\\-opus\\-4\\-8(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "responses"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^claude\\-opus\\-5\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^claude\\-opus\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^claude\\-sonnet\\-5\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "responses"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^claude\\-sonnet\\-5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ],
+      "note": "Messages answered streaming text, tools, and an image. It is first."
+    },
+    {
+      "match": "^deepseek\\-flash(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ]
+    },
+    {
+      "match": "^deepseek\\-v4\\-pro(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "anthropic"
+      ]
+    },
+    {
+      "match": "^gemini\\-4\\-argon(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat",
+        "anthropic"
+      ],
+      "note": "All three protocols passed; responses stays first."
+    },
+    {
+      "match": "^gemini\\-4\\-carbon(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ],
+      "note": "Messages is left out: a 64-token request returned 400 (thinking used the whole budget before any text) and Pi on messages timed out after 300 s; Claude Code passed only on a second, slow run. Chat and responses were reliable."
+    },
+    {
+      "match": "^gemini\\-4\\-hydrogen(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat",
+        "anthropic"
+      ],
+      "note": "Chat and messages sometimes report upstream model gemini-3.8-flash; responses always reported gemini-4-hydrogen, so it is first."
+    },
+    {
+      "match": "^minimax\\-m3\\.1\\-flash(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^kimi\\-k3(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "anthropic"
+      ]
+    },
+    {
+      "match": "^kimi\\-k3\\.1\\-pro(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "anthropic"
+      ]
+    },
+    {
+      "match": "^gpt\\-5\\.6\\-sol(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-5\\.6\\-terra(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-6\\-astra(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-6\\-sol(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-6\\.1\\-sol(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-6\\.1\\-terra(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-6\\.2\\-astra(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^gpt\\-6\\.2\\-sol(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-05"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^qwen3\\.7\\-max(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^qwen3\\.8\\-flash(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^qwen3\\.8\\-max(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^hy3(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^hy4(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "vision": true,
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ],
+      "note": "2026-12-12: image requests (16x16 and 256x256 PNG) returned 400 '服务暂时不可用' on chat and messages for over 90 minutes while text and tools work, so vision is off (images are dropped instead of failing). Re-check: the error reads as an upstream outage, and models.dev lists image input."
+    },
+    {
+      "match": "^grok\\-4\\.5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "anthropic"
+      ]
+    },
+    {
+      "match": "^grok\\-4\\.6(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat"
+      ]
+    },
+    {
+      "match": "^grok\\-4\\.7(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "anthropic"
+      ]
+    },
+    {
+      "match": "^mimo\\-v2\\.5(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^mimo\\-v2\\.5\\-pro(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^mimo\\-v2\\.6\\-flash(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^mimo\\-v2\\.6\\-pro(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^glm\\-5\\.3(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses"
+      ]
+    },
+    {
+      "match": "^glm\\-5\\.3\\-flash(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^glm\\-5\\.4(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:upstream-2026-12-04"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "chat"
+      ]
+    },
+    {
+      "match": "^qwen4\\-max(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12",
+        "docs:https://docs.qwencloud.com/developer-guides/getting-started/latest-model"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses",
+        "anthropic"
+      ],
+      "note": "Probed 2026-12-12: chat, responses and messages all answer. Native API is Chat Completions, so chat stays first. Upstream model fields: chat=deepseek-v4-1-flash, messages=gpt-6-luna; responses echoes the requested id."
+    },
+    {
+      "match": "^minimax\\-m4(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12",
+        "zcode:config/provider/zcode-builtin.json",
+        "docs:https://platform.minimax.io/docs/guides/text-generation"
+      ],
+      "upstream_protocol": [
+        "anthropic",
+        "chat",
+        "responses"
+      ],
+      "note": "Probed 2026-12-12: messages, chat and responses all answer. Native API is Anthropic Messages, so it stays first. Upstream model fields: messages=gpt-6-luna, chat=gpt-6-luna; responses echoes the requested id. Also matches MiniMax-M4."
+    },
+    {
+      "match": "^step\\-5\\-preview(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12",
+        "zcode:config/provider/zcode-builtin.json",
+        "docs:https://platform.stepfun.ai/docs/en/guides/models/step-5-preview"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "anthropic",
+        "responses"
+      ],
+      "note": "Probed 2026-12-12: chat, messages and responses all answer. Native API is Chat Completions, so it stays first; responses added as the last fallback. Upstream model fields: chat=gpt-6-luna, messages=gpt-6-luna; responses echoes the requested id."
+    },
+    {
+      "match": "^gemini\\-4\\-neon(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12b",
+        "agent:claude-code,pi-2026-12-12",
+        "probe:x6-2026-12-12"
+      ],
+      "upstream_protocol": [
+        "responses",
+        "anthropic",
+        "chat"
+      ],
+      "note": "Re-probed 2026-12-12 15:30: chat now reports gemini-4-neon (earlier gemini-3.8-flash), so chat is added as the last fallback. Answers alternate between two channels (about 1500 vs 50 prompt tokens for the same request)."
+    },
+    {
+      "match": "^gpt\\-6\\.3\\-astra(?:-discount|-default)?$",
+      "layer": "probe",
+      "sources": [
+        "probe:x6-2026-12-12",
+        "field:chatwoot-814-2026-12-13"
+      ],
+      "upstream_protocol": [
+        "chat",
+        "responses",
+        "anthropic"
+      ],
+      "note": "Probed 2026-12-12: responses, chat and messages all answer and report gpt-6.3-astra. 2026-12-13 (Chatwoot #814): WorkBuddy through the launcher had every chat call succeed 22:04-23:00 CST on 12-12, then intermittent upstream failures after the switch to responses (served by a different x6 channel without fallback). Chat is first until the responses channel is stable; responses and messages stay as fallbacks."
+    }
+  ],
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "protocol": "anthropic",
+      "path": "/v1/messages",
+      "effortWhere": "output_config.effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "x-api-key",
+      "headers": {
+        "User-Agent": "claude-cli/",
+        "anthropic-version": "2023-06-01"
+      },
+      "tools": "Anthropic tools with input_schema",
+      "image": "base64 image block",
+      "configFile": "~/.claude/settings.json",
+      "configKeys": [
+        "env.ANTHROPIC_BASE_URL",
+        "env.ANTHROPIC_AUTH_TOKEN",
+        "env.ANTHROPIC_MODEL",
+        "env.ANTHROPIC_DEFAULT_OPUS_MODEL",
+        "env.ANTHROPIC_DEFAULT_SONNET_MODEL",
+        "env.ANTHROPIC_DEFAULT_HAIKU_MODEL",
+        "env.ANTHROPIC_DEFAULT_FABLE_MODEL"
+      ],
+      "bugs": [
+        "The model id keeps the mythos-x6- prefix so Claude Code does not shorten it.",
+        "A request that omits thinking is sent as thinking off unless the model forces thinking."
+      ]
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "protocol": "anthropic",
+      "path": "/v1/messages",
+      "effortWhere": "model row \u003calias\u003e:\u003clevel\u003e",
+      "stream": true,
+      "auth": "x-api-key",
+      "headers": {
+        "User-Agent": "Mozilla/ Claude/",
+        "anthropic-version": "2023-06-01"
+      },
+      "tools": "Anthropic tools with input_schema",
+      "image": "base64 image block",
+      "configFile": "gateway /v1/models",
+      "configKeys": [
+        "id",
+        "display_name"
+      ],
+      "bugs": [
+        "The Gateway menu has no effort control, so each level is its own row.",
+        "The row id is \u003calias\u003e:\u003clevel\u003e and the body often names no effort."
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "protocol": "responses",
+      "path": "/v1/responses",
+      "effortWhere": "reasoning.effort",
+      "effortNames": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "codex",
+        "originator": "codex"
+      },
+      "tools": "Responses tools",
+      "image": "input_image",
+      "configFile": "~/.codex/config.toml",
+      "configKeys": [
+        "model",
+        "model_provider",
+        "model_reasoning_effort",
+        "model_catalog_json",
+        "features.fast_mode",
+        "service_tier"
+      ],
+      "bugs": [
+        "The catalog may list ultra; Codex sends the model's top level, not the word ultra.",
+        "Fast mode is service_tier fast and features.fast_mode, stashed and restored on disconnect."
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:streamGenerateContent",
+      "effortWhere": "generationConfig.thinkingConfig.thinkingLevel",
+      "effortNames": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "stream": true,
+      "auth": "x-goog-api-key",
+      "headers": {
+        "User-Agent": "gemini-cli/"
+      },
+      "tools": "functionDeclarations",
+      "image": "inlineData",
+      "configFile": "~/.gemini/settings.json",
+      "configKeys": [
+        "model.name",
+        "GOOGLE_GEMINI_BASE_URL",
+        "GEMINI_API_KEY"
+      ],
+      "bugs": [
+        "Gemini CLI speaks generateContent only. The gateway translates it."
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "opencode/"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "opencode.json",
+      "configKeys": [
+        "provider.magpie.options.baseURL",
+        "provider.magpie.options.apiKey"
+      ],
+      "bugs": [
+        "The Anthropic package drops reasoningEffort unless a variant is written. The default package is Chat Completions."
+      ]
+    },
+    {
+      "id": "cherrystudio",
+      "name": "Cherry Studio",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "cherrystudio/"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "cherrystudio://providers/api-keys",
+      "configKeys": [
+        "baseUrl",
+        "apiKey",
+        "type"
+      ],
+      "bugs": [
+        "The launcher opens the import link and does not write the database."
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "antigravity/hub/"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "Antigravity gateway settings",
+      "configKeys": [
+        "gateway.url",
+        "gateway.apiKey",
+        "gateway.wireProtocol"
+      ],
+      "bugs": [
+        "wireProtocol is openai. The app asks the gateway for /v1/models."
+      ]
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Code",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "kimi/"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "~/.kimi/config.toml",
+      "configKeys": [
+        "type",
+        "base_url",
+        "api_key",
+        "model"
+      ],
+      "bugs": [
+        "Kimi turns another vendor's reasoning_details away. The gateway rewrites those before they are forwarded."
+      ]
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "workbuddy/"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "WorkBuddy models json",
+      "configKeys": [
+        "url",
+        "apiKey",
+        "id"
+      ],
+      "bugs": [
+        "WorkBuddy asks for a model by the name it was shown. The gateway maps that name back to the catalog id."
+      ]
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "deepseek-harness/"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "dsh routes yaml",
+      "configKeys": [
+        "baseURL",
+        "api"
+      ],
+      "bugs": [
+        "A route's protocol is the whole route. The default route is Chat Completions. Responses and Anthropic are separate routes."
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "protocol": "responses",
+      "path": "/v1/responses",
+      "effortWhere": "reasoning.effort",
+      "effortNames": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "grok-shell/"
+      },
+      "tools": "Responses tools, or Chat tools when api_backend is chat_completions",
+      "image": "input_image",
+      "configFile": "~/.grok/config.toml",
+      "configKeys": [
+        "models.default",
+        "models.default_reasoning_effort",
+        "model.\"magpie/…\".base_url",
+        "model.\"magpie/…\".api_key",
+        "model.\"magpie/…\".api_backend"
+      ],
+      "bugs": [
+        "Each model table names its own api_backend: responses, messages, or chat_completions. The gateway serves all three at the same /v1.",
+        "A launch campaign can overwrite models.default. Connecting turns campaigns off and puts them back on disconnect."
+      ]
+    },
+    {
+      "id": "zcode",
+      "name": "ZCode",
+      "protocol": "anthropic",
+      "path": "/v1/messages",
+      "effortWhere": "output_config.effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "x-api-key",
+      "headers": {
+        "User-Agent": "zcode/",
+        "anthropic-version": "2023-06-01"
+      },
+      "tools": "Anthropic tools with input_schema",
+      "image": "base64 image block",
+      "configFile": "~/.zcode/v2/provider_config.json",
+      "configKeys": [
+        "providerConfigRules.providerRules",
+        "modelConfigRules.providerModelRules",
+        "provider.magpie.options.baseURL"
+      ],
+      "bugs": [
+        "ZCode 3.14 and later read provider_config.json, not only config.json. Both are written.",
+        "The user can switch the provider to Chat or Responses in ZCode. A sync keeps that choice."
+      ]
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "cline"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "~/.cline/data/settings/providers.json",
+      "configKeys": [
+        "lastUsedProvider",
+        "providers.\u003cid\u003e.settings.baseUrl",
+        "providers.\u003cid\u003e.settings.apiKey",
+        "providers.\u003cid\u003e.settings.model",
+        "providers.\u003cid\u003e.settings.reasoning.effort",
+        "models.json"
+      ],
+      "bugs": [
+        "Cline's built-in openai-compatible provider reads the gateway /v1/models; magpie's models are put in models.json beside it, as Cline's own migration writes them.",
+        "reasoning is {\"enabled\":false} for no thinking; an effort writes {\"enabled\":true,\"effort\":…}, since an effort beside a false enabled is dropped.",
+        "The VS Code extension (4.x) takes provider, model, baseUrl and key from globalState.json/secrets.json first; the desktop app (0.0.x) keeps its pick in the web view's localStorage."
+      ]
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "Bun"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "~/.qoder/settings.json",
+      "configKeys": [
+        "providers.magpie.protocol",
+        "providers.magpie.baseUrl",
+        "providers.magpie.apiKey",
+        "providers.magpie.model",
+        "model.name",
+        "model.preferences",
+        "model.reasoningEffort"
+      ],
+      "bugs": [
+        "An openai provider is asked at baseUrl + /chat/completions, with reasoning_effort when the model says it takes one.",
+        "Each model's effort is its own in model.preferences (1.1.6x); model.reasoningEffort is kept for the Qoders before preferences.",
+        "Requests carry Bun's User-Agent and nothing of Qoder's, so they are told apart by the provider key, not the header.",
+        "Qoder CN (qoder-cn) is the same CLI for the China site, its settings in ~/.qoder-cn."
+      ]
+    },
+    {
+      "id": "qoder-cn",
+      "name": "Qoder CN",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "Bun"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "~/.qoder-cn/settings.json",
+      "configKeys": [
+        "providers.magpie.protocol",
+        "providers.magpie.baseUrl",
+        "providers.magpie.apiKey",
+        "providers.magpie.model",
+        "model.name",
+        "model.preferences",
+        "model.reasoningEffort"
+      ],
+      "bugs": [
+        "The China-site build of Qoder: the same CLI (qoderclicn) and settings shape as qoder, kept in ~/.qoder-cn (QODERCN_CONFIG_DIR overrides it).",
+        "An openai provider is asked at baseUrl + /chat/completions, with reasoning_effort when the model says it takes one.",
+        "Each model's effort is its own in model.preferences; model.reasoningEffort is kept for builds before preferences.",
+        "The Qoder CN desktop app records itself in ~/.qoder-cn/.qoder-app-status.json."
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen Code",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "Bun"
+      },
+      "tools": "OpenAI tools",
+      "image": "image_url",
+      "configFile": "~/.qwen/settings.json",
+      "configKeys": [
+        "modelProviders.openai",
+        "providers.magpie.baseUrl",
+        "providers.magpie.apiKey",
+        "providers.magpie.model",
+        "model.name",
+        "security.auth.selectedType"
+      ],
+      "bugs": [
+        "A Gemini CLI fork. 0.x reads the modelProviders.\u003cprotocol\u003e arrays; 1.x reads a top-level providers object. Which form is written follows the CLI version.",
+        "A model name is keyed \u003cprovider-id\u003e/\u003cmodel-id\u003e, split at the first slash; model.name is magpie/\u003cwire id\u003e.",
+        "Requests carry Bun's User-Agent and nothing of Qwen Code's; the member key naming qwen is how the gateway tells whose they are.",
+        "security.auth.selectedType openai skips the /auth prompt on start."
+      ]
+    },
+    {
+      "id": "droid",
+      "name": "Droid",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {},
+      "tools": "OpenAI tools, Anthropic tools with input_schema, or Responses tools, per the model's provider",
+      "image": "image_url, base64 image block, or input_image, per provider",
+      "configFile": "~/.factory/settings.json",
+      "configKeys": [
+        "customModels[].model",
+        "customModels[].displayName",
+        "customModels[].baseUrl",
+        "customModels[].apiKey",
+        "customModels[].provider",
+        "sessionDefaultSettings.model"
+      ],
+      "bugs": [
+        "Each custom model's provider picks its native API: anthropic (Messages, /v1/messages, x-api-key), openai (Responses, /v1/responses), or generic-chat-completion-api (Chat). The gateway serves all three at the same /v1.",
+        "magpie appends one entry per catalog model, id custom:magpie/\u003cref\u003e, on the API its provider speaks natively, and sets sessionDefaultSettings.model.",
+        "A model whose name reads as another vendor's is written on the provider droid asks for, and the gateway translates.",
+        "baseUrl and apiKey are rewired at every sync; a field the user changed in settings.json stays theirs.",
+        "The older ~/.factory/config.json custom_models is still read, merged under settings.json, and left alone."
+      ]
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "hermes-agent"
+      },
+      "tools": "OpenAI tools, or Anthropic tools with input_schema under magpie-anthropic",
+      "image": "image_url, or base64 image block under magpie-anthropic",
+      "configFile": "~/.hermes/config.yaml",
+      "configKeys": [
+        "providers.magpie.base_url",
+        "providers.magpie.api_key",
+        "providers.magpie.api_mode",
+        "providers.magpie.extra_headers",
+        "providers.magpie.models",
+        "providers.magpie-anthropic",
+        "model.provider",
+        "model.default",
+        "agent.reasoning_effort"
+      ],
+      "bugs": [
+        "Two provider entries: magpie on chat_completions at /v1, and magpie-anthropic on anthropic_messages at the gateway root for models served best on Messages. Hermes takes the API from the entry, never per model.",
+        "model.default holds \u003cprovider\u003e/\u003cmodel\u003e; model.provider names the entry. The user's provider and model are stashed and put back on disconnect.",
+        "Effort is agent.reasoning_effort, sent as reasoning_effort; none turns reasoning off, unset asks for medium.",
+        "Each profile (bot) has its own config.yaml, which does not read the main one; magpie's entries go into every profile.",
+        "On Windows the config is %LOCALAPPDATA%\\hermes\\config.yaml; HERMES_HOME overrides it."
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "protocol": "chat",
+      "path": "/v1/chat/completions",
+      "effortWhere": "reasoning_effort",
+      "effortNames": [
+        "off",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "stream": true,
+      "auth": "Authorization: Bearer",
+      "headers": {
+        "User-Agent": "pi-"
+      },
+      "tools": "OpenAI tools, Responses tools, or Anthropic tools with input_schema, per the model's api",
+      "image": "image_url, input_image, or base64 image block, per the model's api",
+      "configFile": "~/.pi/agent/models.json",
+      "configKeys": [
+        "providers.magpie.baseUrl",
+        "providers.magpie.apiKey",
+        "providers.magpie.api",
+        "providers.magpie.compat.sendSessionAffinityHeaders",
+        "providers.magpie.models[].api",
+        "providers.magpie.models[].reasoning",
+        "providers.magpie.models[].thinkingLevelMap",
+        "settings.json defaultProvider",
+        "settings.json defaultModel",
+        "settings.json defaultThinkingLevel",
+        "settings.json enabledModels"
+      ],
+      "bugs": [
+        "The provider is openai-completions at /v1; each model names the API its provider serves natively: openai-responses (/v1/responses, reasoning.effort) or anthropic-messages (the gateway root, Anthropic's SDK adds /v1). A protocol picked in Pi's row puts every model on it.",
+        "Thinking is defaultThinkingLevel in settings.json; Pi clamps it to the levels the model's entry offers (reasoning, thinkingLevelMap).",
+        "A model outside enabledModels never starts, so magpie adds the one it picks to that list when the list exists.",
+        "sendSessionAffinityHeaders makes Pi send its session on Chat and Messages.",
+        "The folder is ~/.pi/agent; PI_CODING_AGENT_DIR overrides it. The pi-magpie extension, when installed, serves the provider instead of models.json."
+      ]
+    }
+  ],
+  "overrides": []
+}
