@@ -9,7 +9,7 @@ import (
 	"unsafe"
 )
 
-// diagWindow prints the running Relay Launcher main window and, when action
+// diagWindow prints the running X6 启动器（国内版） main window and, when action
 // is set, changes it. It does not start a second app. Hit-testing sends
 // WM_NCHITTEST the way the shell does: a point in the title-bar header
 // should be HTCAPTION, and a point on the close button should be HTCLIENT
@@ -153,14 +153,14 @@ func relayMainWindow() (uintptr, error) {
 	cb := syscall.NewCallback(func(hwnd, _ uintptr) uintptr {
 		buf := make([]uint16, 256)
 		procGetWindowTextW.Call(hwnd, uintptr(unsafe.Pointer(&buf[0])), uintptr(len(buf)))
-		if syscall.UTF16ToString(buf) == "Relay Launcher" {
+		if syscall.UTF16ToString(buf) == "X6 启动器（国内版）" {
 			found = append(found, hwnd)
 		}
 		return 1
 	})
 	procEnumWindows.Call(cb, 0)
 	if len(found) == 0 {
-		return 0, fmt.Errorf("no Relay Launcher window is open")
+		return 0, fmt.Errorf("no X6 启动器（国内版） window is open")
 	}
 	best, bestScore := found[0], -1
 	for _, hwnd := range found {
@@ -171,7 +171,7 @@ func relayMainWindow() (uintptr, error) {
 		h := int(wp.RcNormalPosition.Bottom - wp.RcNormalPosition.Top)
 		vis, icon := isWindowVisible(hwnd), isIconic(hwnd)
 		fmt.Printf("candidate hwnd=0x%X normal=%dx%d visible=%t iconic=%t\n", hwnd, w, h, vis, icon)
-		// Both windows are titled Relay Launcher. The tray panel is the
+		// Both windows are titled X6 启动器（国内版）. The tray panel is the
 		// smaller one (about 605x755) and can be the only visible window
 		// while the main window is hidden. Size picks the main window;
 		// visibility only breaks a tie.

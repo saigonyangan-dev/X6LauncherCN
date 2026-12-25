@@ -1,4 +1,4 @@
-// Package relayhome is the Relay Launcher main screen: one card per agent.
+// Package relayhome is the X6 启动器（国内版） main screen: one card per agent.
 package relayhome
 
 // Spec is one card on the main screen, in the order a customer sees them.

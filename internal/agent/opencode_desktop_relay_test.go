@@ -22,7 +22,7 @@ func fakeOpenCodeCLI(t *testing.T, v string) string {
 	return bin
 }
 
-// Relay Launcher's OpenCode card tells the CLI from the desktop app: on a
+// X6 启动器（国内版）'s OpenCode card tells the CLI from the desktop app: on a
 // Mac with only OpenCode.app, only the CLI, and both, it says which is
 // here, each with its own version, and either is OpenCode installed.
 func TestOpenCodeInstalledVariantsMac(t *testing.T) {

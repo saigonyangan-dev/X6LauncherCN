@@ -1,6 +1,6 @@
-name: Relay Launcher macOS
+name: X6 启动器（国内版） macOS
 
-# Builds Relay Launcher as a real Mac app on a GitHub-hosted Mac.
+# Builds X6 启动器（国内版） as a real Mac app on a GitHub-hosted Mac.
 # The package version is v0.1.24d-relay. This workflow does not upload:
 # v0.1.24d-relay is not published yet, and these files must not be
 # attached to v0.1.17-relay.
@@ -39,14 +39,14 @@ jobs:
         run: |
           set -eu
           echo "Built v0.1.24d-relay. Not uploaded. v0.1.17-relay is left as it is."
-          ls -l dist/RelayLauncher-macos.dmg dist/RelayLauncher-macos.zip dist/RelayLauncher-macos-SHA256SUMS.txt
+          ls -l dist/X6LauncherCN-macos.dmg dist/X6LauncherCN-macos.zip dist/X6LauncherCN-macos-SHA256SUMS.txt
 
       - name: Keep the package as a workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RelayLauncher-macos
+          name: X6LauncherCN-macos
           path: |
-            dist/RelayLauncher-macos.dmg
-            dist/RelayLauncher-macos.zip
-            dist/RelayLauncher-macos-SHA256SUMS.txt
+            dist/X6LauncherCN-macos.dmg
+            dist/X6LauncherCN-macos.zip
+            dist/X6LauncherCN-macos-SHA256SUMS.txt
           retention-days: 14

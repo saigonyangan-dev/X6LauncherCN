@@ -124,10 +124,10 @@ func relayClickPage(js, css string) string {
 <link rel="stylesheet" href="file://` + css + `">
 </head><body class="window">
 <script>
-window.bootPrefs = { product: "Relay Launcher", lang: "en" };
+window.bootPrefs = { product: "X6 启动器（国内版）", lang: "en" };
 window.relayFixture = {
   version: "v0.1.19-relay",
-  console: "https://console.x6.ai",
+  console: "https://x6.huibuluo.com",
   session: { loggedIn: true, line: "cn", org: "Northwind", balance: "1", currency: "USD" },
   cards: [
     { id: "codex", name: "Codex", installed: true, wired: false, icon: "codex" },
@@ -200,7 +200,7 @@ func TestRelaySyncSkipsStateInMainWindow(t *testing.T) {
 <html lang="en"><head><meta charset="utf-8"></head><body class="` + body + `">
 <div id="view-agents"></div><div id="view-providers"></div>
 <script>
-window.bootPrefs = { product: "Relay Launcher", lang: "en" };
+window.bootPrefs = { product: "X6 启动器（国内版）", lang: "en" };
 window.calls = [];
 window.state = { agents: [] };
 window.view = "agents"; window.adding = false; window.editing = null; window.draft = null; window.list = true;

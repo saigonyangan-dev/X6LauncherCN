@@ -24,6 +24,9 @@ var relayModelsOnce sync.Once
 
 func relayHomeRoutes(mux *http.ServeMux, w Windows) {
 	relayUpdateRoutes(mux, w)
+	relayhome.SetModelsRefresh(func(ctx context.Context) error {
+		return x6.RefreshModels(ctx)
+	})
 	if w != nil {
 		// signed in: x6's /v1/models now and every 30 minutes, the
 		// connected apps written again when it changes

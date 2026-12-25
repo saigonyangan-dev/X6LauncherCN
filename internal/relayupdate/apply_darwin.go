@@ -49,7 +49,7 @@ func bundle() (string, error) {
 			return p, nil
 		}
 	}
-	return "", errors.New("Relay Launcher is not running from an .app")
+	return "", errors.New("X6 启动器（国内版） is not running from an .app")
 }
 
 // apply unpacks the downloaded zip beside the running app (the same
@@ -63,7 +63,7 @@ func apply(zip string) error {
 	parent := filepath.Dir(app)
 	tmp, err := os.MkdirTemp(parent, ".relay-update-")
 	if err != nil {
-		return fmt.Errorf("cannot write to %s; move Relay Launcher to Applications or update by hand: %w", parent, err)
+		return fmt.Errorf("cannot write to %s; move X6 启动器（国内版） to Applications or update by hand: %w", parent, err)
 	}
 	if out, err := exec.Command("/usr/bin/ditto", "-x", "-k", zip, tmp).CombinedOutput(); err != nil {
 		os.RemoveAll(tmp)

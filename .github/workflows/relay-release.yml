@@ -1,6 +1,6 @@
-name: Relay Launcher release
+name: X6 启动器（国内版） release
 
-# Builds Relay Launcher for Windows (cross-compiled on Linux, NSIS setup)
+# Builds X6 启动器（国内版） for Windows (cross-compiled on Linux, NSIS setup)
 # and macOS (a GitHub-hosted Mac), then publishes both as one GitHub
 # Release under the tag given. The in-app updater does not read this
 # release directly: the publisher signs relay/update.json (on the
@@ -44,10 +44,10 @@ jobs:
         run: sh build/windows/package-relay.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: RelayLauncher-windows
+          name: X6LauncherCN-windows
           path: |
-            dist/RelayLauncher-Setup.exe
-            dist/RelayLauncher-windows-amd64.zip
+            dist/X6LauncherCN-Setup.exe
+            dist/X6LauncherCN-windows-amd64.zip
           retention-days: 14
 
   macos:
@@ -65,10 +65,10 @@ jobs:
         run: sh build/darwin/package-relay.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: RelayLauncher-macos
+          name: X6LauncherCN-macos
           path: |
-            dist/RelayLauncher-macos.dmg
-            dist/RelayLauncher-macos.zip
+            dist/X6LauncherCN-macos.dmg
+            dist/X6LauncherCN-macos.zip
           retention-days: 14
 
   release:
@@ -88,5 +88,5 @@ jobs:
           ls -l out
           ( cd out && sha256sum * > SHA256SUMS.txt )
           cat out/SHA256SUMS.txt
-          printf 'Relay Launcher %s\n\nWindows: RelayLauncher-Setup.exe\nmacOS: RelayLauncher-macos.dmg\n\nInstalled copies from v0.1.24d on update themselves in the app.\n' "$TAG" > notes.md
+          printf 'X6 启动器（国内版） %s\n\nWindows: X6LauncherCN-Setup.exe\nmacOS: X6LauncherCN-macos.dmg\n\nInstalled copies from v0.1.24d on update themselves in the app.\n' "$TAG" > notes.md
           gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md --latest

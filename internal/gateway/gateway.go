@@ -3515,11 +3515,18 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			checked = g.Ref()
 		}
 		st, msg := keyModelRefusal(w, keyWho, checked)
-		if st == http.StatusForbidden && !(isGroup && groupBarred(keyWho, g)) && moved == nil && checked != call.Model {
+		// A Desktop check names the model it was served on (#4175). Any
+		// other stand-in that lands on a model this key may not use must
+		// not name that model when the client asked for one the key was
+		// never given: the refusal would tell the key a group or model
+		// its lists leave out.
+		named := call.Model
+		rename := checked != named && (moved == nil || !desktopCheck && keyAskedHeld(r, keyWho, keyHeld, named))
+		if st == http.StatusForbidden && !(isGroup && groupBarred(keyWho, g)) && rename {
 			// a model no stand-in moved is named as the client sent it,
 			// a bare id, an alias or auto/<model>: the provider magpie
 			// found it at is not the key's to learn (aiandcloud on X)
-			msg = keyModelError(keyWho, call.Model)
+			msg = keyModelError(keyWho, named)
 		}
 		call.Status, call.Error = st, "model not allowed for the gateway key"
 		if st == http.StatusTooManyRequests {
@@ -7378,7 +7385,7 @@ func (s *Server) forward(ctx context.Context, p provider.Provider, to provider.P
 		return skippedPair(why), nil
 	}
 	body = adaptPair(pairAgent(ctx), model, string(to), body)
-	body = prepareRelay(p, to, body)
+	body = prepareRelay(p, to, model, body)
 	body = clampRelayOutput(p, to, model, body)
 	if eff := gjson.GetBytes(body, "reasoning_effort").String(); eff != "" || gjson.GetBytes(body, "output_config.effort").Exists() || gjson.GetBytes(body, "thinking.type").Exists() {
 		log.Printf("gateway: %s thinking=%s output_config.effort=%s reasoning_effort=%s", model, gjson.GetBytes(body, "thinking.type").String(), gjson.GetBytes(body, "output_config.effort").String(), eff)

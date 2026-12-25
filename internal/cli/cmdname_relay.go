@@ -2,4 +2,4 @@
 
 package cli
 
-func cmdName() string { return "RelayLauncher" }
+func cmdName() string { return "X6LauncherCN" }

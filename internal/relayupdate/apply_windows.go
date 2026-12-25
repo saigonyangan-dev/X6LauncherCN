@@ -11,7 +11,7 @@ import (
 
 // apply starts the downloaded setup silently over the folder this program
 // runs from. /UPDATE has setup wait for this process to let go of
-// RelayLauncher.exe, keep the shortcuts the user has, and start the new
+// X6LauncherCN.exe, keep the shortcuts the user has, and start the new
 // version when it is done. /D must come last and is not quoted.
 func apply(setup string) error {
 	exe, err := os.Executable()

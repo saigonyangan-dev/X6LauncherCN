@@ -2249,13 +2249,13 @@ type dshKind struct {
 // Chat provider's, a sign-in served through its agent's own API — on
 // magpie's first route, which keeps its key.
 var dshKinds = []dshKind{
-	{dshRoute, "openai-completions", "Magpie"},
-	{dshRoute + "-responses", "openai-responses", "Magpie · Responses"},
-	{dshRoute + "-anthropic", "anthropic-messages", "Magpie · Anthropic"},
+	{dshRoute, "openai-completions", productTitle()},
+	{dshRoute + "-responses", "openai-responses", productTitle() + " · Responses"},
+	{dshRoute + "-anthropic", "anthropic-messages", productTitle() + " · Anthropic"},
 	// Discord (01huadalang): dsh 支持 gemini 协议了 — a Gemini served on
 	// Google's API, asked on it with its thought signatures kept, for a
 	// dsh that knows it (dshAsked)
-	{dshRoute + "-gemini", dshGeminiAPI, "Magpie · Gemini"},
+	{dshRoute + "-gemini", dshGeminiAPI, productTitle() + " · Gemini"},
 }
 
 // isDshRoute reports whether a provider route dsh names is one of magpie's.

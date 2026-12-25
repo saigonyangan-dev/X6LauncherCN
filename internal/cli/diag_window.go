@@ -12,7 +12,7 @@ func diagWindowArgs(args []string) (action string, ok bool, err error) {
 		return "", true, nil
 	}
 	if len(args) != 2 {
-		return "", true, fmt.Errorf("usage: RelayLauncher.exe --diag-window [minimize|restore|hide|show|drag]")
+		return "", true, fmt.Errorf("usage: X6LauncherCN.exe --diag-window [minimize|restore|hide|show|drag]")
 	}
 	switch args[1] {
 	case "minimize", "restore", "hide", "show", "drag":

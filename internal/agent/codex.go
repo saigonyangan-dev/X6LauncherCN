@@ -997,7 +997,7 @@ func codexIn(at place) *Agent {
 		// the budget left threads for the next sync, which may be hours
 		// away: ask for it now
 		if more {
-			codexThreadsAgain()
+			threadsAgain()
 		}
 	}
 	// mirrorsTaken are the mirrors takeMirrors pointed at magpie (#1796)
@@ -1119,7 +1119,7 @@ func codexIn(at place) *Agent {
 			codexThreadsLater(dir, from)
 		}
 		if more {
-			codexThreadsAgain()
+			threadsAgain()
 		}
 		if len(ids) == 0 {
 			return
@@ -1637,7 +1637,7 @@ func codexIn(at place) *Agent {
 			codexThreadsLater(dir, "openai")
 		}
 		if more {
-			codexThreadsAgain()
+			threadsAgain()
 		}
 		if len(ids) == 0 {
 			return
@@ -3230,6 +3230,23 @@ func init() { codexThreadsAgain = SyncCatalogSoon }
 // Sync is asked for.
 var codexThreadsWait = 15 * time.Second
 
+// threadsAgain and threadsWait read the hooks a test replaces. The wait
+// goroutine and the test cleanup otherwise race on those variables.
+func threadsAgain() {
+	codexThreadsMu.Lock()
+	fn := codexThreadsAgain
+	codexThreadsMu.Unlock()
+	if fn != nil {
+		fn()
+	}
+}
+
+func threadsWait() time.Duration {
+	codexThreadsMu.Lock()
+	defer codexThreadsMu.Unlock()
+	return codexThreadsWait
+}
+
 // codexThreadsFor is how long codexThreadsLater keeps looking, in
 // nanoseconds: a thread the Codex app keeps open all day waits for the
 // next Sync after it. Read at each look, so a test ends a wait by
@@ -3271,7 +3288,7 @@ func codexThreadsLater(dir, p string) {
 		delete(codexThreadsPending, key)
 		codexThreadsMu.Unlock()
 	}
-	wait := codexThreadsWait
+	wait := threadsWait()
 	go func() {
 		for start := time.Now(); time.Since(start) < time.Duration(codexThreadsFor.Load()); {
 			time.Sleep(wait)
@@ -3279,7 +3296,7 @@ func codexThreadsLater(dir, p string) {
 				// let go first: the Sync it asks for may find another
 				// thread busy and ask again
 				done()
-				codexThreadsAgain()
+				threadsAgain()
 				return
 			}
 		}

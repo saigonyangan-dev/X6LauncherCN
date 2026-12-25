@@ -40,7 +40,7 @@ func TestWebView2Notice(t *testing.T) {
 		if !strings.Contains(body, "winget install Microsoft.EdgeWebView2Runtime") {
 			t.Errorf("%s: no winget command in %q", lang, body)
 		}
-		relay := strings.Contains(title, "Relay Launcher")
+		relay := strings.Contains(title, "X6 启动器（国内版）")
 		if relay {
 			if strings.Contains(title, "magpie") || strings.Contains(body, "magpie") {
 				t.Errorf("%s: still says magpie: %q / %q", lang, title, body)

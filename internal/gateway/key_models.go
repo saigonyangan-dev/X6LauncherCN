@@ -778,6 +778,23 @@ func (s *Server) onKeys(r *http.Request, p provider.Provider, model, asked strin
 	return cs, 0, ""
 }
 
+// keyAskedHeld says the gateway key may not use id, the model as the
+// client named it. An id the catalog does not serve is not the key's.
+func keyAskedHeld(r *http.Request, who access.Identity, held bool, id string) bool {
+	if !held || id == "" {
+		return false
+	}
+	if gid, ok := keyGroupFor(r, id); ok {
+		g, ms, found := provider.FindGroup(gid)
+		return !found || !groupGiven(r, who, held, g, ms)
+	}
+	p, model, ok := provider.Resolve(id)
+	if !ok {
+		return true
+	}
+	return !modelAllowed(who, p, model)
+}
+
 // keyModelError is what a request for a model its key may not use is told.
 func keyModelError(who access.Identity, model string) string {
 	return fmt.Sprintf("The gateway key %q may not use %s; it may use %s. Change the key's models in magpie's Gateway page, or use a model it has.",

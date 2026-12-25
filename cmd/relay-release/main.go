@@ -1,10 +1,10 @@
-// Command relay-release writes and signs Relay Launcher's update manifest
+// Command relay-release writes and signs X6 启动器（国内版）'s update manifest
 // (relay/update.json and relay/update.json.sig), which installed copies
 // read to update themselves (internal/relayupdate).
 //
 //	go run ./cmd/relay-release -key <private-key-file> -version 0.1.25 \
-//	  -tag relay-v0.1.25 -windows dist/RelayLauncher-Setup.exe \
-//	  -darwin dist/RelayLauncher-macos.zip -notes-zh "…" -notes-en "…"
+//	  -tag relay-v0.1.25 -windows dist/X6LauncherCN-Setup.exe \
+//	  -darwin dist/X6LauncherCN-macos.zip -notes-zh "…" -notes-en "…"
 //
 // The private key is a file the publisher keeps; it is never in the
 // repository.

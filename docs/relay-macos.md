@@ -1,4 +1,4 @@
-# Relay Launcher on macOS
+# X6 启动器（国内版） on macOS
 
 The Mac app is built on a GitHub-hosted Mac (`macos-latest`) by
 [`.github/workflows/relay-macos.yml`](../.github/workflows/relay-macos.yml),
@@ -13,10 +13,10 @@ attached to `v0.1.17-relay`.
 
 ## What the package is
 
-- `Relay Launcher.app`, displayed as Relay Launcher, bundle id
-  `x6.relay-launcher`, executable `RelayLauncher`.
-- A disk image `RelayLauncher-macos.dmg` and a zip of the app,
-  `RelayLauncher-macos.zip`.
+- `X6 Launcher CN.app`, displayed as X6 启动器（国内版）, bundle id
+  `x6.x6-launcher-cn`, executable `X6LauncherCN`.
+- A disk image `X6LauncherCN-macos.dmg` and a zip of the app,
+  `X6LauncherCN-macos.zip`.
 - Apple Silicon, and Intel as well when the amd64 build links. The
   checksum file records which.
 - Ad-hoc signed (`codesign --sign -`) so Apple Silicon can run the
@@ -32,10 +32,10 @@ on a Mac when it was packed. Those checks are for a Mac.
 
 | What | Where |
 | --- | --- |
-| Settings, providers, usage | `~/.config/relay-launcher` |
-| Log | `~/Library/Logs/relay-launcher` |
-| Cache that can be fetched again | `~/.cache/relay-launcher` |
-| Gateway | `127.0.0.1:3426` |
+| Settings, providers, usage | `~/.config/x6-launcher-cn` |
+| Log | `~/Library/Logs/x6-launcher-cn` |
+| Cache that can be fetched again | `~/.cache/x6-launcher-cn` |
+| Gateway | `127.0.0.1:3427` |
 
 A folder named `data`, or a file named `.portable`, beside the `.app`
 makes it portable, the same rule as the Windows build.
@@ -80,5 +80,5 @@ found on a Mac. The Windows installer path for ZCode
 (`%LOCALAPPDATA%\Programs\ZCode\ZCode.exe`) is still the Windows check.
 
 Signed rules are the copy embedded in the binary, then a newer signed
-copy from the GitHub file this branch publishes, then `x6.ai` when that
-address is still configured. The unsigned rules repository is not used.
+copy from the GitHub file this branch publishes, then the jsDelivr
+mirror. The unsigned rules repository is not used.

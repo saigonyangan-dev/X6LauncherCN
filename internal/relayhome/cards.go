@@ -9,7 +9,7 @@ import (
 	"github.com/yetone/magpie/internal/caps"
 	"github.com/yetone/magpie/internal/gateway"
 	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/x6harness"
+	"github.com/yetone/magpie/internal/x6cn"
 )
 
 // Choice is one row in the model or effort menu.
@@ -66,11 +66,10 @@ type Home struct {
 }
 
 // Build reads each spec from the agents installed here.
-func Build(version string, session x6harness.Status) Home {
-	line, err := x6harness.LineByID(session.Line)
-	console := "https://console.x6.ai"
-	if err == nil && line.Console != "" {
-		console = line.Console
+func Build(version string, session x6cn.Status) Home {
+	console := session.Console
+	if console == "" {
+		console = x6cn.SiteURL()
 	}
 	rev, banner := Notice()
 	rulesRev, rulesSrc, _ := caps.Status()

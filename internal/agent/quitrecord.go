@@ -9,7 +9,7 @@ import (
 	"github.com/yetone/magpie/internal/settings"
 )
 
-// QuitRecord is what Relay Launcher's quit leaves for its next start:
+// QuitRecord is what X6 启动器（国内版）'s quit leaves for its next start:
 // when the quit put the agents back, and whether Codex's fast mode was on
 // then (the quit turns it off with the rest of Codex's config, and the
 // start turns it on again once Codex is connected again).

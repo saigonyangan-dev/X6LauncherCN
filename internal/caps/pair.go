@@ -194,6 +194,10 @@ func Rewrite(agent, model, proto string, body []byte, fact Fact) []byte {
 		if next := Nearest(def, efforts); next != "" {
 			setEffort(proto, m, next)
 		}
+	} else if asked := effortOf(proto, m); asked != "" && len(efforts) == 0 {
+		// No source named levels for this id. Drop the effort the agent
+		// sent rather than pass a field the upstream may refuse.
+		clearEffort(proto, m)
 	}
 	if thinking == "forced" {
 		forceThinking(proto, m)
@@ -283,6 +287,29 @@ func setEffort(proto string, m map[string]any, effort string) {
 	default:
 		m["reasoning_effort"] = effort
 	}
+}
+
+func clearEffort(proto string, m map[string]any) {
+	switch proto {
+	case "responses":
+		delete(m, "reasoning")
+	case "anthropic":
+		if oc, _ := m["output_config"].(map[string]any); oc != nil {
+			delete(oc, "effort")
+			if len(oc) == 0 {
+				delete(m, "output_config")
+			}
+		}
+	case "gemini":
+		if gc, _ := m["generationConfig"].(map[string]any); gc != nil {
+			delete(gc, "thinkingConfig")
+		}
+	default:
+		delete(m, "reasoning_effort")
+		delete(m, "reasoning")
+	}
+	delete(m, "thinking")
+	delete(m, "enable_thinking")
 }
 
 func forceThinking(proto string, m map[string]any) {

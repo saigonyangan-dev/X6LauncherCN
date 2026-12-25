@@ -134,14 +134,18 @@ func compileRuleSlice(rules []rule) []rule {
 	return out
 }
 
-// Normalize strips a provider prefix and a relay suffix so a rule
-// written for the vendor's id also matches the relay's id. The relay
-// appends -discount, and -default on some Gemini ids.
+// Normalize strips a provider prefix, a Claude [1m] mark, and a relay
+// suffix so a rule written for the vendor's id also matches the relay's
+// id. The relay appends -discount, and -default on some Gemini ids.
+// Nested prefixes such as x6-cn/zhipu/glm-5.4-discount keep the last
+// segment. The gateway still sends the original id upstream.
 func Normalize(id string) string {
 	id = strings.ToLower(strings.TrimSpace(id))
+	id = strings.TrimSuffix(id, "[1m]")
 	if i := strings.LastIndex(id, "/"); i >= 0 {
 		id = id[i+1:]
 	}
+	id = strings.TrimSuffix(id, "[1m]")
 	for {
 		next := strings.TrimSuffix(strings.TrimSuffix(id, "-discount"), "-default")
 		if next == id {
@@ -274,7 +278,40 @@ func Resolve(id string, in Input) Fact {
 	if out.EffortField == "" && len(out.Efforts) > 0 {
 		out.EffortField = "reasoning_effort"
 	}
+	// A model the table does not name still gets a usable fact: tools on,
+	// a conservative window, Chat upstream, and no invented effort levels.
+	// Agents can list it, and the gateway does not send reasoning fields
+	// the new id may refuse. Known fields are left as the sources set them.
+	if in.Probe == nil && !namedByRules(out.Sources) {
+		if out.Context == 0 {
+			out.Context = 128000
+		}
+		if out.MaxOutput == 0 {
+			out.MaxOutput = 8192
+		}
+		if !out.ToolsSet {
+			out.Tools = true
+			out.ToolsSet = true
+		}
+		if !out.VisionSet {
+			out.Vision = false
+			out.VisionSet = true
+		}
+		if len(out.Upstream) == 0 {
+			out.Upstream = []string{"chat"}
+		}
+		out.Sources = append(out.Sources, "fallback")
+	}
 	return out
+}
+
+func namedByRules(sources []string) bool {
+	for _, src := range sources {
+		if src == "docs" || src == "zcode" || src == "magpie" || src == "probe" {
+			return true
+		}
+	}
+	return false
 }
 
 // upstreamOf is the last matching rule's protocol list. The relay is

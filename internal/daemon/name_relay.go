@@ -3,4 +3,4 @@
 package daemon
 
 // Name is this build's service name, not upstream magpie's.
-const Name = "relay-launcher"
+const Name = "x6-launcher-cn"

@@ -5,7 +5,7 @@ package applog
 import "testing"
 
 func TestRelayLogNamesTheLauncher(t *testing.T) {
-	if startedName() != "Relay Launcher" {
+	if startedName() != "X6 启动器（国内版）" {
 		t.Fatal(startedName())
 	}
 }

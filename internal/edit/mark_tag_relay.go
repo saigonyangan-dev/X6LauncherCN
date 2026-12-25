@@ -2,4 +2,4 @@
 
 package edit
 
-const MarkTag = "RelayLauncher: "
+const MarkTag = "X6LauncherCN: "

@@ -7,8 +7,8 @@
   "RT_MANIFEST": {
     "#1": {
       "0409": {
-        "identity": { "name": "x6.ai.RelayLauncher", "version": "" },
-        "description": "Relay Launcher",
+        "identity": { "name": "huibuluo.X6LauncherCN", "version": "" },
+        "description": "X6 启动器（国内版）",
         "minimum-os": "win10",
         "execution-level": "as invoker",
         "ui-access": false,
@@ -32,27 +32,27 @@
         "fixed": { "file_version": "0.1.30.0", "product_version": "0.1.30.0" },
         "info": {
           "0409": {
-            "CompanyName": "x6.ai",
-            "FileDescription": "Relay Launcher",
+            "CompanyName": "X6",
+            "FileDescription": "X6 启动器（国内版）",
             "LegalCopyright": "© 2026 yetone · MIT",
-            "OriginalFilename": "RelayLauncher.exe",
-            "ProductName": "Relay Launcher",
+            "OriginalFilename": "X6LauncherCN.exe",
+            "ProductName": "X6 启动器（国内版）",
             "Comments": "Connect installed coding agents to one X6 account."
           },
           "0804": {
-            "CompanyName": "x6.ai",
-            "FileDescription": "Relay Launcher",
+            "CompanyName": "X6",
+            "FileDescription": "X6 启动器（国内版）",
             "LegalCopyright": "© 2026 yetone · MIT",
-            "OriginalFilename": "RelayLauncher.exe",
-            "ProductName": "Relay Launcher",
+            "OriginalFilename": "X6LauncherCN.exe",
+            "ProductName": "X6 启动器（国内版）",
             "Comments": "把已安装的编程助手接到同一个 X6 账户。"
           },
           "0404": {
-            "CompanyName": "x6.ai",
-            "FileDescription": "Relay Launcher",
+            "CompanyName": "X6",
+            "FileDescription": "X6 启动器（国内版）",
             "LegalCopyright": "© 2026 yetone · MIT",
-            "OriginalFilename": "RelayLauncher.exe",
-            "ProductName": "Relay Launcher",
+            "OriginalFilename": "X6LauncherCN.exe",
+            "ProductName": "X6 启动器（国内版）",
             "Comments": "把已安裝的程式設計助手接到同一個 X6 帳戶。"
           }
         }

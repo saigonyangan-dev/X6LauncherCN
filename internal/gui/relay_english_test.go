@@ -17,10 +17,10 @@ func TestEnglishDefaultOrgHasNoCJK(t *testing.T) {
 	html := `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"></head><body>
 <script>
-window.bootPrefs = { product: "Relay Launcher", lang: "en" };
+window.bootPrefs = { product: "X6 启动器（国内版）", lang: "en" };
 window.relayFixture = {
   version: "v0.1.19-relay",
-  console: "https://console.x6.ai",
+  console: "https://x6.huibuluo.com",
   rulesRevision: "2026-12-05.1",
   session: { loggedIn: true, line: "cn", org: "默认组织", balance: "36.17871", currency: "USD" },
   cards: [
@@ -55,7 +55,7 @@ var lines = [];
 function check(label) {
   ["home", "settings"].forEach(function (p) {
     window.relayShow(p);
-    var text = bits(document.getElementById("relayShell"));
+    var text = bits(document.getElementById("relayShell")).split("X6 启动器（国内版）").join("");
     var bad = text.match(cjk);
     if (bad) lines.push(label + " " + p + " has " + bad[0] + " in " + JSON.stringify(text));
     if (label === "default" && text.indexOf("Default organization") < 0) lines.push(label + " " + p + " missing Default organization");

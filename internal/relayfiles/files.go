@@ -56,8 +56,8 @@ func Paths(id, config string) []string {
 			filepath.Join(d, "auth.json"),
 			filepath.Join(d, "magpie-models.json"),
 			filepath.Join(d, "magpie-desktop-models.json"),
-			filepath.Join(d, "relay-launcher-models.json"),
-			filepath.Join(d, "relay-launcher-desktop-models.json"),
+			filepath.Join(d, "x6-launcher-cn-models.json"),
+			filepath.Join(d, "x6-launcher-cn-desktop-models.json"),
 		)
 	}
 	return out

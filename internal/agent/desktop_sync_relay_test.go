@@ -23,13 +23,13 @@ func TestClaudeDesktopConnectAndSyncWithEffortRows(t *testing.T) {
 	for i := range models {
 		models[i] = fmt.Sprintf("vendor/model-%02d", i)
 	}
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6", Chat: "http://127.0.0.1:1/v1", Key: "k", Models: models}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6", Chat: "http://127.0.0.1:1/v1", Key: "k", Models: models}); err != nil {
 		t.Fatal(err)
 	}
 	var first string
 	n := 0
 	for _, e := range provider.Catalog() {
-		if e.Provider == nil || e.Provider.ID != "x6-relay" {
+		if e.Provider == nil || e.Provider.ID != "x6-cn" {
 			continue
 		}
 		if first == "" {

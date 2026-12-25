@@ -114,7 +114,7 @@ func codexImportModels(configPath, catalogPath string) []string {
 	}
 	clean := filepath.Clean(catalogPath)
 	homeDir := appdir.CodexHomeIn(home)
-	if clean == filepath.Join(homeDir, "magpie-models.json") || clean == filepath.Join(homeDir, "relay-launcher-models.json") {
+	if clean == filepath.Join(homeDir, "magpie-models.json") || clean == filepath.Join(homeDir, "x6-launcher-cn-models.json") {
 		return nil
 	}
 	b, err := os.ReadFile(catalogPath)

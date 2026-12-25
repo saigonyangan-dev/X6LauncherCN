@@ -81,6 +81,12 @@ func TestFreedHeapLeavesFootprint(t *testing.T) {
 	if testing.Short() {
 		t.Skip("builds the runtime")
 	}
+	if out, err := exec.Command("go", "env", "GOROOT", "GOMODCACHE").Output(); err == nil {
+		lines := strings.Split(strings.TrimSpace(string(out)), "\n")
+		if len(lines) == 2 && lines[1] != "" && strings.HasPrefix(lines[0], lines[1]) {
+			t.Skip("Go's overlay cannot replace a runtime file inside the module cache")
+		}
+	}
 	flag := overlay(t)
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "main.go"), []byte(freed), 0o644); err != nil {

@@ -4412,7 +4412,7 @@ function panelQuotasNow(again) {
 // pointer crossing into the window blanked the Usage chart each time.
 async function load(again) {
   again = again === true;
-  // Relay Launcher's main window shows #relayShell alone, and relayhome.js
+  // X6 启动器（国内版）'s main window shows #relayShell alone, and relayhome.js
   // reads /api/relay/home and /api/x6/session itself. A state read here drew
   // the hidden upstream pages from an answer that can take seconds (#1519);
   // right after login it was most of what blocked the page until WebView2
@@ -19763,7 +19763,7 @@ function applyPrefs(s, rate) {
   // MAGPIE_NAME; starballl on X), as boot.js did for the first paint; the
   // app's windows keep theirs
   const named = s.name || s.nameEnv;
-  if (web) document.title = named ? named + " · Relay Launcher" : "Relay Launcher";
+  if (web) document.title = named ? named + " · X6 启动器（国内版）" : "X6 启动器（国内版）";
   // accounts hidden while personal data is masked, until chosen otherwise
   window.hideAccounts?.follow(!!s.redactPersonal);
   // this browser's choice from before it was a setting, carried over once
@@ -20445,7 +20445,7 @@ function renderSettings() {
 // picked (1ooogle on X), the app's own menu rather than six segments.
 function renderLangPick(s, keep) {
   const b = $("#langPick");
-  const locales = window.bootPrefs?.product === "Relay Launcher"
+  const locales = window.bootPrefs?.product === "X6 启动器（国内版）"
     ? LOCALES.filter(([id]) => id === "system" || id === "en" || id === "zh" || id === "zh-TW")
     : LOCALES;
   const chosen = locales.some(([id]) => id === s.lang) ? s.lang : "system";

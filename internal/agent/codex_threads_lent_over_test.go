@@ -132,10 +132,17 @@ func TestCodexThreadsLeftByTheBudgetAskAgain(t *testing.T) {
 		packThread(t, codexThreadOn(t, dir, id, "openai"))
 	}
 	asked := 0
+	codexThreadsMu.Lock()
 	oldAgain, oldBudget := codexThreadsAgain, packedBudget
 	codexThreadsAgain = func() { asked++ }
+	codexThreadsMu.Unlock()
 	packedBudget = 1
-	t.Cleanup(func() { codexThreadsAgain, packedBudget = oldAgain, oldBudget })
+	t.Cleanup(func() {
+		codexThreadsMu.Lock()
+		codexThreadsAgain = oldAgain
+		codexThreadsMu.Unlock()
+		packedBudget = oldBudget
+	})
 	cx := codex(home)
 	if err := cx.Fields[0].Set("fake/m1"); err != nil {
 		t.Fatal(err)

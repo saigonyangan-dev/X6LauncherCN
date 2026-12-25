@@ -200,6 +200,9 @@ func Merge(body []byte, cur settings.Settings, web bool) (settings.Settings, err
 	if _, sent := fields["conciseOutput"]; !sent {
 		in.ConciseOutput = cur.ConciseOutput
 	}
+	// The relay home saves whether quitting leaves connected apps pointed
+	// at the launcher, on its own route. A Settings save never writes it.
+	in.RelayKeepOnQuit = cur.RelayKeepOnQuit
 	// nor the time zone, saved by its own row (JackyFill on X)
 	if _, sent := fields["timeZone"]; !sent {
 		in.TimeZone = cur.TimeZone

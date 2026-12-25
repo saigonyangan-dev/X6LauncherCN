@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/yetone/magpie/internal/appdir"
+	"github.com/yetone/magpie/internal/settings"
 )
 
 // ListeningFile is the file in magpie's config folder where the process
@@ -120,7 +121,7 @@ func loopbackURL(addr string) string {
 // is used when that process answers there as itself; else URL, the port in
 // Settings. Only the gateway itself listens by URL; every client asks here.
 func ClientURL() string {
-	if os.Getenv("MAGPIE_ADDR") != "" {
+	if os.Getenv(settings.GatewayAddrEnv()) != "" {
 		return URL()
 	}
 	if l, ok := ReadListening(); ok {

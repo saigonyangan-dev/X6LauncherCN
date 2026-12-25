@@ -87,20 +87,25 @@ func main() {
 		}
 	}
 	sortStrings(ids)
+	base := strings.TrimRight(os.Getenv("X6_CN_BASE_URL"), "/")
+	if base == "" {
+		base = "https://x6.huibuluo.com/v1"
+	}
+	origin := strings.TrimSuffix(base, "/v1")
 	if err := provider.Save(provider.Provider{
-		ID: "x6-relay", Name: "X6", Preset: "x6-relay", Key: key,
-		Chat: "https://api.x6.ai/v1", Responses: "https://api.x6.ai/v1", Anthropic: "https://api.x6.ai",
+		ID: "x6-cn", Name: "X6", Preset: "x6-cn", Key: key,
+		Chat: base, Responses: base, Anthropic: origin,
 		Models: ids,
 	}); err != nil {
 		fmt.Fprintln(os.Stderr, "save provider:", err)
 		os.Exit(1)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
-	listed, ferr := catalog.Fetch(ctx, "https://api.x6.ai/v1", key, false, nil)
+	listed, ferr := catalog.Fetch(ctx, base, key, false, nil)
 	cancel()
 	if ferr != nil {
 		fmt.Fprintf(os.Stderr, "model list: %s\n", scrub(ferr.Error(), key))
-	} else if err := catalog.SaveLive("x6-relay", "https://api.x6.ai/v1", listed); err != nil {
+	} else if err := catalog.SaveLive("x6-cn", base, listed); err != nil {
 		fmt.Fprintln(os.Stderr, "save list:", err)
 	} else {
 		fmt.Fprintf(os.Stderr, "model list: %d\n", len(listed))
@@ -562,7 +567,7 @@ func pixelPNG() string {
 }
 
 func build(base string, t task) (*http.Request, error) {
-	model := "x6-relay/" + t.Model
+	model := "x6-cn/" + t.Model
 	var path string
 	var body []byte
 	var err error

@@ -103,10 +103,10 @@ func TestRelayUsageReachesTheClient(t *testing.T) {
 		io.WriteString(w, "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"}}]}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n")
 	}))
 	t.Cleanup(up.Close)
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6", Preset: "x6-relay", Key: "k", Chat: up.URL + "/v1", Models: []string{"m"}}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6", Preset: "x6-cn", Key: "k", Chat: up.URL + "/v1", Models: []string{"m"}}); err != nil {
 		t.Fatal(err)
 	}
-	code, body := postAs(t, New(), "", `{"model":"x6-relay/m","stream":true,"messages":[{"role":"user","content":"hi"}]}`)
+	code, body := postAs(t, New(), "", `{"model":"x6-cn/m","stream":true,"messages":[{"role":"user","content":"hi"}]}`)
 	if code != 200 || !strings.Contains(body, "ok") || !strings.Contains(body, `"prompt_tokens"`) {
 		t.Fatalf("%d %s", code, body)
 	}
@@ -119,10 +119,10 @@ func TestRelayWholeReplyGainsUsage(t *testing.T) {
 		io.WriteString(w, `{"id":"c","choices":[{"index":0,"message":{"role":"assistant","content":"ok"},"finish_reason":"stop"}]}`)
 	}))
 	t.Cleanup(up.Close)
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6", Preset: "x6-relay", Key: "k", Chat: up.URL + "/v1", Models: []string{"m"}}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6", Preset: "x6-cn", Key: "k", Chat: up.URL + "/v1", Models: []string{"m"}}); err != nil {
 		t.Fatal(err)
 	}
-	code, body := postAs(t, New(), "", `{"model":"x6-relay/m","messages":[{"role":"user","content":"hi"}]}`)
+	code, body := postAs(t, New(), "", `{"model":"x6-cn/m","messages":[{"role":"user","content":"hi"}]}`)
 	if code != 200 || !strings.Contains(body, "ok") || !strings.Contains(body, `"prompt_tokens"`) {
 		t.Fatalf("%d %s", code, body)
 	}

@@ -51,19 +51,24 @@ func main() {
 	os.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	_ = agent.All()
 	models := modelIDs(*probePath, *only)
+	base := strings.TrimRight(os.Getenv("X6_CN_BASE_URL"), "/")
+	if base == "" {
+		base = "https://x6.huibuluo.com/v1"
+	}
+	origin := strings.TrimSuffix(base, "/v1")
 	if err := provider.Save(provider.Provider{
-		ID: "x6-relay", Name: "X6", Preset: "x6-relay", Key: key,
-		Chat: "https://api.x6.ai/v1", Responses: "https://api.x6.ai/v1", Anthropic: "https://api.x6.ai",
+		ID: "x6-cn", Name: "X6", Preset: "x6-cn", Key: key,
+		Chat: base, Responses: base, Anthropic: origin,
 		Models: models,
 	}); err != nil {
 		panic(err)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
-	listed, ferr := catalog.Fetch(ctx, "https://api.x6.ai/v1", key, false, nil)
+	listed, ferr := catalog.Fetch(ctx, base, key, false, nil)
 	cancel()
 	if ferr != nil {
 		fmt.Fprintf(os.Stderr, "model list: %s\n", scrub(ferr.Error(), key))
-	} else if err := catalog.SaveLive("x6-relay", "https://api.x6.ai/v1", listed); err != nil {
+	} else if err := catalog.SaveLive("x6-cn", base, listed); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 	} else {
 		fmt.Fprintf(os.Stderr, "model list %d\n", len(listed))
@@ -148,7 +153,7 @@ func mark(ok bool) string {
 }
 
 func runCheck(client *http.Client, base, key, model, check string) result {
-	id := "x6-relay/" + model
+	id := "x6-cn/" + model
 	switch check {
 	case "desktop_image":
 		return askPath(client, base, key, model, check, "/v1/messages", "Mozilla/5.0 Claude-Desktop", map[string]any{
@@ -294,7 +299,7 @@ func globalChecks(client *http.Client, base, key string, models []string) []resu
 	var out []result
 	// invalid key: the gateway accepts loopback without the upstream key.
 	// A wrong model id must come back as a readable error, not an empty body.
-	badModel := ask(client, base, key, "unknown", "unknown_model", chat("x6-relay/not-a-model", "hi", "", nil))
+	badModel := ask(client, base, key, "unknown", "unknown_model", chat("x6-cn/not-a-model", "hi", "", nil))
 	if badModel.Status >= 400 && badModel.Why != "" || badModel.Status >= 400 {
 		badModel.OK = true
 		badModel.Why = ""
@@ -302,7 +307,7 @@ func globalChecks(client *http.Client, base, key string, models []string) []resu
 	out = append(out, badModel)
 	// cancellation
 	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
-	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, base+"/v1/chat/completions", bytes.NewReader(mustJSON(chat("x6-relay/"+models[0], "Write a long story.", "", nil))))
+	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, base+"/v1/chat/completions", bytes.NewReader(mustJSON(chat("x6-cn/"+models[0], "Write a long story.", "", nil))))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer local")
 	req.Header.Set("User-Agent", "opencode/1.0")
@@ -322,7 +327,7 @@ func globalChecks(client *http.Client, base, key string, models []string) []resu
 		m := models[i]
 		go func() {
 			defer wg.Done()
-			r := ask(client, base, key, m, "concurrent", chat("x6-relay/"+m, "Reply ok.", "", nil))
+			r := ask(client, base, key, m, "concurrent", chat("x6-cn/"+m, "Reply ok.", "", nil))
 			if !r.OK {
 				mu.Lock()
 				fails++

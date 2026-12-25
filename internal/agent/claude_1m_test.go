@@ -67,17 +67,17 @@ func TestClaude1MMarked(t *testing.T) {
 	}
 	// a 1M model on the X6 relay is not marked: Claude Code 2.1.335
 	// refuses that id and does not send the turn
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6 Relay", Chat: "https://api.x6.ai/v1", Key: "k",
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6 国内站", Chat: "https://api.x6.ai/v1", Key: "k",
 		Models: []string{"wide"}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := catalog.SaveLive("x6-relay", "https://api.x6.ai/v1", []catalog.Model{{ID: "wide", Context: 1000000}}); err != nil {
+	if err := catalog.SaveLive("x6-cn", "https://api.x6.ai/v1", []catalog.Model{{ID: "wide", Context: 1000000}}); err != nil {
 		t.Fatal(err)
 	}
-	for _, v := range []string{"x6-relay/wide", "x6-relay/wide[1m]"} {
+	for _, v := range []string{"x6-cn/wide", "x6-cn/wide[1m]"} {
 		set("model", v)
-		if got := get("model"); got != "x6-relay/wide" {
-			t.Fatalf("x6-relay model %q written as %q", v, got)
+		if got := get("model"); got != "x6-cn/wide" {
+			t.Fatalf("x6-cn model %q written as %q", v, got)
 		}
 	}
 	set("haiku", "v/big")
@@ -148,8 +148,8 @@ func TestClaudeDisconnectKeepsExistingEnv(t *testing.T) {
 
 func TestClaudeFirstCall(t *testing.T) {
 	opts := []Option{
-		{Value: "magpie/x6-relay/openai/gpt-6.2-sol-discount", Ref: "x6-relay/openai/gpt-6.2-sol-discount"},
-		{Value: "magpie/x6-relay/anthropic/claude-haiku-5-5-discount", Ref: "x6-relay/anthropic/claude-haiku-5-5-discount"},
+		{Value: "magpie/x6-cn/openai/gpt-6.2-sol-discount", Ref: "x6-cn/openai/gpt-6.2-sol-discount"},
+		{Value: "magpie/x6-cn/anthropic/claude-haiku-5-5-discount", Ref: "x6-cn/anthropic/claude-haiku-5-5-discount"},
 		{Value: "magpie/other/claude-sonnet", Ref: "other/claude-sonnet"},
 	}
 	if got := claudeFirstCall(opts[0].Value, opts); got != opts[1].Value {

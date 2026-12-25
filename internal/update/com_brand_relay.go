@@ -8,12 +8,12 @@ import (
 )
 
 const ComEnv = "RELAY_LAUNCHER_COM"
-const comName = "RelayLauncher.com"
-const comMagic = "\x00relay-launcher-com-target"
+const comName = "X6LauncherCN.com"
+const comMagic = "\x00x6-launcher-cn-com-target"
 
-func comLabel() string { return "Relay Launcher" }
+func comLabel() string { return "X6 启动器（国内版）" }
 func comTemp() string  { return ".relay-com-*" }
 
 func comOwner(exe string) bool {
-	return strings.EqualFold(filepath.Base(exe), "RelayLauncher.exe")
+	return strings.EqualFold(filepath.Base(exe), "X6LauncherCN.exe")
 }

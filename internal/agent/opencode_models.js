@@ -7,7 +7,7 @@
 // With magpie not answering, the list magpie had when it wrote this file.
 const M = __MAGPIE__
 // This build's provider id. Upstream magpie writes "magpie"; the relay
-// launcher writes "relay-launcher", and looking up the other name leaves
+// launcher writes "x6-launcher-cn", and looking up the other name leaves
 // the provider with no models (OpenCode then says the model was not found).
 const ID = __ID__
 

@@ -56,7 +56,7 @@ func (l *Listener) serve(w http.ResponseWriter, r *http.Request) {
 	cb := Callback{Code: q.Get("code"), State: q.Get("state"), Error: q.Get("error")}
 	l.once.Do(func() { l.done <- cb })
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	fmt.Fprint(w, "<!doctype html><title>Relay Launcher</title><p>Relay Launcher received the X6 login. You can close this tab.</p>")
+	fmt.Fprint(w, "<!doctype html><title>X6 启动器（国内版）</title><p>X6 启动器（国内版） received the X6 login. You can close this tab.</p>")
 }
 
 // Wait returns the callback or ctx's error.

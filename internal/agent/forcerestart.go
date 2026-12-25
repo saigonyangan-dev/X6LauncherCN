@@ -1,6 +1,6 @@
 package agent
 
-// Relay Launcher's force restart (2026-12-10, 杨总): an agent reads its
+// X6 启动器（国内版）'s force restart (2026-12-10, 杨总): an agent reads its
 // config once, at start, so a copy already running when the launcher
 // connects it keeps calling its old endpoint until it is quit and opened
 // again. After Connect or Reconnect the launcher ends every running copy of

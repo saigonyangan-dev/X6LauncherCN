@@ -2,4 +2,4 @@
 
 package daemon
 
-const Label = "x6.relay-launcher.serve"
+const Label = "x6.x6-launcher-cn.serve"

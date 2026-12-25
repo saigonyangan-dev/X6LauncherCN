@@ -2,11 +2,11 @@
 
 package autostart
 
-const label = "x6.relay-launcher"
+const label = "x6.x6-launcher-cn"
 
-func runName() string     { return "Relay Launcher" }
-func desktopFile() string { return "relay-launcher.desktop" }
-func entryName() string   { return "Relay Launcher" }
+func runName() string     { return "X6 启动器（国内版）" }
+func desktopFile() string { return "x6-launcher-cn.desktop" }
+func entryName() string   { return "X6 启动器（国内版）" }
 func entryComment() string {
 	return "one key, every model"
 }

@@ -599,6 +599,28 @@ var notYet = map[string]string{
 	"GET /api/whatsnew":                          W,  // whatsnew.go
 	"POST /api/whatsnew/seen":                    W,  // whatsnew.go
 	"POST /api/whatsnew/today":                   W,  // whatsnew.go
+	"GET /api/relay/home":                        W,  // relayhome.go: the domestic home screen
+	"GET /api/relay/update":                      W,  // relay_update.go
+	"POST /api/relay/connect":                    A,  // relayhome.go
+	"POST /api/relay/disconnect":                 A,  // relayhome.go
+	"POST /api/relay/fast":                       A,  // relayhome.go
+	"POST /api/relay/open":                       W,  // relayhome.go
+	"POST /api/relay/pick":                       A,  // relayhome.go
+	"POST /api/relay/reapply":                    A,  // relayhome.go
+	"POST /api/relay/refresh":                    A,  // relayhome.go
+	"POST /api/relay/restore-on-quit":            W,  // relayhome.go
+	"POST /api/relay/rules":                      W,  // relayhome.go
+	"POST /api/relay/update/check":               W,  // relay_update.go
+	"POST /api/relay/update/install":             W,  // relay_update.go
+	"GET /api/x6/challenge":                      W,  // x6api.go: the captcha puzzle the login form draws
+	"GET /api/x6/session":                        W,  // x6api.go
+	"GET /api/x6/settings":                       W,  // x6api.go
+	"POST /api/x6/login":                         W,  // x6api.go: email or a pasted API key
+	"POST /api/x6/login/2fa":                     W,  // x6api.go
+	"POST /api/x6/logout":                        W,  // x6api.go
+	"POST /api/x6/sms/login":                     W,  // x6api.go
+	"POST /api/x6/sms/send":                      W,  // x6api.go
+	"POST /api/x6/verify":                        W,  // x6api.go
 }
 
 // guiRoutes are the /api routes internal/gui serves, as "METHOD /path".

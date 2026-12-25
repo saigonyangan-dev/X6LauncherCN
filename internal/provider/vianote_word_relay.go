@@ -2,4 +2,4 @@
 
 package provider
 
-const ViaMagpie = "via Relay Launcher"
+const ViaMagpie = "via X6 启动器（国内版）"

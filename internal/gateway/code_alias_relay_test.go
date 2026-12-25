@@ -22,8 +22,8 @@ func TestRelayAskedIsTheAliasClaudeCodeIsShown(t *testing.T) {
 }
 
 func TestRelayAliasHidesMagpieAndClaude(t *testing.T) {
-	effort := shownAlias("x6-relay/openai/gpt-6.2-sol-discount", true)
-	plain := shownAlias("x6-relay/qwen/qwen3.7-max-discount", false)
+	effort := shownAlias("x6-cn/openai/gpt-6.2-sol-discount", true)
+	plain := shownAlias("x6-cn/qwen/qwen3.7-max-discount", false)
 	picker := regexpMust(`^(?:claude-)?(?:fable|mythos)(?:-|$)`)
 	if !picker.MatchString(effort) || strings.Contains(effort, "magpie") || strings.Contains(effort, "claude-") || strings.Contains(effort, "gpt") {
 		t.Fatalf("effort id %q", effort)
@@ -41,11 +41,11 @@ func TestRelayAliasResolvesAndLegacyMagpieStillDoes(t *testing.T) {
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("XDG_CONFIG_HOME", home+"/.config")
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6", Chat: "http://127.0.0.1:1/v1", Key: "k",
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6", Chat: "http://127.0.0.1:1/v1", Key: "k",
 		Models: []string{"anthropic/claude-fable-5-2-discount", "openai/gpt-6.2-sol-discount"}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := provider.SetModelEfforts("x6-relay/anthropic/claude-fable-5-2-discount", []string{"low", "high", "max"}); err != nil {
+	if err := provider.SetModelEfforts("x6-cn/anthropic/claude-fable-5-2-discount", []string{"low", "high", "max"}); err != nil {
 		t.Fatal(err)
 	}
 	var fable provider.Entry

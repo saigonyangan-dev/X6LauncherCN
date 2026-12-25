@@ -1,7 +1,7 @@
-// Relay Launcher's main screen. Loaded for every build and does nothing
-// unless this page is Relay Launcher.
+// X6 启动器（国内版）'s main screen. Loaded for every build and does nothing
+// unless this page is X6 启动器（国内版）.
 (function () {
-  var on = window.relayFixture || (window.bootPrefs && bootPrefs.product === "Relay Launcher");
+  var on = window.relayFixture || (window.bootPrefs && bootPrefs.product === "X6 启动器（国内版）");
   if (!on) return;
   var css = document.createElement("link");
   css.rel = "stylesheet";
@@ -45,7 +45,7 @@
       variantCli: "CLI", variantApp: "Desktop", variantBoth: "CLI + Desktop", verCli: "CLI {v}", verApp: "Desktop {v}",
       noCommand: "{name} is not installed here: install its CLI, or add it to PATH.",
       updAvail: "Version {v} is available.", updGo: "Update and restart", updDl: "Downloading the update… {p}%",
-      updInst: "Installing. Relay Launcher restarts in a moment.", updFail: "The update did not finish.", updRetry: "Try again",
+      updInst: "Installing. X6 启动器（国内版） restarts in a moment.", updFail: "The update did not finish.", updRetry: "Try again",
       updLabel: "Updates", updCheck: "Check now", updLatest: "Up to date", updChecking: "Checking…", updNew: "{v} available",
       updNote: "Checks for a new version on start and every 6 hours. The update installs in place; no setup to download.",
       reopenHint: "If models don't respond after connecting, fully quit the agent app (including tray and background processes) and reopen it.",
@@ -204,7 +204,7 @@
         + '<button class="rh-hbtn" id="rhGear" type="button" title="' + esc(say("settings")) + '">' + GEAR + '<span class="rh-hlabel">' + say("settings") + '</span></button></div>'
       : "";
     return '<header class="rh-top"><img class="rh-mark" src="icons/x6-app.png" alt="" width="28" height="28">'
-      + '<div class="rh-id"><span class="rh-word">Relay Launcher</span><span class="rh-ver">' + esc(shortVer((home && home.version) || "")) + '</span></div>'
+      + '<div class="rh-id"><span class="rh-word">X6 启动器（国内版）</span><span class="rh-ver">' + esc(shortVer((home && home.version) || "")) + '</span></div>'
       + tools + caps() + '</header>';
   }
 
@@ -349,6 +349,9 @@
     api("relay/update/check", {}).then(function (u) { upd = u; draw(); }).catch(function () {});
   }
 
+  window.relayDraw = function () { draw(); };
+  window.relayRefresh = function () { return refreshHome(); };
+
   function draw() {
     shell.hidden = false;
     if (!home) { shell.innerHTML = header(false); return; }
@@ -358,19 +361,14 @@
     var busy = !!s.busy;
     var top = header(logged);
     if (!logged) {
-      // a login out in the browser: this page's own, or one the session
-      // says is waiting (a page reloaded meanwhile)
-      var waiting = signing || !!s.waiting;
-      var url = s.loginURL || loginURL;
-      var fail = err ? '<p class="rh-live" role="alert"><b>' + say("loginFail") + '</b> ' + say("loginWhy") + '</p>' : "";
+      var fail = err ? '<p class="rh-live" role="alert"><b>' + say("loginFail") + '</b> ' + esc(err) + '</p>' : "";
+      var form = typeof window.cnLoginHTML === "function" ? window.cnLoginHTML(s, fail) : "";
       shell.innerHTML = top + '<div class="rh-body rh-center"><div class="rh-card-login">'
         + '<img class="rh-bigmark" src="icons/x6-app.png" alt="" width="48" height="48">'
         + '<h1>' + say("loginTitle") + '</h1><p>' + say("loginLead") + '</p>' + fail
-        + '<div class="rh-field">' + say("line") + '</div><div class="rh-seg" id="rhLine">'
-        + seg("cn", say("china")) + seg("global", say("global")) + seg("auto", say("auto"))
-        + '</div><button class="rh-go primary' + (waiting ? " wait" : "") + '" id="rhLogin" type="button"' + (waiting ? " disabled" : "") + '>'
-        + (waiting ? say("loginWait") : (err ? say("retry") : say("login"))) + '</button>' + waitRow(url) + '</div></div>';
+        + form + '</div></div>';
       wire();
+      if (typeof window.cnLoginWire === "function") window.cnLoginWire();
       glassUp();
       return;
     }
@@ -388,7 +386,7 @@
       + '<section class="rh-account"><div style="min-width:0">'
       + '<div class="rh-num" title="' + esc(say("balance")) + '"><span class="rh-cur">' + esc(s.currency || "USD") + '</span>' + money(s.balance) + '</div>'
       + '<div class="rh-acct"><span class="rh-orgtext">' + esc(orgLine(s)) + '</span></div></div>'
-      + '<a class="rh-pay" id="rhTopup" href="' + esc(home.console || "https://console.x6.ai") + '">' + say("pay") + ARROW + '</a></section>'
+      + '<a class="rh-pay" id="rhTopup" href="' + esc(home.console || "https://x6.huibuluo.com") + '">' + say("pay") + ARROW + '</a></section>'
       + updLine(upd) + live + lost + again + banner
       + (cards.length ? '<section class="rh-panel rh-sheet">' + group(say("groupOn"), on, busy) + group(say("groupOff"), off, busy) + group(say("groupMissing"), missing, busy) + '</section>'
         + '<p class="rh-hint">' + esc(say("reopenHint")) + '</p>' : "")
@@ -420,7 +418,7 @@
         + kv("", '<button class="rh-out" id="rhOut" type="button">' + say("logout") + '</button>')
       : kv(say("account"), esc(say("off")), " rh-acct");
     shell.innerHTML = '<header class="rh-top"><button class="rh-back" id="rhBack" type="button">' + LEFT + say("settings") + '</button>'
-      + '<div class="rh-id"><span class="rh-word">Relay Launcher</span></div>'
+      + '<div class="rh-id"><span class="rh-word">X6 启动器（国内版）</span></div>'
       + caps() + '</header>'
       + '<div class="rh-body"><div class="rh-set"><h1>' + say("settings") + '</h1>'
       + '<section class="rh-panel rh-sheet"><div class="rh-group"><h2>' + say("account") + '</h2>' + account + '</div>'
@@ -558,27 +556,9 @@
   }
 
   function startLogin() {
-    // one already out in the browser: its page again, not a second login
-    if (signing || (home && home.session && home.session.waiting)) { reopenLogin(); return; }
-    signing = true;
-    cancelled = false;
-    copied = false;
-    loginURL = "";
-    err = "";
-    draw();
-    if (window.relayFixture) { signing = false; return; }
-    api("x6/login", { line: linePick, locale: document.documentElement.lang || "" }).then(function () {
-      signing = false;
-      loginURL = "";
-      just = "";
-      return refreshHome();
-    }).catch(function (e) {
-      signing = false;
-      loginURL = "";
-      err = cancelled ? "" : ((e && e.message) || say("loginFail"));
-      cancelled = false;
-      refreshHome();
-    });
+    if (typeof window.cnStartLogin === "function") { window.cnStartLogin(); return; }
+    // fallback when the login plugin has not loaded
+    api("x6/login", { email: "", password: "" }).catch(function () {});
   }
 
   // 重新打开: the server opens the waiting login's page again and answers

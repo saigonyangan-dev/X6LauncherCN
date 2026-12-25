@@ -45,7 +45,7 @@ func TestCancelLoginFreesBusyAndShowsURL(t *testing.T) {
 	}
 	first := make(chan result, 1)
 	go func() {
-		st, err := app.Login(context.Background(), "cn", "Relay Launcher test", "en-US", open)
+		st, err := app.Login(context.Background(), "cn", "X6 启动器（国内版） test", "en-US", open)
 		first <- result{st, err}
 	}()
 	waitFor(t, "the login to wait", func() bool { return app.Status().LoginURL != "" })
@@ -59,7 +59,7 @@ func TestCancelLoginFreesBusyAndShowsURL(t *testing.T) {
 	}
 
 	// pressed again while it waits: the same page, no error
-	again, err := app.Login(context.Background(), "cn", "Relay Launcher test", "en-US", open)
+	again, err := app.Login(context.Background(), "cn", "X6 启动器（国内版） test", "en-US", open)
 	if err != nil {
 		t.Fatalf("second login: %v", err)
 	}
@@ -93,7 +93,7 @@ func TestCancelLoginFreesBusyAndShowsURL(t *testing.T) {
 	// and a new login starts at once, with a page of its own
 	second := make(chan error, 1)
 	go func() {
-		_, err := app.Login(context.Background(), "cn", "Relay Launcher test", "en-US", open)
+		_, err := app.Login(context.Background(), "cn", "X6 启动器（国内版） test", "en-US", open)
 		second <- err
 	}()
 	waitFor(t, "the new login to wait", func() bool { return app.Status().LoginURL != "" })

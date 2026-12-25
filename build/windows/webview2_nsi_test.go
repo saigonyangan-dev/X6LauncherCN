@@ -35,7 +35,7 @@ func TestWebView2PVInstalled(t *testing.T) {
 // runtime, and bundles the offline x64 installer. The uninstaller does not
 // remove that shared runtime.
 func TestInstallerBundlesWebView2(t *testing.T) {
-	b, err := os.ReadFile("relay-launcher.nsi")
+	b, err := os.ReadFile("x6-launcher-cn.nsi")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +64,7 @@ func TestInstallerBundlesWebView2(t *testing.T) {
 	if !strings.Contains(s, "MicrosoftEdgeWebview2Setup.exe") {
 		t.Fatal("slim setup does not bundle the Evergreen bootstrapper")
 	}
-	if !strings.Contains(s, "RelayLauncher-Setup-Offline.exe") {
+	if !strings.Contains(s, "X6LauncherCN-Setup-Offline.exe") {
 		t.Fatal("offline setup is not named")
 	}
 	if !strings.Contains(s, "/silent /install") {

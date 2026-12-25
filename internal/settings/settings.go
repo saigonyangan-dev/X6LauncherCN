@@ -896,7 +896,7 @@ type Settings struct {
 	// a connected agent keeps magpie as it quits. A quit then needs no
 	// question, as nothing is left pointing at a gateway that's gone.
 	RestoreOnQuit bool `json:"restoreOnQuit,omitempty"`
-	// RelayKeepOnQuit turns Relay Launcher's put-back-on-quit off. Relay
+	// RelayKeepOnQuit turns X6 启动器（国内版）'s put-back-on-quit off. Relay
 	// Launcher puts agents back on quit by default (2026-12-10, product
 	// owner), so its setting is stored as the opt-out.
 	RelayKeepOnQuit bool `json:"relayKeepOnQuit,omitempty"`
@@ -2623,8 +2623,13 @@ func CheckPort(p int) error {
 	return nil
 }
 
+// GatewayAddrEnv is the variable that sets this build's gateway address.
+// A relay build reads X6_LAUNCHER_CN_ADDR and ignores MAGPIE_ADDR, so the
+// two launchers can run on one machine.
+func GatewayAddrEnv() string { return gatewayAddrEnv() }
+
 // GatewayAddr is where the gateway listens: the address variable when it
-// is set (MAGPIE_ADDR, or RELAY_LAUNCHER_ADDR for a relay build), else the
+// is set (MAGPIE_ADDR, or X6_LAUNCHER_CN_ADDR for a relay build), else the
 // port Settings has, on loopback.
 func GatewayAddr() string {
 	if a := os.Getenv(gatewayAddrEnv()); a != "" {

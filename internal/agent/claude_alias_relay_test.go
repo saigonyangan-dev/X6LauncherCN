@@ -17,11 +17,11 @@ func TestRelayClaudePickerDropsMagpieAliases(t *testing.T) {
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(home, ".cache"))
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6", Chat: "http://127.0.0.1:1/v1", Key: "k",
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6", Chat: "http://127.0.0.1:1/v1", Key: "k",
 		Models: []string{"anthropic/claude-sonnet-4-5-discount"}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := provider.SetModelEfforts("x6-relay/anthropic/claude-sonnet-4-5-discount", []string{"low", "high", "max"}); err != nil {
+	if err := provider.SetModelEfforts("x6-cn/anthropic/claude-sonnet-4-5-discount", []string{"low", "high", "max"}); err != nil {
 		t.Fatal(err)
 	}
 	var id string

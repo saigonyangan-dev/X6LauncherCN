@@ -6,13 +6,13 @@ import "runtime"
 
 func cliFileNames() []string {
 	if runtime.GOOS == "windows" {
-		return []string{"RelayLauncher.com", "RelayLauncher.exe", "RelayLauncher.cmd"}
+		return []string{"X6LauncherCN.com", "X6LauncherCN.exe", "X6LauncherCN.cmd"}
 	}
-	return []string{"RelayLauncher"}
+	return []string{"X6LauncherCN"}
 }
 
-const shimName = "RelayLauncher.cmd"
+const shimName = "X6LauncherCN.cmd"
 
 func shimBody(name string) string {
-	return "@echo off\r\nrem added by Relay Launcher (Settings > Command line): RelayLauncher runs " + name + " in this folder\r\n\"%~dp0" + name + "\" %*\r\n"
+	return "@echo off\r\nrem added by X6 启动器（国内版） (Settings > Command line): X6LauncherCN runs " + name + " in this folder\r\n\"%~dp0" + name + "\" %*\r\n"
 }

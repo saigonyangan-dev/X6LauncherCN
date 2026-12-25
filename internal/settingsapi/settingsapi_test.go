@@ -359,6 +359,32 @@ func TestConciseOutputSurvivesASaveThatDoesNotSendIt(t *testing.T) {
 	}
 }
 
+// The relay home's quit switch is saved on its own route. A Settings save
+// that does not send it leaves connected apps as the user set them.
+func TestRelayKeepOnQuitSurvivesASaveThatDoesNotSendIt(t *testing.T) {
+	home(t)
+	videoModel(t)
+	cur := settings.Load()
+	cur.RelayKeepOnQuit = true
+	if err := settings.Save(cur); err != nil {
+		t.Fatal(err)
+	}
+	in, _, err := Apply([]byte(`{"theme":"light"}`), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !in.RelayKeepOnQuit || !settings.Load().RelayKeepOnQuit {
+		t.Error("a theme save put apps back on quit")
+	}
+	in, _, err = Apply([]byte(`{"theme":"dark","relayKeepOnQuit":false}`), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !in.RelayKeepOnQuit || !settings.Load().RelayKeepOnQuit {
+		t.Error("a Settings save wrote the relay home's quit switch")
+	}
+}
+
 // Put agents back when quitting: a save from a page that doesn't send
 // restoreOnQuit (the tray panel, or a page from before it) keeps it, and
 // one that sends it false turns it off.

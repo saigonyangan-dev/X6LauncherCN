@@ -12,15 +12,15 @@ import (
 )
 
 // magpieWord is the product name as a person would read it. A relay build
-// says Relay Launcher instead, except the About attribution, which is not
+// says X6 启动器（国内版） instead, except the About attribution, which is not
 // printed by the terminal.
 var magpieWord = lazyre.New(`(?i)magpie`)
 
 // visibleURL is a web address or the name. An address in the
 // saigonyangan-dev/magpie repository (the rules feed, update downloads) is
-// kept as it is: it is where a request really goes, and "RelayLauncher" in
+// kept as it is: it is where a request really goes, and "X6LauncherCN" in
 // it named a repository that does not exist (deep test 2026-12-13: the log
-// said .../saigonyangan-dev/RelayLauncher/... while magpie was fetched).
+// said .../saigonyangan-dev/X6LauncherCN/... while magpie was fetched).
 // Any other address is rewritten as before (help's http://magpie.lan:3425).
 var visibleURL = lazyre.New(`(?i)https?://[^\s"'<>]+|magpie`)
 
@@ -28,24 +28,27 @@ var visibleURL = lazyre.New(`(?i)https?://[^\s"'<>]+|magpie`)
 const keptRepo = "saigonyangan-dev/magpie"
 
 func rewriteVisible(s string) string {
+	if strings.Contains(s, "MAGPIE_ADDR") {
+		s = strings.ReplaceAll(s, "MAGPIE_ADDR", "X6_LAUNCHER_CN_ADDR")
+	}
 	if !magpieWord.MatchString(s) {
 		return s
 	}
 	if strings.Contains(s, "Built on magpie (MIT)") || strings.Contains(s, "基于 magpie（MIT）") {
 		return s
 	}
-	s = strings.ReplaceAll(s, "usemagpie.ai", "x6.ai")
-	s = strings.ReplaceAll(s, "github.com/yetone/magpie", "x6.ai")
-	s = strings.ReplaceAll(s, ".config/magpie", ".config/relay-launcher")
-	s = strings.ReplaceAll(s, `.config\magpie`, `.config\relay-launcher`)
+	s = strings.ReplaceAll(s, "usemagpie.ai", "x6.huibuluo.com")
+	s = strings.ReplaceAll(s, "github.com/yetone/magpie", "x6.huibuluo.com")
+	s = strings.ReplaceAll(s, ".config/magpie", ".config/x6-launcher-cn")
+	s = strings.ReplaceAll(s, `.config\magpie`, `.config\x6-launcher-cn`)
 	return visibleURL.Regexp().ReplaceAllStringFunc(s, func(m string) string {
 		if len(m) > 6 && strings.EqualFold(m[:4], "http") {
 			if strings.Contains(strings.ToLower(m), keptRepo) {
 				return m
 			}
-			return magpieWord.ReplaceAllString(m, "RelayLauncher")
+			return magpieWord.ReplaceAllString(m, "X6LauncherCN")
 		}
-		return "RelayLauncher"
+		return "X6LauncherCN"
 	})
 }
 

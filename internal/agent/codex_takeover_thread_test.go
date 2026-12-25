@@ -16,9 +16,11 @@ import (
 func watchCodexThreads(t *testing.T) <-chan struct{} {
 	t.Helper()
 	asked := make(chan struct{}, 4)
+	codexThreadsMu.Lock()
 	oldAgain, oldWait := codexThreadsAgain, codexThreadsWait
 	codexThreadsAgain = func() { asked <- struct{}{} }
 	codexThreadsWait = 10 * time.Millisecond
+	codexThreadsMu.Unlock()
 	codexThreadsFor.Store(int64(time.Minute))
 	t.Cleanup(func() {
 		codexThreadsFor.Store(0)
@@ -35,7 +37,9 @@ func watchCodexThreads(t *testing.T) <-chan struct{} {
 			}
 			time.Sleep(5 * time.Millisecond)
 		}
+		codexThreadsMu.Lock()
 		codexThreadsAgain, codexThreadsWait = oldAgain, oldWait
+		codexThreadsMu.Unlock()
 	})
 	return asked
 }

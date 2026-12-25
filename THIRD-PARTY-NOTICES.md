@@ -2,7 +2,7 @@
 
 ## magpie
 
-Relay Launcher is built on magpie, which is licensed under the MIT License.
+X6 启动器（国内版） is built on magpie, which is licensed under the MIT License.
 Copyright yetone. See LICENSE.
 
 ## ZCode model rules

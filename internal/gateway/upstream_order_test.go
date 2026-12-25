@@ -20,7 +20,7 @@ func TestModelUpstreamOrderIsIndependentOfTheAgent(t *testing.T) {
 	}
 	t.Cleanup(func() { upstreamOrder = prev })
 	p := provider.Provider{
-		ID: "x6-relay", Chat: "https://api.x6.ai/v1", Responses: "https://api.x6.ai/v1", Anthropic: "https://api.x6.ai",
+		ID: "x6-cn", Chat: "https://api.x6.ai/v1", Responses: "https://api.x6.ai/v1", Anthropic: "https://api.x6.ai",
 	}
 	s := New()
 	if got := s.usable(p, "google/gemini-4-argon-default"); len(got) != 1 || got[0] != provider.Responses {

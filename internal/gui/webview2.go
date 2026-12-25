@@ -54,7 +54,7 @@ func webView2Absent(info map[string]any, registry bool) bool {
 }
 
 // webView2PVInstalled is whether a WebView2 EdgeUpdate "pv" value means the
-// runtime is there. The Relay Launcher installer uses the same rule: a
+// runtime is there. The X6 启动器（国内版） installer uses the same rule: a
 // non-empty pv other than 0.0.0.0, from
 // HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5},
 // HKLM\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5},
@@ -64,7 +64,7 @@ func webView2PVInstalled(pv string) bool {
 	return pv != "" && pv != "0.0.0.0"
 }
 
-// webView2MinMajor is the oldest Evergreen runtime Relay Launcher keeps.
+// webView2MinMajor is the oldest Evergreen runtime X6 启动器（国内版） keeps.
 // Older than this, clicks on a page that used app-region: drag were lost.
 const webView2MinMajor = 120
 

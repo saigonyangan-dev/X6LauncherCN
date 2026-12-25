@@ -1,19 +1,19 @@
-// Relay Launcher's page code, kept out of app.js so the core script budget
+// X6 启动器（国内版）'s page code, kept out of app.js so the core script budget
 // still holds. index.html loads this before app.js. el, t and field are
 // app.js globals, called only after that script has run.
 var relay = {
   hides: ["sessions", "library", "artifacts", "routing", "groups", "gateway", "usage", "masking", "plugins"],
-  on(draft, pr) { return (draft?.preset || pr?.id) === "x6-relay"; },
+  on(draft, pr) { return (draft?.preset || pr?.id) === "x6-cn"; },
   // the empty Providers page: one tile, then the key field
   first(tiles, providers, f, tile) {
-    const x6 = providers.presets.find((p) => p.id === "x6-relay");
+    const x6 = providers.presets.find((p) => p.id === "x6-cn");
     if (!(x6 && !f && !providers.providers.length)) return false;
     const kind = el("div", "kind");
     kind.append(el("b", "", t("Your relay")), el("span", "", t("one key, every model")));
     const grid = el("div", "grid");
     grid.append(tile(x6));
     const tip = el("div", "none");
-    tip.append(t("Paste your API key below to connect Relay Launcher to your account."));
+    tip.append(t("Paste your API key below to connect X6 启动器（国内版） to your account."));
     tiles.append(kind, grid, tip);
     return true;
   },
@@ -37,7 +37,7 @@ var relay = {
 // file and model ids (magpie/…) as they are. The credit line keeps magpie.
 (function () {
   var name = window.bootPrefs && bootPrefs.product;
-  if (name !== "Relay Launcher") return;
+  if (name !== "X6 启动器（国内版）") return;
   // Before app.js paints: the Magpie window stays out of sight. The main
   // screen is #relayShell, drawn by relayhome.js.
   document.documentElement.classList.add("relay-on");
@@ -60,13 +60,15 @@ var relay = {
   cover.textContent = "html.relay-on body>*:not(#relayShell):not(#rhMenu):not(#relayFail):not(script){display:none!important}html.relay-on #relayShell{display:flex!important}#relayFail[hidden]{display:none!important}";
   document.head.appendChild(cover);
   function say(s) {
-    if (!s || !/magpie/i.test(s)) return s;
+    if (!s) return s;
+    s = s.replace(/MAGPIE_ADDR/g, "X6_LAUNCHER_CN_ADDR");
+    if (!/magpie/i.test(s)) return s;
     if (s.indexOf("Built on magpie (MIT)") >= 0) return s;
-    s = s.replace(/https?:\/\/usemagpie\.ai\S*/gi, "https://x6.ai");
-    s = s.replace(/usemagpie\.ai/gi, "x6.ai");
-    s = s.replace(/github\.com\/yetone\/magpie\S*/gi, "https://x6.ai");
-    s = s.replace(/discord\.gg\/\S+/gi, "https://x6.ai");
-    s = s.replace(/\.config\/magpie/gi, ".config/relay-launcher");
+    s = s.replace(/https?:\/\/usemagpie\.ai\S*/gi, "https://x6.huibuluo.com");
+    s = s.replace(/usemagpie\.ai/gi, "x6.huibuluo.com");
+    s = s.replace(/github\.com\/yetone\/magpie\S*/gi, "https://x6.huibuluo.com");
+    s = s.replace(/discord\.gg\/\S+/gi, "https://x6.huibuluo.com");
+    s = s.replace(/\.config\/magpie/gi, ".config/x6-launcher-cn");
     s = s.replace(/magpie/gi, name);
     return s;
   }
@@ -103,7 +105,7 @@ var relay = {
       var row = document.createElement("div");
       row.className = "row pref";
       row.dataset.relayCredit = "1";
-      row.innerHTML = '<div class="who"><div class="name">Relay Launcher</div><div class="sub" data-keep="1"></div></div>';
+      row.innerHTML = '<div class="who"><div class="name">X6 启动器（国内版）</div><div class="sub" data-keep="1"></div></div>';
       about.prepend(row);
     }
     var credit = about && about.querySelector("[data-keep]");
@@ -286,7 +288,7 @@ var relay = {
       var sub = "";
       if (s && s.balance) sub = (s.currency || "USD") + " " + s.balance;
       if (s && s.points) sub += (sub ? " · " : "") + t("{n} points", { n: s.points });
-      var loginSay = t("One click opens the browser. Relay Launcher keeps the device key; you never paste it.");
+      var loginSay = t("One click opens the browser. X6 启动器（国内版） keeps the device key; you never paste it.");
       if (!sub && say && say.textContent && say.textContent !== loginSay && say.textContent !== t("Signed in")) sub = say.textContent;
       if (!sub) sub = t("Signed in");
       if (say && say.textContent !== sub) say.textContent = sub;
@@ -301,7 +303,7 @@ var relay = {
       return;
     }
     var stepTitle = t("Log in with X6");
-    var stepSay = t("One click opens the browser. Relay Launcher keeps the device key; you never paste it.");
+    var stepSay = t("One click opens the browser. X6 启动器（国内版） keeps the device key; you never paste it.");
     if (title && title.textContent !== stepTitle) title.textContent = stepTitle;
     if (say && say.textContent !== stepSay) say.textContent = stepSay;
     if (go && !go.dataset.x6) {
@@ -318,7 +320,7 @@ var relay = {
       if (card) card.hidden = true;
       return;
     }
-    if (editing && editing.preset === "x6-relay" && !window.x6KeyFallback) {
+    if (editing && editing.preset === "x6-cn" && !window.x6KeyFallback) {
       adding = false;
       editing = null;
       draft = null;
@@ -333,33 +335,12 @@ var relay = {
       var h = el("div", "ehead");
       h.append(el("b", "", t("Log in with X6")));
       card.append(h);
-      card.append(el("div", "hint", t("One click opens the browser. Relay Launcher keeps the device key; you never paste it.")));
-      var line = el("select");
-      line.id = "x6line";
-      [["cn", t("China")], ["global", t("Global")], ["auto", t("Auto, whichever answers faster")]].forEach(function (o) {
-        var op = el("option", "", o[1]);
-        op.value = o[0];
-        line.append(op);
-      });
-      line.value = "cn";
-      line.style.margin = "12px 0";
-      card.append(line);
+      card.append(el("div", "hint", t("Sign in on the main screen with a phone number or email. X6 启动器（国内版） keeps the device key.")));
       var go = el("button", "text primary", t("Log in with X6"));
       go.type = "button";
       var msg = el("div", "hint");
       go.onclick = function () {
-        go.disabled = true;
-        msg.textContent = t("Opening the browser to sign in…");
-        api("x6/login", { line: line.value, locale: document.documentElement.lang || "" }).then(function () {
-          window.x6KeyFallback = false;
-          return loadProvidersNow();
-        }).then(function () {
-          card.hidden = true;
-          x6Sync();
-        }).catch(function (e) {
-          msg.textContent = (e && e.message) || String(e);
-          go.disabled = false;
-        });
+        msg.textContent = t("Use the main window to sign in.");
       };
       var alt = el("button", "text", t("Use an API key instead"));
       alt.type = "button";
@@ -367,7 +348,7 @@ var relay = {
         window.x6KeyFallback = true;
         card.hidden = true;
         adding = false;
-        if (typeof reEdit === "function") reEdit({ preset: "x6-relay" });
+        if (typeof reEdit === "function") reEdit({ preset: "x6-cn" });
       };
       var bar = el("div", "bar");
       bar.append(go, alt);

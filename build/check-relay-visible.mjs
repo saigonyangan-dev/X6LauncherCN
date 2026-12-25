@@ -24,8 +24,8 @@ function say(s) {
   if (!s || !/magpie/i.test(s)) return s;
     if (s.includes(credit) || s.includes("基于 magpie（MIT）")) return s;
   if (/usemagpie|yetone\/magpie|discord\.gg|\/magpie\//i.test(s)) return s;
-  s = s.replace(/\.config\/magpie/gi, ".config/relay-launcher");
-  s = s.replace(/magpie/gi, "Relay Launcher");
+  s = s.replace(/\.config\/magpie/gi, ".config/x6-launcher-cn");
+  s = s.replace(/magpie/gi, "X6 启动器（国内版）");
   return s;
 }
 
@@ -69,7 +69,7 @@ function rawFile(file) {
     note(file, line.trim());
   }
 }
-rawFile("build/windows/relay-launcher.nsi");
+rawFile("build/windows/x6-launcher-cn.nsi");
 rawFile("build/windows/winres-relay.json");
 rawFile("build/windows/package-relay.sh");
 

@@ -25,12 +25,12 @@ func TestPairRewriteReachesTheUpstream(t *testing.T) {
 		w.Write([]byte(`{"id":"c","choices":[{"message":{"role":"assistant","content":"pong"}}]}`))
 	}))
 	defer up.Close()
-	if err := provider.Save(provider.Provider{ID: "x6-relay", Name: "X6", Key: "k", Chat: up.URL + "/v1", Models: []string{"zhipu/glm-5.4-discount"}}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "x6-cn", Name: "X6", Key: "k", Chat: up.URL + "/v1", Models: []string{"zhipu/glm-5.4-discount"}}); err != nil {
 		t.Fatal(err)
 	}
 	gw := httptest.NewServer(New().Handler())
 	defer gw.Close()
-	req, err := http.NewRequest(http.MethodPost, gw.URL+"/v1/chat/completions", strings.NewReader(`{"model":"x6-relay/zhipu/glm-5.4-discount","reasoning_effort":"medium","messages":[{"role":"user","content":"ping"}]}`))
+	req, err := http.NewRequest(http.MethodPost, gw.URL+"/v1/chat/completions", strings.NewReader(`{"model":"x6-cn/zhipu/glm-5.4-discount","reasoning_effort":"medium","messages":[{"role":"user","content":"ping"}]}`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -69,7 +69,7 @@ func TestRelayRulesSendClaudeToMessagesAndArgonToResponses(t *testing.T) {
 	}))
 	defer up.Close()
 	if err := provider.Save(provider.Provider{
-		ID: "x6-relay", Name: "X6", Key: "k",
+		ID: "x6-cn", Name: "X6", Key: "k",
 		Chat: up.URL + "/v1", Responses: up.URL + "/v1", Anthropic: up.URL,
 		Models: []string{"anthropic/claude-opus-5-5-discount", "google/gemini-4-argon-default"},
 	}); err != nil {
@@ -97,11 +97,11 @@ func TestRelayRulesSendClaudeToMessagesAndArgonToResponses(t *testing.T) {
 			t.Fatalf("%s status %d upstream %s", urlPath, res.StatusCode, path)
 		}
 	}
-	send("/v1/chat/completions", `{"model":"x6-relay/anthropic/claude-opus-5-5-discount","messages":[{"role":"user","content":"ping"}],"stream":true}`, "opencode/1.0.0")
+	send("/v1/chat/completions", `{"model":"x6-cn/anthropic/claude-opus-5-5-discount","messages":[{"role":"user","content":"ping"}],"stream":true}`, "opencode/1.0.0")
 	if !strings.Contains(path, "/messages") {
 		t.Fatalf("claude upstream %s", path)
 	}
-	send("/v1/messages", `{"model":"x6-relay/google/gemini-4-argon-default","max_tokens":32,"stream":true,"messages":[{"role":"user","content":"ping"}]}`, "claude-cli/2.1.0")
+	send("/v1/messages", `{"model":"x6-cn/google/gemini-4-argon-default","max_tokens":32,"stream":true,"messages":[{"role":"user","content":"ping"}]}`, "claude-cli/2.1.0")
 	if !strings.Contains(path, "/responses") {
 		t.Fatalf("argon upstream %s", path)
 	}
@@ -129,7 +129,7 @@ func TestArgonFromClaudeIsAskedOnResponses(t *testing.T) {
 	}))
 	defer up.Close()
 	if err := provider.Save(provider.Provider{
-		ID: "x6-relay", Name: "X6", Key: "k",
+		ID: "x6-cn", Name: "X6", Key: "k",
 		Chat: up.URL + "/v1", Responses: up.URL + "/v1", Anthropic: up.URL,
 		Models: []string{"google/gemini-4-argon-default"},
 	}); err != nil {
@@ -137,7 +137,7 @@ func TestArgonFromClaudeIsAskedOnResponses(t *testing.T) {
 	}
 	gw := httptest.NewServer(New().Handler())
 	defer gw.Close()
-	req, err := http.NewRequest(http.MethodPost, gw.URL+"/v1/chat/completions", strings.NewReader(`{"model":"x6-relay/google/gemini-4-argon-default","messages":[{"role":"user","content":"ping"}],"stream":true}`))
+	req, err := http.NewRequest(http.MethodPost, gw.URL+"/v1/chat/completions", strings.NewReader(`{"model":"x6-cn/google/gemini-4-argon-default","messages":[{"role":"user","content":"ping"}],"stream":true}`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -171,12 +171,12 @@ func TestRelayLowersAMaxTokensAboveTheModel(t *testing.T) {
 	}))
 	t.Cleanup(up.Close)
 	if err := provider.Save(provider.Provider{
-		ID: "x6-relay", Name: "X6", Preset: "x6-relay", Key: "k",
+		ID: "x6-cn", Name: "X6", Preset: "x6-cn", Key: "k",
 		Chat: up.URL + "/v1", Models: []string{"deepseek/deepseek-v4-pro-discount"},
 	}); err != nil {
 		t.Fatal(err)
 	}
-	code, body := postAs(t, New(), "", `{"model":"x6-relay/deepseek/deepseek-v4-pro-discount","max_tokens":1000000,"messages":[{"role":"user","content":"hi"}]}`)
+	code, body := postAs(t, New(), "", `{"model":"x6-cn/deepseek/deepseek-v4-pro-discount","max_tokens":1000000,"messages":[{"role":"user","content":"hi"}]}`)
 	if code != 200 || !strings.Contains(body, "ok") {
 		t.Fatalf("%d %s", code, body)
 	}

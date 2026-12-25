@@ -38,7 +38,7 @@ func claudeShapedAlias() bool { return false }
 // Desktop is shown and the capability string names.
 func CodeAlias(ref string) string {
 	ref = strings.TrimSuffix(ref, "[1m]")
-	if !strings.Contains(ref, "/x6-relay/") && !strings.HasPrefix(ref, "x6-relay/") {
+	if !strings.Contains(ref, "/x6-cn/") && !strings.HasPrefix(ref, "x6-cn/") {
 		return ""
 	}
 	for _, e := range provider.Catalog() {
@@ -50,8 +50,8 @@ func CodeAlias(ref string) string {
 }
 
 func relayAliasID(id string) string {
-	raw := strings.TrimPrefix(id, "relay-launcher/")
-	raw = strings.TrimPrefix(raw, "x6-relay/")
+	raw := strings.TrimPrefix(id, "x6-launcher-cn/")
+	raw = strings.TrimPrefix(raw, "x6-cn/")
 	raw = strings.ToLower(raw)
 	raw = strings.ReplaceAll(raw, "claude-", "")
 	var b strings.Builder

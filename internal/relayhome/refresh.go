@@ -11,13 +11,20 @@ import (
 	"time"
 
 	"github.com/yetone/magpie/internal/caps"
+	"github.com/yetone/magpie/internal/catalog"
 	"github.com/yetone/magpie/internal/provider"
 	"github.com/yetone/magpie/internal/settings"
 )
 
-// catalogPage is an optional notice beside the relay's /v1/models list.
-// A missing page, or one that does not parse, leaves the saved list.
-const catalogPage = "https://x6.ai/relay/catalog.json"
+func catalogLive() ([]catalog.Model, time.Time, bool) {
+	return catalog.Live("x6-cn")
+}
+
+// catalogPage is an optional notice beside the station's /v1/models list.
+// The domestic station does not publish one, so this stays empty and the
+// saved list is left alone. A missing page, or one that does not parse,
+// does the same.
+const catalogPage = ""
 
 type notice struct {
 	Revision string `json:"revision"`
@@ -41,19 +48,17 @@ func Refresh(ctx context.Context) RefreshResult {
 	if n, err := readNotice(); err == nil {
 		out.Revision, out.Banner = n.Revision, n.Banner
 	}
-	p, err := provider.Find("x6-relay")
-	if err != nil {
-		out.Saved = true
-		out.Error = "no X6 account saved"
-		return out
-	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	ms, ferr := p.Fetch(ctx)
+	ferr := relayModels(ctx)
 	if ferr != nil {
 		out.Saved = true
 		out.Error = ferr.Error()
+		if _, err := provider.Find("x6-cn"); err != nil {
+			out.Error = "no X6 account saved"
+		}
 	} else {
+		ms, _, _ := catalogLive()
 		out.Models = len(ms)
 		out.Saved = false
 		out.Error = ""
@@ -109,6 +114,9 @@ func writeNotice(n notice) error {
 
 func fetchNotice(ctx context.Context) (notice, error) {
 	var n notice
+	if catalogPage == "" {
+		return n, errors.New("no catalog notice address is configured")
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, catalogPage, nil)
 	if err != nil {
 		return n, err

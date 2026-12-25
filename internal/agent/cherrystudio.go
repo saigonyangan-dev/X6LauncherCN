@@ -48,7 +48,7 @@ func CherryStudioLink(gw string) string {
 		APIKey  string `json:"apiKey"`
 		Name    string `json:"name"`
 		Type    string `json:"type"`
-	}{magpieID, gw + "/v1", agentKeyAt("cherrystudio", gw), magpieID, "openai"})
+	}{magpieID, gw + "/v1", agentKeyAt("cherrystudio", gw), productWord(), "openai"})
 	return CherryStudioScheme + "v=1&data=" + url.QueryEscape(base64.StdEncoding.EncodeToString(b))
 }
 

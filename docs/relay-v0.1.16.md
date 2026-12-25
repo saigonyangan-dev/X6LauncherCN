@@ -1,4 +1,4 @@
-# Relay Launcher 0.1.16
+# X6 启动器（国内版） 0.1.16
 
 Signed rules revision `2026-12-05.1`.
 

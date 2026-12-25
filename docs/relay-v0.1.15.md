@@ -1,8 +1,8 @@
-# Relay Launcher 0.1.15
+# X6 启动器（国内版） 0.1.15
 
 Signed rules revision `2026-12-04.11`. The launcher fetches them from GitHub first
 (`https://raw.githubusercontent.com/saigonyangan-dev/magpie/cursor/relay-launcher-82fa/rules/relay-rules.json`),
-then `https://x6.ai/relay/rules.json` if that mirror is still set, then the last
+then the jsDelivr mirror if that mirror is still set, then the last
 file that verified, then the copy in the binary.
 
 Each model has `upstream_protocol`: the winner and a fallback from a live probe
@@ -59,9 +59,9 @@ go run ./cmd/relay-rules pack -key <private-key-file> -revision <label>
 Commit `rules/relay-rules.json`, its `.sig`, and the copies under
 `internal/caps/bundled/`. Push the branch the primary URL names.
 
-The published Windows files are `RelayLauncher-Setup.exe` (it downloads the
+The published Windows files are `X6LauncherCN-Setup.exe` (it downloads the
 Evergreen WebView2 bootstrapper when the runtime is missing) and
-`RelayLauncher-windows-amd64.zip`. `RELAY_OFFLINE=1` still builds the offline
+`X6LauncherCN-windows-amd64.zip`. `RELAY_OFFLINE=1` still builds the offline
 installer; that file is not published.
 
 ## 43-model discrepancy

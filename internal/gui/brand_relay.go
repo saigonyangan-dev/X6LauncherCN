@@ -3,8 +3,8 @@
 package gui
 
 // productName is the name a customer build shows. Its files live in
-// relay-launcher, and the Windows installer ships RelayLauncher.exe.
-func productName() string { return "Relay Launcher" }
+// x6-launcher-cn, and the Windows installer ships X6LauncherCN.exe.
+func productName() string { return "X6 启动器（国内版）" }
 
 // updatesOff: a relay build must not take upstream magpie's feed. Accepting
 // that update would replace this program with stock magpie.

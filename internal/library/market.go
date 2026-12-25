@@ -25,6 +25,7 @@ import (
 	"github.com/yetone/magpie/internal/appdir"
 	"github.com/yetone/magpie/internal/iconproxy"
 	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/yetone/magpie/internal/settings"
 )
 
 // The market is where the page finds MCP servers and skills to add in one
@@ -370,11 +371,11 @@ func selfCommand(s *Server) {
 	if exe, err := selfExe(); err == nil {
 		s.Command = exe
 	}
-	if a := os.Getenv("MAGPIE_ADDR"); a != "" {
+	if a := os.Getenv(settings.GatewayAddrEnv()); a != "" {
 		if s.Env == nil {
 			s.Env = map[string]string{}
 		}
-		s.Env["MAGPIE_ADDR"] = a
+		s.Env[settings.GatewayAddrEnv()] = a
 	}
 }
 

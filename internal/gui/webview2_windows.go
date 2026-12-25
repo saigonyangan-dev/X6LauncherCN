@@ -38,7 +38,7 @@ func webView2Check(app *application.App) bool {
 		}
 		return true
 	}
-	// Relay Launcher carries the bootstrapper and installs it. Stock magpie
+	// X6 启动器（国内版） carries the bootstrapper and installs it. Stock magpie
 	// keeps the download box: it does not embed the bootstrapper.
 	if productName() != "magpie" {
 		log.Printf("webview: Microsoft Edge WebView2 is missing or broken; installing it")

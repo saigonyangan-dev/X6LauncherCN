@@ -1,4 +1,4 @@
-// Package relayupdate keeps Relay Launcher up to date in place.
+// Package relayupdate keeps X6 启动器（国内版） up to date in place.
 //
 // The launcher reads a small signed manifest (update.json and
 // update.json.sig, ed25519 over the file's exact bytes). The signature,
@@ -51,12 +51,11 @@ func pub() ed25519.PublicKey {
 }
 
 // Feeds are where the manifest is read, in order. The first one that
-// answers with a manifest whose signature verifies wins. RELAY_UPDATE_FEED
-// puts one address in front (testing against a local server).
-var Feeds = []string{
-	"https://raw.githubusercontent.com/saigonyangan-dev/magpie/relay-release/relay/update.json",
-	"https://x6.ai/relay/update.json",
-}
+// answers with a manifest whose signature verifies wins. The domestic
+// build ships with no feed: the international Relay Launcher manifests
+// would offer that app's installer. RELAY_UPDATE_FEED puts one address
+// in front (testing against a local server, or a later domestic feed).
+var Feeds = []string{}
 
 // Schema is the manifest format this build reads.
 const Schema = 1
@@ -422,6 +421,15 @@ func (u *Updater) Check(ctx context.Context) State {
 	u.set(func(s *State) { s.State = "checking"; s.Error = "" })
 	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
+	if len(feeds()) == 0 {
+		u.mu.Lock()
+		u.st.Checked = time.Now().Format(time.RFC3339)
+		u.st.State = "latest"
+		u.st.Error = ""
+		u.manifest = nil
+		u.mu.Unlock()
+		return u.Snapshot()
+	}
 	m, err := Fetch(ctx)
 	now := time.Now().Format(time.RFC3339)
 	u.mu.Lock()

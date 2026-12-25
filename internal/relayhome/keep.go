@@ -25,10 +25,11 @@ const KeepEvery = 30 * time.Minute
 // in place.
 var SyncWired = agent.SyncCatalogSoon
 
-// relayModels is how the keep asks: x6-relay's Fetch, which saves the list
-// (catalog.SaveLive) and leaves the one saved when it fails.
+// relayModels is how the keep asks. The GUI points this at the domestic
+// session's /api/v1/client/models refresh. The fallback is x6-cn's Fetch,
+// which saves the list and leaves the one saved when it fails.
 var relayModels = func(ctx context.Context) error {
-	p, err := provider.Find("x6-relay")
+	p, err := provider.Find("x6-cn")
 	if err != nil {
 		return err
 	}
@@ -36,9 +37,16 @@ var relayModels = func(ctx context.Context) error {
 	return err
 }
 
-// liveIDs are the ids of x6-relay's saved list, in its order.
+// SetModelsRefresh replaces how 更新 and the keep ask for the model list.
+func SetModelsRefresh(fn func(context.Context) error) {
+	if fn != nil {
+		relayModels = fn
+	}
+}
+
+// liveIDs are the ids of x6-cn's saved list, in its order.
 func liveIDs() []string {
-	ms, _, _ := catalog.Live("x6-relay")
+	ms, _, _ := catalog.Live("x6-cn")
 	ids := make([]string, 0, len(ms))
 	for _, m := range ms {
 		ids = append(ids, m.ID)
@@ -47,7 +55,7 @@ func liveIDs() []string {
 	return ids
 }
 
-// KeepModels asks for x6-relay's model list once now and then every
+// KeepModels asks for x6-cn's model list once now and then every
 // KeepEvery until ctx ends, while signedIn says an account is signed in.
 // A round that fails keeps the saved list and says nothing to the user;
 // one whose list differs from the one before has the connected apps
@@ -70,7 +78,7 @@ func KeepModels(ctx context.Context, signedIn func() bool) {
 
 // keepOnce is one round of KeepModels: whether the list changed.
 func keepOnce(ctx context.Context) bool {
-	if _, err := provider.Find("x6-relay"); err != nil {
+	if _, err := provider.Find("x6-cn"); err != nil {
 		return false // signed in, the provider not saved yet: login's settle saves it
 	}
 	before := liveIDs()

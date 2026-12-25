@@ -11,7 +11,7 @@ func TestRelayHelpDropsMagpie(t *testing.T) {
 		if strings.Contains(strings.ToLower(got), "magpie") {
 			t.Fatalf("%v still says magpie:\n%s", args, got)
 		}
-		if !strings.Contains(got, "RelayLauncher") {
+		if !strings.Contains(got, "X6LauncherCN") {
 			t.Fatalf("%v: %s", args, got)
 		}
 	}
@@ -22,14 +22,14 @@ func TestRelayHelpDropsMagpie(t *testing.T) {
 
 // Web addresses are where requests really go: the rules feed lives in the
 // saigonyangan-dev/magpie repository, and a log that said
-// .../saigonyangan-dev/RelayLauncher/... pointed at a 404.
+// .../saigonyangan-dev/X6LauncherCN/... pointed at a 404.
 func TestRelayKeepsMagpieInURLs(t *testing.T) {
 	const u = "https://raw.githubusercontent.com/saigonyangan-dev/magpie/cursor/relay-launcher-82fa/rules/relay-rules.json"
 	got := rewriteVisible("rules: revision 2026-12-13.1 from primary " + u + "\nmagpie gateway on http://127.0.0.1:3426")
 	if !strings.Contains(got, u) {
 		t.Fatalf("URL rewritten: %s", got)
 	}
-	if !strings.Contains(got, "RelayLauncher gateway") || strings.Count(strings.ToLower(got), "magpie") != 1 {
+	if !strings.Contains(got, "X6LauncherCN gateway") || strings.Count(strings.ToLower(got), "magpie") != 1 {
 		t.Fatalf("name outside the URL: %s", got)
 	}
 	if got := rewriteVisible("see https://github.com/yetone/magpie/issues"); strings.Contains(strings.ToLower(got), "magpie") {

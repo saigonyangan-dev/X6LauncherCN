@@ -49,8 +49,9 @@ function renderPort(s) {
   who.append(el("div", "name", title));
   const sub = el("div", "sub");
   const d = portDraft;
-  const now = s.addrEnv ? "" : String(s.port || 3425);
-  const field = input(d.value ?? now, "3425");
+  const fallbackPort = (window.bootPrefs && bootPrefs.product === "X6 启动器（国内版）") ? "3427" : "3425";
+  const now = s.addrEnv ? "" : String(s.port || fallbackPort);
+  const field = input(d.value ?? now, fallbackPort);
   field.className = "words gateway-port";
   field.inputMode = "numeric";
   field.setAttribute("aria-label", title);

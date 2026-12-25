@@ -77,7 +77,7 @@ var workbuddyOnMac = func() bool { return runtime.GOOS == "darwin" }
 var workbuddyOnWindows = func() bool { return runtime.GOOS == "windows" }
 
 // workbuddyProgramOnly says WorkBuddy's data folder is no sign of it on
-// Windows either, Relay Launcher's rule. magpie's own build still counts
+// Windows either, X6 启动器（国内版）'s rule. magpie's own build still counts
 // the folder there, as before, where no exe is found. A var for tests.
 var workbuddyProgramOnly = relayBuild
 
@@ -90,7 +90,7 @@ var workbuddyProgramOnly = relayBuild
 // every library row for good (@jiahao_jayden on X: 没安装的 WorkBuddy 也在技能
 // 那一排). On Windows it is its exe, in the installer's default folders or
 // the one Windows' list of installed programs gives (D:\WorkBuddy\WorkBuddyAI
-// was "not installed", Chatwoot #680); in Relay Launcher the data folder
+// was "not installed", Chatwoot #680); in X6 启动器（国内版） the data folder
 // alone is not it there (workbuddyProgramOnly).
 // Elsewhere, where WorkBuddy ships no app magpie knows, the folder still
 // counts, as before.

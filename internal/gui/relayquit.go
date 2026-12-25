@@ -9,7 +9,7 @@ import (
 	"github.com/yetone/magpie/internal/agent"
 )
 
-// Relay Launcher's quit and start. The quit records when it put the
+// X6 启动器（国内版）'s quit and start. The quit records when it put the
 // agents back and whether Codex's fast mode was on, then, once Codex is
 // disconnected, puts its fast mode back as the Disconnect button does. The
 // start's reconnect restarts each desktop app it connects again, as the

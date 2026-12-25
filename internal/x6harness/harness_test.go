@@ -173,7 +173,7 @@ func TestLoginAnswersBeforeTheModelList(t *testing.T) {
 	defer app.Stop()
 
 	began := time.Now()
-	st, err := app.Login(context.Background(), "cn", "Relay Launcher test", "en-US", redirectOpen(t))
+	st, err := app.Login(context.Background(), "cn", "X6 启动器（国内版） test", "en-US", redirectOpen(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -286,7 +286,7 @@ func TestLoginSavesSecretOnce(t *testing.T) {
 	}}
 	defer app.Stop()
 
-	st, err := app.Login(context.Background(), "cn", "Relay Launcher test", "en-US", redirectOpen(t))
+	st, err := app.Login(context.Background(), "cn", "X6 启动器（国内版） test", "en-US", redirectOpen(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -324,7 +324,7 @@ func TestLoginSavesSecretOnce(t *testing.T) {
 	first := saved.DeviceID
 
 	// a second credential call does not replace a saved secret with empty
-	again, err := app.client().Credential(context.Background(), line, "access", first, "Relay Launcher test")
+	again, err := app.client().Credential(context.Background(), line, "access", first, "X6 启动器（国内版） test")
 	if err != nil || again.Created || again.Secret != "" {
 		t.Fatal(again, err)
 	}
@@ -509,7 +509,7 @@ func TestLoginTakesANewDeviceWhenTheKeyIsGone(t *testing.T) {
 	}}
 	defer app.Stop()
 
-	st, err := app.Login(context.Background(), "cn", "Relay Launcher test", "en-US", redirectOpen(t))
+	st, err := app.Login(context.Background(), "cn", "X6 启动器（国内版） test", "en-US", redirectOpen(t))
 	if err != nil {
 		t.Fatal(err)
 	}

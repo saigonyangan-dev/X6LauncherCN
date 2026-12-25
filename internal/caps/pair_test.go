@@ -13,7 +13,7 @@ func TestPlanUsesTheModelLevelsTheAgentCanName(t *testing.T) {
 		t.Fatal(err)
 	}
 	fact := Resolve("glm-5.4", Input{})
-	code := PlanFor("claude", "x6-relay/zhipu/glm-5.4-discount", fact)
+	code := PlanFor("claude", "x6-cn/zhipu/glm-5.4-discount", fact)
 	if code.Protocol != "anthropic" || code.EffortWhere != "output_config.effort" {
 		t.Fatalf("%+v", code)
 	}
@@ -58,7 +58,7 @@ func TestStarSkipHidesTheModelFromEveryAgent(t *testing.T) {
 	if err := accept(body, sig, pub, "test"); err != nil {
 		t.Fatal(err)
 	}
-	if !Hidden("x6-relay/tencent/hy3-discount") {
+	if !Hidden("x6-cn/tencent/hy3-discount") {
 		t.Fatal("star skip did not hide the model")
 	}
 	if Hidden("glm-5.4") {
@@ -132,7 +132,7 @@ func TestGrokImageIsKept(t *testing.T) {
 		t.Fatal(err)
 	}
 	in := []byte(`{"model":"grok-4.7","input":[{"role":"user","content":[{"type":"input_text","text":"color"},{"type":"input_image","image_url":"data:image/png;base64,aaaa"}]}]}`)
-	out := Rewrite("*", "x6-relay/xai/grok-4.7-discount", "responses", in, Resolve("grok-4.7", Input{}))
+	out := Rewrite("*", "x6-cn/xai/grok-4.7-discount", "responses", in, Resolve("grok-4.7", Input{}))
 	if !strings.Contains(string(out), "input_image") || !strings.Contains(string(out), "aaaa") || !strings.Contains(string(out), "color") {
 		t.Fatalf("grok image was dropped: %s", out)
 	}

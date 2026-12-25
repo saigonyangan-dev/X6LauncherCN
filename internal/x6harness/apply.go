@@ -15,7 +15,7 @@ import (
 var ApplyKey = applyKey
 
 func applyKey(line Line, apiKey string) (int, error) {
-	p, err := provider.FromPreset("x6-relay")
+	p, err := provider.FromPreset("x6-cn")
 	if err != nil {
 		return 0, err
 	}
@@ -39,7 +39,7 @@ func applyKey(line Line, apiKey string) (int, error) {
 }
 
 // DropKey removes the X6 provider created for the device key.
-var DropKey = func() error { return provider.Delete("x6-relay") }
+var DropKey = func() error { return provider.Delete("x6-cn") }
 
 // Unwire disconnects every agent this build is currently wired into, so
 // logout does not leave Codex or Claude Code pointed at the device key.

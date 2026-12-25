@@ -56,7 +56,7 @@ func TestFetchVerifyDownload(t *testing.T) {
 	srv = httptest.NewServer(mux)
 	defer srv.Close()
 	m := Manifest{Schema: 1, Version: "0.1.25", Tag: "v0.1.25-relay", Assets: map[string]Asset{
-		Platform(): {Name: "RelayLauncher-Setup.exe", Size: int64(len(file)), SHA256: hex.EncodeToString(sum[:]), URLs: []string{srv.URL + "/broken", srv.URL + "/file"}},
+		Platform(): {Name: "X6LauncherCN-Setup.exe", Size: int64(len(file)), SHA256: hex.EncodeToString(sum[:]), URLs: []string{srv.URL + "/broken", srv.URL + "/file"}},
 	}}
 	body, _ := json.Marshal(m)
 	sig := base64.StdEncoding.EncodeToString(ed25519.Sign(sk, body))
@@ -84,7 +84,7 @@ func TestFetchVerifyDownload(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := os.ReadFile(path); string(b) != string(file) || filepath.Base(path) != "RelayLauncher-Setup.exe" {
+	if b, _ := os.ReadFile(path); string(b) != string(file) || filepath.Base(path) != "X6LauncherCN-Setup.exe" {
 		t.Fatalf("downloaded %q to %s", b, path)
 	}
 

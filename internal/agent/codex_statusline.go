@@ -32,6 +32,7 @@ import (
 
 	"github.com/yetone/magpie/internal/edit"
 	"github.com/yetone/magpie/internal/filememo"
+	"github.com/yetone/magpie/internal/settings"
 )
 
 const (
@@ -240,7 +241,7 @@ func codexStatusField(at place, path string, here bool) Field {
 					// Codex hands a server only a few of its variables: a
 					// MAGPIE_ADDR the user runs Codex with is the gateway
 					// the footer asks
-					edit.KV{Path: "env_vars", Value: edit.Raw(tomlStrings([]string{"MAGPIE_ADDR"}))},
+					edit.KV{Path: "env_vars", Value: edit.Raw(tomlStrings([]string{settings.GatewayAddrEnv()}))},
 				); err != nil {
 					return undo(err)
 				}

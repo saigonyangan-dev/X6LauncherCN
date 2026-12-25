@@ -9,7 +9,7 @@ import (
 
 // GPT-6.3 Astra's Persistent (Codex's 持续): "persistent" in a model's
 // levels, "disabled" on the Responses API, the strongest level elsewhere
-// (yetone/magpie abf64d513, carried to Relay Launcher v0.1.29).
+// (yetone/magpie abf64d513, carried to X6 启动器（国内版） v0.1.29).
 func TestPersistentFitsAndReads(t *testing.T) {
 	astra := []string{"none", "minimal", "low", "medium", "high", "xhigh", "max", "persistent"}
 	if got := fitEffort("persistent", astra); got != "persistent" {

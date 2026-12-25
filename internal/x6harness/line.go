@@ -1,4 +1,4 @@
-// Package x6harness is Relay Launcher's sign-in to the X6 desktop Harness
+// Package x6harness is X6 启动器（国内版）'s sign-in to the X6 desktop Harness
 // API. A line's three hosts are used together: the harness that issues
 // tokens, the console the browser authorizes on, and the data plane the
 // API key calls.

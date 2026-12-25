@@ -1,4 +1,4 @@
-; Runs the same WebView2 registry check as relay-launcher.nsi and writes
+; Runs the same WebView2 registry check as x6-launcher-cn.nsi and writes
 ; "yes" or "no" to Z:\tmp\webview2-detect-result.txt. Used under Wine.
 Unicode True
 !include "LogicLib.nsh"

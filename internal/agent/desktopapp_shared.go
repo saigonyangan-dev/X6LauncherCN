@@ -12,7 +12,7 @@ import "path/filepath"
 // (#2173).
 var appFoundWherever = map[string]bool{"kimi": true, "hermes": true, "droid": true}
 
-// The desktop apps of agents whose Relay Launcher card is the CLI and
+// The desktop apps of agents whose X6 启动器（国内版） card is the CLI and
 // that read the CLI's own config (relayhome's Spec.Shared): with the app
 // alone installed, the card counts the agent installed (HasApp) and its
 // 打开 opens the app, the same lookup (OpenInstalledApp). Each is found by

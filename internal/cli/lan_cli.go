@@ -45,9 +45,9 @@ func lanStatus() error {
 	} else {
 		fmt.Println("Share on local network: off")
 	}
-	env := os.Getenv("MAGPIE_ADDR")
+	env := os.Getenv(settings.GatewayAddrEnv())
 	if env != "" && gateway.OnNetwork() {
-		fmt.Printf("MAGPIE_ADDR=%s has the gateway listen on the network whatever is set here: set it to 127.0.0.1:%s, or unset it, and restart magpie to keep the gateway on this computer\n", env, gateway.Port())
+		fmt.Printf("%s=%s has the gateway listen on the network whatever is set here: set it to 127.0.0.1:%s, or unset it, and restart magpie to keep the gateway on this computer\n", settings.GatewayAddrEnv(), env, gateway.Port())
 	}
 	if l, ok := gateway.ReadListening(); ok {
 		fmt.Printf("the gateway listens on %s (%s, pid %d)\n", l.Addr, l.Serves, l.Pid)

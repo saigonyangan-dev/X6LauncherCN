@@ -182,7 +182,7 @@ func openCodePluginFor(block any) string {
 	})
 	s := strings.Replace(openCodePluginSource, "__MAGPIE__", string(data), 1)
 	// ID is the provider this build writes. A relay build names it
-	// relay-launcher; the stock build names it magpie. OpenCode looks
+	// x6-launcher-cn; the stock build names it magpie. OpenCode looks
 	// the models up under that key, and a plugin still saying "magpie"
 	// leaves the relay's provider empty, so opencode run reports
 	// UnknownError for a model it never found.

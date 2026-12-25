@@ -24,7 +24,7 @@ func TestRelayConfigIgnoresMagpie(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := Config()
-	if filepath.Base(got) != "relay-launcher" || filepath.Dir(got) != filepath.Join(home, ".config") {
+	if filepath.Base(got) != "x6-launcher-cn" || filepath.Dir(got) != filepath.Join(home, ".config") {
 		t.Fatal(got)
 	}
 	if _, err := os.Stat(filepath.Join(got, "providers.json")); !os.IsNotExist(err) {

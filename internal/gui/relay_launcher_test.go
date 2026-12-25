@@ -116,7 +116,7 @@ func TestRelayMainWindowSkipsUpstreamPages(t *testing.T) {
 	}
 	s := string(js)
 	if !strings.Contains(s, "if (window.relayHomeMain) { load.done = true;") {
-		t.Fatal("load() still reads the state in the Relay Launcher main window")
+		t.Fatal("load() still reads the state in the X6 启动器（国内版） main window")
 	}
 	r := string(relay)
 	if !strings.Contains(r, `if (!main) asks.push(api("providers")`) {

@@ -4,19 +4,34 @@ package gateway
 
 import (
 	"context"
+	"encoding/json"
 
 	"github.com/yetone/magpie/internal/caps"
 	"github.com/yetone/magpie/internal/provider"
 	"github.com/yetone/magpie/internal/settings"
 )
 
+func bodyModel(body []byte) (string, bool) {
+	var m struct {
+		Model string `json:"model"`
+	}
+	if json.Unmarshal(body, &m) != nil || m.Model == "" {
+		return "", false
+	}
+	return m.Model, true
+}
+
 func init() {
 	adaptPair = caps.Adapt
-	prepareRelay = func(p provider.Provider, proto provider.Protocol, body []byte) []byte {
-		if p.ID != "x6-relay" && p.Preset != "x6-relay" {
+	prepareRelay = func(p provider.Provider, proto provider.Protocol, model string, body []byte) []byte {
+		if p.ID != "x6-cn" && p.Preset != "x6-cn" {
 			return body
 		}
-		return caps.Prepare(string(proto), body)
+		body = caps.Prepare(string(proto), body)
+		if model == "" {
+			model, _ = bodyModel(body)
+		}
+		return caps.FitDomestic(model, string(proto), body)
 	}
 	upstreamOrder = func(model string) []provider.Protocol {
 		var out []provider.Protocol
@@ -35,7 +50,7 @@ func init() {
 		return out
 	}
 	rulesPersistent = func(p provider.Provider, model string) bool {
-		if p.ID != "x6-relay" && p.Preset != "x6-relay" {
+		if p.ID != "x6-cn" && p.Preset != "x6-cn" {
 			return false
 		}
 		return caps.Resolve(model, caps.Input{}).Persistent != ""
@@ -54,7 +69,7 @@ func init() {
 		caps.Start(ctx, settings.Dir())
 	}
 	clampRelayOutput = func(p provider.Provider, to provider.Protocol, model string, body []byte) []byte {
-		if p.ID != "x6-relay" && p.Preset != "x6-relay" {
+		if p.ID != "x6-cn" && p.Preset != "x6-cn" {
 			return body
 		}
 		n := outputLimit(p, model)

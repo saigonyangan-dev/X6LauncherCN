@@ -410,7 +410,7 @@ func TestSpotlightAsksAppsOutsideTheMap(t *testing.T) {
 	}
 }
 
-// magpie's own build (not Relay Launcher's) still counts WorkBuddy's data
+// magpie's own build (not X6 启动器（国内版）'s) still counts WorkBuddy's data
 // folder on Windows when no exe is found, as before.
 func TestWorkbuddyDataFolderCountsOutsideRelay(t *testing.T) {
 	home, _, _ := winBox(t)
@@ -419,6 +419,6 @@ func TestWorkbuddyDataFolderCountsOutsideRelay(t *testing.T) {
 	dir := filepath.Join(home, ".workbuddy")
 	touch(t, filepath.Join(dir, "models.json"))
 	if !workbuddyHere("workbuddy", dir, filepath.Join(dir, "models.json"), workbuddyAppOf("workbuddy")) {
-		t.Error("data folder not counted outside Relay Launcher")
+		t.Error("data folder not counted outside X6 启动器（国内版）")
 	}
 }

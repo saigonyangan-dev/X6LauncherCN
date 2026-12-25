@@ -1,10 +1,11 @@
 package caps
 
 import (
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/yetone/magpie/internal/lazyre"
 )
 
 // Codex's Persistent (持续, "Keep working on long-running tasks") is GPT-6.3
@@ -29,7 +30,7 @@ const persistentOff = "off"
 
 // astraFamily is a bare GPT Astra id with its version, a dated snapshot
 // allowed: gpt-6.3-astra, gpt-7-astra, gpt-6.3-astra-2026-12-10.
-var astraFamily = regexp.MustCompile(`^gpt-(\d+)(?:\.(\d+))?-astra(?:-\d{4}-\d{2}-\d{2})?$`)
+var astraFamily = lazyre.New(`^gpt-(\d+)(?:\.(\d+))?-astra(?:-\d{4}-\d{2}-\d{2})?$`)
 
 // builtinPersistent is the family rule used when no signed rule names the
 // model's persistentEffort: GPT Astra from 6.3 on, as Codex lists it

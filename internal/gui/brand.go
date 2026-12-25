@@ -3,7 +3,7 @@
 package gui
 
 // productName is the name the window, the tray and the page show.
-// A customer build (the relayonly tag) says Relay Launcher instead.
+// A customer build (the relayonly tag) says X6 启动器（国内版） instead.
 func productName() string { return "magpie" }
 
 // updatesOff is whether this build never asks magpie's update feed.

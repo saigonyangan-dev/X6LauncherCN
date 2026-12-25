@@ -38,7 +38,7 @@ func updateBase(explicit string) string {
 	return base
 }
 
-func envAddr() bool { return os.Getenv("MAGPIE_ADDR") != "" }
+func envAddr() bool { return os.Getenv(settings.GatewayAddrEnv()) != "" }
 
 // updateProbe says whether a magpie answers at u; a var for the tests.
 var updateProbe = func(u string) bool { return gateway.ServedAt(u).Running }

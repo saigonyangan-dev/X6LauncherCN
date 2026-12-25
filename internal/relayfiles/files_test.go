@@ -92,7 +92,7 @@ func TestRenameComesBackOnRestore(t *testing.T) {
 	dir = func() string { return filepath.Join(root, "backups") }
 	t.Cleanup(func() { dir = was })
 	old := filepath.Join(root, "magpie-models.json")
-	neu := filepath.Join(root, "relay-launcher-models.json")
+	neu := filepath.Join(root, "x6-launcher-cn-models.json")
 	cfg := filepath.Join(root, "config.toml")
 	origCat := []byte("{\"models\":[\"a\"]}\n")
 	origCfg := []byte("model_catalog_json = \"magpie-models.json\"\n")
@@ -104,7 +104,7 @@ func TestRenameComesBackOnRestore(t *testing.T) {
 	if err := os.Rename(old, neu); err != nil {
 		t.Fatal(err)
 	}
-	os.WriteFile(cfg, []byte("model_catalog_json = \"relay-launcher-models.json\"\n"), 0o644)
+	os.WriteFile(cfg, []byte("model_catalog_json = \"x6-launcher-cn-models.json\"\n"), 0o644)
 	if err := AdoptRename("codex", old, neu); err != nil {
 		t.Fatal(err)
 	}

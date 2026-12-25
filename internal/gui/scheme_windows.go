@@ -15,7 +15,7 @@ func registerScheme() error {
 	}
 	scheme := "magpie"
 	if productName() != "magpie" {
-		scheme = "relay-launcher"
+		scheme = "x6-launcher-cn"
 	}
 	k, _, err := registry.CreateKey(registry.CURRENT_USER, `Software\Classes\`+scheme, registry.SET_VALUE)
 	if err != nil {

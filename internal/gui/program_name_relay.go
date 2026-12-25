@@ -2,8 +2,8 @@
 
 package gui
 
-const programName = "relay-launcher"
+const programName = "x6-launcher-cn"
 
-func desktopID() string { return "relay-launcher" }
+func desktopID() string { return "x6-launcher-cn" }
 
-func schemeName() string { return "relay-launcher" }
+func schemeName() string { return "x6-launcher-cn" }

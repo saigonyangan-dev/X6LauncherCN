@@ -14,7 +14,7 @@ import (
 // that compact from the usage field (Claude Code, Codex) otherwise see
 // a context window that never moves.
 func relayFillsUsage(p provider.Provider) bool {
-	return p.ID == "x6-relay" || p.Preset == "x6-relay"
+	return p.ID == "x6-cn" || p.Preset == "x6-cn"
 }
 
 // estimateTokens is a character estimate, four runes to a token, at

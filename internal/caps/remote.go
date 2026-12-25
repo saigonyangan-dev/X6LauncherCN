@@ -41,8 +41,8 @@ var bundledSig []byte
 // Endpoints is where the signed rules are fetched. Primary is the
 // GitHub file. Mirrors are tried in order when the primary does not
 // verify. A blank mirror is not configured and is not requested; the
-// optional second host (x6.ai) is one mirror, used only while that
-// URL is set. The signature, not the host, decides whether a file is
+// optional second host is one mirror, used only while that URL is set.
+// The signature, not the host, decides whether a file is
 // used. The last file that verified stays in the settings cache, and
 // the copy embedded in the binary is used when there is no cache.
 type Endpoints struct {
@@ -484,7 +484,7 @@ func get(ctx context.Context, url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "RelayLauncher rules")
+	req.Header.Set("User-Agent", "X6LauncherCN rules")
 	cli := &http.Client{Timeout: 12 * time.Second}
 	res, err := cli.Do(req)
 	if err != nil {

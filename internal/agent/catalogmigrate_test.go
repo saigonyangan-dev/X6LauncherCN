@@ -16,7 +16,7 @@ func TestMigrateCodexCatalogRenamesTheMagpieFile(t *testing.T) {
 	if err := os.WriteFile(old, []byte(`{"models":[]}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	cfg := "model_provider = \"relay-launcher\"\nmodel_catalog_json = \"magpie-models.json\"\n"
+	cfg := "model_provider = \"x6-launcher-cn\"\nmodel_catalog_json = \"magpie-models.json\"\n"
 	if err := os.WriteFile(filepath.Join(dir, "config.toml"), []byte(cfg), 0o644); err != nil {
 		t.Fatal(err)
 	}

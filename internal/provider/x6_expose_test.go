@@ -17,14 +17,14 @@ func TestX6RelayCappedLikeAnyProvider(t *testing.T) {
 	for i := range ms {
 		ms[i] = catalog.Model{ID: fmt.Sprintf("vendor/m%d", i)}
 	}
-	p := Provider{ID: "x6-relay", Name: "X6 Relay", Preset: "x6-relay", Key: "sk-x", Chat: "https://api.x6.ai/v1"}
+	p := Provider{ID: "x6-cn", Name: "X6 国内站", Preset: "x6-cn", Key: "sk-x", Chat: "https://api.x6.ai/v1"}
 	if err := Save(p); err != nil {
 		t.Fatal(err)
 	}
 	if err := catalog.SaveLive(p.ID, p.Chat, ms); err != nil {
 		t.Fatal(err)
 	}
-	got, err := Find("x6-relay")
+	got, err := Find("x6-cn")
 	if err != nil {
 		t.Fatal(err)
 	}

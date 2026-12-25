@@ -7,7 +7,7 @@ func codexModelsFile() string {
 	if magpieID == "magpie" {
 		return "magpie-models.json"
 	}
-	return "relay-launcher-models.json"
+	return "x6-launcher-cn-models.json"
 }
 
 // codexDesktopModelsFile is the list beside a ChatGPT sign-in.
@@ -15,5 +15,5 @@ func codexDesktopModelsFile() string {
 	if magpieID == "magpie" {
 		return "magpie-desktop-models.json"
 	}
-	return "relay-launcher-desktop-models.json"
+	return "x6-launcher-cn-desktop-models.json"
 }

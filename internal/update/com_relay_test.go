@@ -10,7 +10,7 @@ import (
 )
 
 func TestRelayCompanionIsNotMagpie(t *testing.T) {
-	if comName != "RelayLauncher.com" || strings.Contains(strings.ToLower(comName), "magpie") {
+	if comName != "X6LauncherCN.com" || strings.Contains(strings.ToLower(comName), "magpie") {
 		t.Fatal(comName)
 	}
 	b, err := os.ReadFile(filepath.Join("launcher", "trailer_relay.go"))

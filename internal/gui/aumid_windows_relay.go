@@ -10,7 +10,7 @@ import (
 
 func init() {
 	proc := windows.NewLazySystemDLL("shell32.dll").NewProc("SetCurrentProcessExplicitAppUserModelID")
-	id, err := windows.UTF16PtrFromString("x6.ai.RelayLauncher")
+	id, err := windows.UTF16PtrFromString("huibuluo.X6LauncherCN")
 	if err != nil {
 		return
 	}

@@ -90,7 +90,7 @@ func TestKeepModelsAddsNewModelToWorkBuddy(t *testing.T) {
 	catalog.Changed = nil
 	t.Cleanup(func() { SyncWired, catalog.Changed = oldSync, oldChanged })
 
-	p, err := provider.FromPreset("x6-relay")
+	p, err := provider.FromPreset("x6-cn")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -169,7 +169,7 @@ func TestRefreshSyncsWired(t *testing.T) {
 	oldSync := SyncWired
 	SyncWired = func() { synced++ }
 	t.Cleanup(func() { SyncWired = oldSync })
-	p, err := provider.FromPreset("x6-relay")
+	p, err := provider.FromPreset("x6-cn")
 	if err != nil {
 		t.Fatal(err)
 	}

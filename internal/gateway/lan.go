@@ -43,7 +43,7 @@ func listenAddr() string {
 // pinnedHost is the host MAGPIE_ADDR names, "" when it isn't set or names
 // every interface (0.0.0.0, ::, or no host).
 func pinnedHost() string {
-	a := os.Getenv("MAGPIE_ADDR")
+	a := os.Getenv(settings.GatewayAddrEnv())
 	if a == "" {
 		return ""
 	}

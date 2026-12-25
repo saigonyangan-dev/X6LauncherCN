@@ -26,7 +26,7 @@ func TestDesktopDocumentReachesUpstreamAsAnImage(t *testing.T) {
 	}))
 	defer up.Close()
 	if err := provider.Save(provider.Provider{
-		ID: "x6-relay", Name: "X6", Key: "k",
+		ID: "x6-cn", Name: "X6", Key: "k",
 		Chat: up.URL + "/v1", Responses: up.URL + "/v1", Anthropic: up.URL,
 		Models: []string{"anthropic/claude-haiku-5-5-discount"},
 	}); err != nil {
@@ -34,7 +34,7 @@ func TestDesktopDocumentReachesUpstreamAsAnImage(t *testing.T) {
 	}
 	gw := httptest.NewServer(New().Handler())
 	defer gw.Close()
-	body := `{"model":"x6-relay/anthropic/claude-haiku-5-5-discount","max_tokens":64,"stream":true,"messages":[{"role":"user","content":[{"type":"text","text":"color"},{"type":"document","title":"screenshot.png","source":{"type":"base64","media_type":"image/png","data":"iVBORw0KGgo="}}]}]}`
+	body := `{"model":"x6-cn/anthropic/claude-haiku-5-5-discount","max_tokens":64,"stream":true,"messages":[{"role":"user","content":[{"type":"text","text":"color"},{"type":"document","title":"screenshot.png","source":{"type":"base64","media_type":"image/png","data":"iVBORw0KGgo="}}]}]}`
 	req, err := http.NewRequest(http.MethodPost, gw.URL+"/v1/messages", strings.NewReader(body))
 	if err != nil {
 		t.Fatal(err)

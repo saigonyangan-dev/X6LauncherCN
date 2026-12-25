@@ -18,7 +18,7 @@ func TestPersistentOnAstraFromSixThree(t *testing.T) {
 		"gpt-6.3-sol":                     false,
 		"gpt-6.3-astra-mini":              false,
 		"claude-opus-5-5":                 false,
-		"x6-relay/openai/gpt-6.3-astra":   true,
+		"x6-cn/openai/gpt-6.3-astra":      true,
 		"openai/gpt-6.2-astra-discount":   false,
 		"gpt-6.3-astra-fast-preview-test": false,
 	} {

@@ -3319,11 +3319,11 @@ func claudeFirstCall(pick string, opts []Option) string {
 		return strings.TrimSuffix(id, "[1m]")
 	}
 	ref := refOf(pick)
-	if !strings.HasPrefix(ref, "x6-relay/") || strings.HasPrefix(bare(ref), "claude-") {
+	if !strings.HasPrefix(ref, "x6-cn/") || strings.HasPrefix(bare(ref), "claude-") {
 		return ""
 	}
 	for _, o := range opts {
-		if strings.HasPrefix(o.Ref, "x6-relay/") && strings.HasPrefix(bare(o.Ref), "claude-") {
+		if strings.HasPrefix(o.Ref, "x6-cn/") && strings.HasPrefix(bare(o.Ref), "claude-") {
 			return o.Value
 		}
 	}
@@ -3345,7 +3345,7 @@ func claude1MFor(agent string) func(ref string) string {
 		// (unrecognized_model) and never calls the gateway. The X6 relay's
 		// ids are custom. Leaving the mark off still routes; the window
 		// mark is only for names Claude Code already knows.
-		if strings.Contains(ref, "x6-relay/") {
+		if strings.Contains(ref, "x6-cn/") {
 			return strings.TrimSuffix(ref, mark)
 		}
 		if ref == "" || strings.HasSuffix(ref, mark) {

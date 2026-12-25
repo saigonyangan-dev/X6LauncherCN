@@ -2,7 +2,7 @@ package agent
 
 import "strings"
 
-// Relay Launcher (2026-12-14, 杨总): OpenCode's CLI and its desktop apps
+// X6 启动器（国内版） (2026-12-14, 杨总): OpenCode's CLI and its desktop apps
 // are told apart on the main screen, and both are opened, connected and
 // restarted. Finding the apps is upstream's (opencode_desktop.go); what
 // is here is the launcher's: how a running app is found on Windows for a

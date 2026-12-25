@@ -25,10 +25,11 @@ import (
 	"github.com/yetone/magpie/internal/edit"
 	"github.com/yetone/magpie/internal/lazyre"
 	"github.com/yetone/magpie/internal/proc"
+	"github.com/yetone/magpie/internal/settings"
 )
 
 // Name is the service's name (name.go): magpie.service for upstream,
-// relay-launcher for a relay build.
+// x6-launcher-cn for a relay build.
 
 // Status is what the system says of the service.
 type Status struct {
@@ -210,7 +211,7 @@ func Addr() string {
 	if err != nil {
 		return ""
 	}
-	return envOf(string(b), "MAGPIE_ADDR")
+	return envOf(string(b), settings.GatewayAddrEnv())
 }
 
 // Program is the program the installed service runs, "" when it isn't
@@ -439,7 +440,7 @@ var carried = []string{
 	"HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
 	"http_proxy", "https_proxy", "all_proxy", "no_proxy",
 	"XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME",
-	"MAGPIE_ADDR", "MAGPIE_TRUST_PROXY", "MAGPIE_BUN", "MAGPIE_WEB_URL",
+	settings.GatewayAddrEnv(), "MAGPIE_TRUST_PROXY", "MAGPIE_BUN", "MAGPIE_WEB_URL",
 	// `magpie daemon install --tls-cert … --tls-key …` sets them
 	"MAGPIE_TLS_CERT", "MAGPIE_TLS_KEY",
 }

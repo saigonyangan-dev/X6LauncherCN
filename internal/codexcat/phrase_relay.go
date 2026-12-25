@@ -2,8 +2,8 @@
 
 package codexcat
 
-func viaWord() string { return "via Relay Launcher" }
+func viaWord() string { return "via X6 启动器（国内版）" }
 
-func productWord() string { return "Relay Launcher" }
+func productWord() string { return "X6 启动器（国内版）" }
 
-const tagMark = "+relay-launcher-"
+const tagMark = "+x6-launcher-cn-"

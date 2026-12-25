@@ -1,46 +1,38 @@
-<p align="center"><img src="docs/hero.png" alt="Relay Launcher. 一键登录，在本地 Agent 里使用 x6.ai. One-click login for your local agents." width="1200"></p>
+<p align="center"><img src="docs/hero.png" alt="X6 启动器（国内版）. 登录国内站，在本地 Agent 里使用 X6 模型。" width="1200"></p>
 
 <p align="right"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <div align="center">
 
-把这台电脑上已经装好的编程应用，接到同一个 [x6.ai](https://x6.ai) 账户。
+把这台电脑上已经装好的编程应用，接到 [X6 国内站](https://x6.huibuluo.com) 账户。
 
-点一次登录，再对每个应用点一次连接。请求走本机网关 `127.0.0.1:3426`。
-
-[![Windows](https://img.shields.io/badge/Windows-安装包-0078D4?logo=windows&logoColor=white)](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-Setup.exe)
-[![macOS](https://img.shields.io/badge/macOS-磁盘映像-000000?logo=apple&logoColor=white)](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-macos.dmg)
-[![v0.1.30](https://img.shields.io/badge/release-v0.1.30--relay-111111)](https://github.com/saigonyangan-dev/magpie/releases/latest)
+点一次登录，再对每个应用点一次连接。请求走本机网关 `127.0.0.1:3427`。
 
 </div>
 
-## 下载
+## 构建
 
-当前 Latest 版本是 **v0.1.30-relay**。
+这个仓库是国内版启动器。Windows 安装包和便携包用 `sh build/windows/package-relay.sh` 生成，产物在 `dist/`。Linux 命令行：
 
-| | 文件 | |
-| --- | --- | --- |
-| Windows | [RelayLauncher-Setup.exe](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-Setup.exe) | 安装包，推荐。缺少 WebView2 时会自动安装。便携版是 [RelayLauncher-windows-amd64.zip](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-windows-amd64.zip)。 |
-| macOS | [RelayLauncher-macos.dmg](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-macos.dmg) | 通用版（Apple 芯片和 Intel）。只有临时签名，**没有** Apple 公证。第一次打开请在「应用程序」里按住 Control 点按，再选「打开」。应用压缩包是 [RelayLauncher-macos.zip](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-macos.zip)。 |
+```bash
+go build -tags 'nogui relayonly grpcnotrace' -trimpath -o x6-launcher-cn .
+```
 
-两个系统的文件都在 [Latest](https://github.com/saigonyangan-dev/magpie/releases/latest)，每个文件的 SHA-256 见发布页。
+macOS 的 `.app` 和 `.dmg` 要在 Mac 上用 `sh build/darwin/package-relay.sh` 打包。本机构建的程序没有代码签名。
 
-### 自动更新
+站点默认是 `https://x6.huibuluo.com`。开发站用 `X6_CN_SITE_URL` 覆盖。网关地址以登录后 bootstrap 返回的 `base_url` 为准，不写死。
 
-从 v0.1.24d 起，Relay Launcher 自己检查新版本：启动后和每 6 小时一次。有新版时首页出现 **升级并重启**，窗口收在托盘或菜单栏时会弹系统通知。点一下就在本机下载、校验、安装，几秒后自动重启，不用再手动下载安装包。设置 → 升级 里可以随时 **检查更新**。
+本版本不读取国际站的更新清单。设置 `RELAY_UPDATE_FEED` 后，才会检查一份已签名的国内更新。
 
-更新清单用独立的发布密钥签名，安装前还会核对文件的 SHA-256，任何一项不符都不会安装。0.1.23 及更早的版本没有自动更新，请手动装一次 v0.1.24d。macOS 上请把应用放在「应用程序」里，以便它能替换自己。
+## 登录
 
-### 最近更新
+窗口里可以直接登录，不用打开浏览器：
 
-- **0.1.30**：已接入应用的模型列表自动保持最新：登录状态下启动时与每 30 分钟拉取一次 X6 模型列表，有新模型时自动写入已接入的应用（WorkBuddy 等，需彻底退出该应用再打开），点右上角「更新」后也会同步；修复退出登录后再登录浏览器没弹出、按钮一直灰着：Windows 换用更可靠的方式打开登录页，等待时显示「浏览器没打开？重新打开 · 复制链接 · 取消」，等待中再点登录会重新打开同一页面。
-- **0.1.29**：修复 Gemini CLI 0.73 在新项目（未受信任的目录）里读不到启动器写入的 key、反复要求填 GEMINI_API_KEY：接入时关闭 Gemini 的文件夹信任，断开或换回原模型时还原你自己的设置；没有默认推理档位的模型（Kimi Code、Droid、WorkBuddy 等）默认用 high，不再默认最高的 max（更快、更省）；日志里的规则地址改为显示实际请求的仓库地址（之前误显示为不存在的 RelayLauncher 仓库）；识别 OpenCode 桌面版（只装桌面版也算已安装，卡片标明 CLI / 桌面版 / CLI + 桌面版，装了桌面版时「打开」优先开桌面版，接入后会一并重启桌面版与后台服务）；识别 Kimi Code、Hermes Agent、Droid（Factory）的桌面版（没有 CLI 时「打开」直接开桌面版）；识别更多安装路径（Kimi/Grok/Codex/Qwen/Pi 官方安装脚本目录、npm 版 Grok Build、Volta/asdf/mise/pnpm/yarn、MacPorts、Nix、Scoop、WinGet 等）；GPT-6.3 Astra 支持持续档（Persistent：档位列表末尾新增「持续」，经启动器发往中转站时用 Responses 的 reasoning.effort=disabled，不会成为默认档）；内置规则 2026-12-15.1。
-- **0.1.28**：修复对话历史里出现空白助手消息时，转成 Responses 请求报 400（`content` 为 null）；规则拉取失败后 1、2、5、10 分钟内重试，不再等一小时，并新增国内可访问的 jsDelivr 镜像（同样验签），旧镜像或旧缓存不会覆盖更新的规则；拉取结果写进 app.log；WorkBuddy 默认上下文改为 200K（1M 仍可在菜单里选），长对话会正常压缩；内置规则更新到 2026-12-13.1（gpt-6.3-astra 优先走 Chat）。
-- **0.1.27**：登录后正在加载模型列表时，「连接」按钮会变灰并显示「正在加载模型…」，不再像黄色按钮点不动；模型列表拉取失败时会在主界面提示原因和处理办法（重新登录，或检查本机能否访问 X6）。
-- **0.1.26**：修复 0.1.25 设置页打开即报错「kv is not defined」；装在自定义目录的应用也能通过系统登记的安装位置找到并打开（WorkBuddy / WorkBuddy AI、ZCode、Cherry Studio、Claude、Antigravity、dsh、Grok、Pi/OpenCode）；启动器启动时只重新打开桌面应用，退出前已在运行的命令行会话不再被结束，只有启动器关闭期间新开的命令行会重启（尽量回到原工作目录）；Codex 的 Fast 模式在退出重启后保持开启；主界面新增一行提示：接入后模型调不通时，请彻底退出该 Agent 应用再重新打开。
-- **0.1.25**：点「连接」或「重新接入」后，自动强制结束正在运行的该应用（桌面端和命令行），桌面应用随即重新打开，命令行开一个新终端，新配置立即生效，不用再手动退出重开。退出启动器时默认把已连接的应用恢复成原来的设置，下次启动自动重新连接（设置 › 退出时 可关）。
-- **0.1.24d**：内置自动更新；新增 Qoder CN CLI、Hermes Agent、Pi 三张卡片；每张卡标明 CLI 或桌面应用，CLI 与桌面端共用配置的标「CLI · 桌面应用通用」；Codex 合并成一张卡；界面换成液态玻璃风格。
-- **0.1.23**：新增 Cline、Qoder、Qwen Code、Droid 四张卡片，并修复登录后窗口卡死、退出后无法重登、ZCode/WorkBuddy 打不开、Claude 切推理强度报 400。
+1. 手机号短信。先完成人机验证，再获取验证码。新手机号会自动注册。这里不收集邀请码或优惠码。
+2. 邮箱和密码。若账户开了二次验证，再填验证器里的 6 位码。
+3. 无法登录时，可以粘贴已有的 API Key。网关地址来自站点公开设置里的 `api_base_url`。
+
+登录成功后，启动器为这台设备领取一把 API Key，并把模型列表写入本机。模型 id 保持站点返回的原样，例如 `zhipu/glm-5.4-discount`。
 
 ## 主界面
 
@@ -48,14 +40,13 @@ v0.1.24d 的主窗口。已连接的应用直接打开；已安装的点连接�
 
 | 简体中文 | English |
 | --- | --- |
-| <img src="docs/relay/main-zh.png" width="420" alt="Relay Launcher 0.1.24d 简体中文主窗口"> | <img src="docs/relay/main-en.png" width="420" alt="Relay Launcher 0.1.24d English main window"> |
+| <img src="docs/relay/main-zh.png" width="420" alt="X6 启动器（国内版） 0.1.24d 简体中文主窗口"> | <img src="docs/relay/main-en.png" width="420" alt="X6 启动器（国内版） 0.1.24d English main window"> |
 
 ## 怎么用
 
-1. 安装上面的 Windows 或 macOS 包，打开 Relay Launcher。
-2. 点 **登录**。浏览器打开 x6.ai，登录完成后密钥留在本机，不用粘贴。登录前可以选线路：中国、全球或自动。
-3. 先装好要用的编程应用。主界面「未安装」里的应用，点 **下载** 会打开厂商自己的页面。
-4. 回到 Relay Launcher，对「已安装，未连接」里的应用点 **连接**。它把该应用的配置指到本机网关，之后这个应用用的是你登录的 x6.ai 账户。
+1. 打开 X6 启动器（国内版），用手机号、邮箱或 API Key 登录国内站。
+2. 先装好要用的编程应用。主界面「未安装」里的应用，点 **下载** 会打开厂商自己的页面。
+3. 对「已安装，未连接」里的应用点 **连接**。它把该应用的配置指到本机网关 `127.0.0.1:3427`，之后这个应用用的是你登录的国内站账户。
 5. 连接时如果该应用正开着，启动器会直接结束它再重新打开（命令行会开一个新终端），正在进行的对话会被中断。已连接的应用点 **打开**。配置若在别处被改过，按钮变成 **重新接入**。
 
 关掉窗口不会退出。Windows 上关闭收到托盘；macOS 上关闭收到菜单栏图标，最小化进程序坞。退出在托盘或菜单里。
@@ -98,11 +89,11 @@ v0.1.24d 的主窗口。已连接的应用直接打开；已安装的点连接�
 
 | | Windows | macOS |
 | --- | --- | --- |
-| 设置 | `%USERPROFILE%\.config\relay-launcher` | `~/.config/relay-launcher` |
-| 日志 | `%LOCALAPPDATA%\relay-launcher\logs` | `~/Library/Logs/relay-launcher` |
-| 网关 | `127.0.0.1:3426` | `127.0.0.1:3426` |
+| 设置 | `%USERPROFILE%\.config\x6-launcher-cn` | `~/.config/x6-launcher-cn` |
+| 日志 | `%LOCALAPPDATA%\x6-launcher-cn\logs` | `~/Library/Logs/x6-launcher-cn` |
+| 网关 | `127.0.0.1:3427` | `127.0.0.1:3427` |
 
-能力规则带签名。校验通过后新规则立即生效，不用重装；程序本身的新版本走上面的自动更新。
+能力规则带签名。校验通过后新规则立即生效，不用重装。程序更新只在设置了 `RELAY_UPDATE_FEED` 时检查。
 
 ---
 

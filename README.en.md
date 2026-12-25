@@ -1,46 +1,38 @@
-<p align="center"><img src="docs/hero.png" alt="Relay Launcher. 一键登录，在本地 Agent 里使用 x6.ai. One-click login for your local agents." width="1200"></p>
+<p align="center"><img src="docs/hero.png" alt="X6 启动器（国内版）. Sign in to the domestic station and use X6 models in local agents." width="1200"></p>
 
 <p align="right"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 <div align="center">
 
-Connect the coding apps already installed on this computer to one [x6.ai](https://x6.ai) account.
+Connect the coding apps already installed on this computer to one [X6 domestic station](https://x6.huibuluo.com) account.
 
-Sign in once, then click Connect on each app. Requests go through the local gateway at `127.0.0.1:3426`.
-
-[![Windows](https://img.shields.io/badge/Windows-installer-0078D4?logo=windows&logoColor=white)](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-Setup.exe)
-[![macOS](https://img.shields.io/badge/macOS-disk_image-000000?logo=apple&logoColor=white)](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-macos.dmg)
-[![v0.1.30](https://img.shields.io/badge/release-v0.1.30--relay-111111)](https://github.com/saigonyangan-dev/magpie/releases/latest)
+Sign in once, then click Connect on each app. Requests go through the local gateway at `127.0.0.1:3427`.
 
 </div>
 
-## Download
+## Build
 
-The current Latest release is **v0.1.30-relay**.
+This repository is the domestic launcher. `sh build/windows/package-relay.sh` writes the Windows installer and zip under `dist/`. The Linux command-line build is:
 
-| | File | |
-| --- | --- | --- |
-| Windows | [RelayLauncher-Setup.exe](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-Setup.exe) | The installer, recommended. It installs WebView2 when that runtime is missing. The portable build is [RelayLauncher-windows-amd64.zip](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-windows-amd64.zip). |
-| macOS | [RelayLauncher-macos.dmg](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-macos.dmg) | Universal (Apple silicon and Intel). Ad-hoc signature only, **not** notarized by Apple. The first time, Control-click Relay Launcher in Applications and choose Open. The app zip is [RelayLauncher-macos.zip](https://github.com/saigonyangan-dev/magpie/releases/latest/download/RelayLauncher-macos.zip). |
+```bash
+go build -tags 'nogui relayonly grpcnotrace' -trimpath -o x6-launcher-cn .
+```
 
-Both systems' files are on [Latest](https://github.com/saigonyangan-dev/magpie/releases/latest); the release page lists every file's SHA-256.
+The macOS `.app` and `.dmg` have to be packaged on a Mac with `sh build/darwin/package-relay.sh`. A local build is not code-signed.
 
-### Automatic updates
+The default station is `https://x6.huibuluo.com`. `X6_CN_SITE_URL` overrides it for a development host. The model gateway comes from the `base_url` bootstrap returns.
 
-From v0.1.24d, Relay Launcher checks for a new version itself: on start, then every 6 hours. When one is out, the home screen shows **Update and restart**, and a system notification appears while the window is in the tray or menu bar. One click downloads, verifies and installs it in place, then restarts in a few seconds. No more downloading the installer by hand. Settings → Updates has **Check now**.
+This build does not read the international update manifest. Set `RELAY_UPDATE_FEED` to check a signed domestic manifest.
 
-The update manifest is signed with a dedicated release key, and each file's SHA-256 is checked before installing; anything that does not match is not installed. 0.1.23 and earlier have no updater, so install v0.1.24d by hand once. On macOS, keep the app in Applications so it can replace itself.
+## Sign in
 
-### Recent changes
+The window signs in directly:
 
-- **0.1.30**: connected apps keep an up-to-date model list: while signed in, the X6 model list is fetched at start and every 30 minutes, and new models are written into connected apps (WorkBuddy and others; quit the app fully and reopen it), also after Refresh; fixes signing in again after signing out when no browser appeared and the button stayed grey: Windows opens the sign-in page a more reliable way, and while waiting shows "Browser didn't open? Reopen · Copy link · Cancel"; clicking Sign in again while waiting reopens the same page.
-- **0.1.29**: Gemini CLI 0.73 run from a new (untrusted) project no longer ignores the key the launcher wrote and asks for GEMINI_API_KEY: connecting turns Gemini's folder trust off, and disconnecting or switching back restores your own setting; models with no default reasoning level (Kimi Code, Droid, WorkBuddy and others) now default to high instead of the top level, max (faster, cheaper); the log now shows the rules URL actually fetched (it showed a non-existent RelayLauncher repository); OpenCode's desktop app is detected (the app alone counts as installed, the card says CLI / Desktop / CLI + Desktop, Open prefers the desktop app when one is installed, and Connect restarts the app and its background service too); the desktop apps of Kimi Code, Hermes Agent and Droid (Factory) are detected (Open starts the app when there is no CLI); more install locations are found (the Kimi, Grok, Codex, Qwen and Pi installer folders, Grok Build from npm, Volta, asdf, mise, pnpm, yarn, MacPorts, Nix, Scoop, WinGet and others); GPT-6.3 Astra supports the Persistent level (Persistent is added at the end of the level list and is sent to the relay as Responses reasoning.effort "disabled"; it is never the default); bundled rules 2026-12-15.1.
-- **0.1.28**: fixes the 400 (`content` is null) a Responses request got when the history had a blank assistant message; a failed rules fetch is retried after 1, 2, 5 and 10 minutes instead of an hour, from a new jsDelivr mirror reachable in mainland China too (still signature-checked), and an older mirror copy or cache never replaces newer rules; each fetch is written to app.log; WorkBuddy now defaults to a 200K context (1M is still in its menu), so long chats compact; bundled rules 2026-12-13.1 (gpt-6.3-astra prefers Chat).
-- **0.1.27**: while the model list loads after sign-in, Connect turns grey and reads "Loading models…" instead of looking like a yellow button that does nothing; when the model list fails to load, the home screen says so and what to do (sign in again, or check this computer can reach X6).
-- **0.1.26**: fixes the "kv is not defined" error 0.1.25 showed on the Settings page; apps installed to a folder of your own are now found through the install location Windows registered (WorkBuddy / WorkBuddy AI, ZCode, Cherry Studio, Claude, Antigravity, dsh, Grok, Pi/OpenCode); at start-up the launcher only reopens desktop apps: CLI sessions running since before the quit are left alone, and only CLIs started while the launcher was closed are restarted (in their own working folder where possible); Codex Fast mode stays on across a quit and restart; the main screen adds a one-line hint to fully quit and reopen an agent app if models don't respond after connecting.
-- **0.1.25**: after Connect or Reconnect, any running copy of that app (desktop and CLI) is force-quit right away; the desktop app opens again and a CLI gets a new terminal, so the new settings take effect without quitting by hand. Quitting the launcher now puts connected apps back to their own settings by default, and the next start connects them again (Settings › On quit to turn off).
-- **0.1.24d**: built-in automatic updates; new Qoder CN CLI, Hermes Agent and Pi cards; every card says CLI or Desktop app, and apps whose CLI and desktop app share one config are marked "CLI · Desktop app"; Codex is one card; new liquid-glass look.
-- **0.1.23**: new Cline, Qoder, Qwen Code and Droid cards, plus fixes for the freeze after signing in, signing back in after signing out, ZCode/WorkBuddy not opening, and Claude's 400 when changing reasoning effort.
+1. Phone and SMS code. Finish the captcha, then request the code. A new number is registered. This launcher does not ask for an invite or promo code.
+2. Email and password. If the account has two-factor authentication, enter the 6-digit authenticator code.
+3. If you cannot sign in, paste an API key. The gateway comes from the public `api_base_url`.
+
+After sign-in the launcher claims a device API key and stores the model list. Model ids stay exactly as the station returns them, for example `zhipu/glm-5.4-discount`.
 
 ## Main window
 
@@ -48,14 +40,13 @@ The v0.1.24d main window. Connected apps open directly; installed ones connect w
 
 | 简体中文 | English |
 | --- | --- |
-| <img src="docs/relay/main-zh.png" width="420" alt="Relay Launcher 0.1.24d Simplified Chinese main window"> | <img src="docs/relay/main-en.png" width="420" alt="Relay Launcher 0.1.24d English main window"> |
+| <img src="docs/relay/main-zh.png" width="420" alt="X6 启动器（国内版） 0.1.24d Simplified Chinese main window"> | <img src="docs/relay/main-en.png" width="420" alt="X6 启动器（国内版） 0.1.24d English main window"> |
 
 ## How to
 
-1. Install the Windows or macOS package above and open Relay Launcher.
-2. Click **Sign in**. Your browser opens x6.ai; after you sign in, the key stays on this computer, with nothing to paste. Before signing in you can pick a line: China, Global or Auto.
-3. Install the coding apps you want first. Under Not installed, **Download** opens the vendor's own page.
-4. Back in Relay Launcher, click **Connect** on an app under Installed, not connected. It points that app's config at the local gateway, and from then on the app uses the x6.ai account you signed in with.
+1. Open X6 启动器（国内版） and sign in to the domestic station with a phone number, email, or API key.
+2. Install the coding apps you want first. Under Not installed, **Download** opens the vendor's own page.
+3. Click **Connect** on an app under Installed, not connected. It points that app's config at the local gateway `127.0.0.1:3427`, and from then on the app uses the domestic-station account you signed in with.
 5. If the app is running when you connect it, the launcher ends it and opens it again (a CLI gets a new terminal); a session in progress is interrupted. Click **Open** on a connected app. If its config was changed elsewhere, the button becomes **Reconnect**.
 
 Closing the window does not quit. On Windows it goes to the tray; on macOS to the menu bar icon, and minimize goes to the Dock. Quit is in the tray or menu.
@@ -98,11 +89,11 @@ When the system language is any `zh-*`, the window is Chinese: `zh-TW`, `zh-HK` 
 
 | | Windows | macOS |
 | --- | --- | --- |
-| Settings | `%USERPROFILE%\.config\relay-launcher` | `~/.config/relay-launcher` |
-| Log | `%LOCALAPPDATA%\relay-launcher\logs` | `~/Library/Logs/relay-launcher` |
-| Gateway | `127.0.0.1:3426` | `127.0.0.1:3426` |
+| Settings | `%USERPROFILE%\.config\x6-launcher-cn` | `~/.config/x6-launcher-cn` |
+| Log | `%LOCALAPPDATA%\x6-launcher-cn\logs` | `~/Library/Logs/x6-launcher-cn` |
+| Gateway | `127.0.0.1:3427` | `127.0.0.1:3427` |
 
-Capability rules are signed. A file that verifies takes effect at once, with no reinstall; new versions of the program itself arrive through the automatic updates above.
+Capability rules are signed. A file that verifies takes effect at once, with no reinstall. The program checks for an update only when `RELAY_UPDATE_FEED` is set.
 
 ---
 

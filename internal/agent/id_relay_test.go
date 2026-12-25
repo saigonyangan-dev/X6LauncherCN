@@ -11,7 +11,7 @@ func TestRelayAgentMarkerIsItsOwn(t *testing.T) {
 	if productWord() == "magpie" || viaPhrase() == "via magpie" {
 		t.Fatalf("%s %s", productWord(), viaPhrase())
 	}
-	if productWord() != "Relay Launcher" || viaPhrase() != "via Relay Launcher" {
+	if productWord() != "X6 启动器（国内版）" || viaPhrase() != "via X6 启动器（国内版）" {
 		t.Fatalf("%s %s", productWord(), viaPhrase())
 	}
 }

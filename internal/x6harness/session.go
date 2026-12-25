@@ -546,7 +546,7 @@ func (a *App) pollOnce() error {
 // DeviceName is the name shown on the authorize page. It stays within
 // 100 UTF-8 bytes.
 func DeviceName() string {
-	name := "Relay Launcher"
+	name := "X6 启动器（国内版）"
 	if h, err := os.Hostname(); err == nil && h != "" {
 		name += " " + h
 	}

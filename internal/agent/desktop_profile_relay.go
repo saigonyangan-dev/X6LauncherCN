@@ -2,7 +2,7 @@
 
 package agent
 
-// desktopProfileID is Relay Launcher's profile in Desktop's configLibrary.
+// desktopProfileID is X6 启动器（国内版）'s profile in Desktop's configLibrary.
 // The last part is "relay1" in hex, not "magpie".
 const desktopProfileID = "00000000-0000-4000-8000-72656c617931"
 
