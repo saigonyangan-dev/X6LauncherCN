@@ -1080,7 +1080,6 @@ func store(f file) error {
 	if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
 		return err
 	}
-	_ = os.Chmod(filepath.Dir(p), 0o700)
 	// a group as it was read has the models its patterns matched then
 	// among its members: they are found again each time, never written
 	f.Groups = slices.Clone(f.Groups)
