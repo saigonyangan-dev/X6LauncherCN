@@ -258,6 +258,7 @@ html.relay-on[data-theme="dark"] .rh-row:hover .rh-go.quiet { border-color: rgba
 .rh-card-login h1 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
 .rh-card-login p { color: var(--quiet); font-size: 13px; margin: 0 0 24px; text-wrap: balance; }
 .rh-card-login .rh-live { display: block; text-align: left; padding: 0; margin: -8px 0 16px; }
+.rh-cnlogin .rh-live { margin: 12px 0 0; }
 .rh-field { font-size: 12px; color: var(--faint); margin: 0 0 8px; text-align: left; }
 .rh-card-login .rh-seg { display: flex; }
 .rh-card-login .rh-seg label { flex: 1; justify-content: center; }
@@ -266,13 +267,31 @@ html.relay-on[data-theme="dark"] .rh-row:hover .rh-go.quiet { border-color: rgba
 .rh-cnlogin .rh-seg { display: flex; margin: 0 0 16px; }
 .rh-cnlogin .rh-seg label { flex: 1; justify-content: center; }
 .rh-input { display: block; width: 100%; box-sizing: border-box; height: 40px; margin: 0 0 12px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--glass-hi); color: inherit; font: inherit; }
-.rh-cnrow { display: flex; gap: 8px; align-items: center; }
+.rh-cnrow { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; }
 .rh-cnrow .rh-input { flex: 1; margin: 0; }
 .rh-cnrow .rh-go { width: auto; margin: 0; height: 40px; padding: 0 12px; }
 .rh-captcha { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
 .rh-captcha img { max-width: 100%; border-radius: 8px; background: #fff; }
-#cnImage { cursor: crosshair; width: 300px; height: 220px; object-fit: fill; }
-#cnThumb { height: 36px; width: auto; align-self: flex-start; }
+.rh-captcha-stage {
+  position: relative; width: 300px; max-width: 100%; align-self: flex-start;
+  cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+#cnImage {
+  display: block; cursor: crosshair; width: 300px; max-width: 100%; height: 220px;
+  object-fit: fill; -webkit-user-drag: none; user-drag: none;
+}
+.rh-captcha-stage #cnImage { width: 100%; height: auto; aspect-ratio: 300 / 220; }
+.rh-captcha-mark {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; background: #1c1917; color: #fff; font-size: 12px; font-weight: 700;
+  line-height: 22px; text-align: center; pointer-events: none;
+  box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, .35);
+}
+.rh-captcha-bar { display: flex; align-items: center; gap: 10px; }
+.rh-captcha-bar .rh-go { width: auto; margin: 0; height: 32px; }
+.rh-captcha-ok { color: var(--ok); font-size: 12px; }
+#cnThumb { height: 36px; width: auto; align-self: flex-start; -webkit-user-drag: none; }
 /* A login out in the browser: one small line to open it again, copy it, or stop. */
 .rh-waitrow { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .rh-waittext { font-size: 12px; color: var(--faint); }
