@@ -48,7 +48,7 @@ The preset icon is `internal/gui/assets/icons/x6.png`. `build/check-relay-visibl
 The window signs in on the domestic Desktop Client API (`docs/x6-desktop-client-api-v1.md`):
 
 1. `GET /api/v1/settings/public`
-2. SMS: `GET /x6h/challenge`, `POST /x6h/verify` (cookie `x6h`), then `POST /api/v1/auth/sms/send` and `POST /api/v1/auth/sms/login`. Promo and invite fields are not sent.
+2. SMS: `GET /x6h/challenge`, `POST /x6h/verify` (cookie `x6h`), then `POST /api/v1/auth/sms/send` and `POST /api/v1/auth/sms/login`. Promo and invite fields are not sent. The login form draws the puzzle itself: the 300×220 image is not draggable, a press records a numbered mark, coordinates are mapped from the drawn size back to 300×220, and 获取验证码 stays disabled until verify succeeds.
 3. Email: `POST /api/v1/auth/login`, then `POST /api/v1/auth/login/2fa` when the station asks for TOTP.
 4. API key fallback uses public `api_base_url`, or the station's `/v1` when that field is empty.
 5. `POST /api/v1/client/bootstrap` returns the device API key, `base_url`, models, and balance.
