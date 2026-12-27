@@ -663,6 +663,12 @@ func run(args []string) error {
 		gateway.Serves = "tui"
 		return runTUI()
 	}
+	if err := relayLinkGuard(args[0]); err != nil {
+		return err
+	}
+	if err := relayCLIGuard(args[0]); err != nil {
+		return err
+	}
 	// a magpie:// link the system handed over (Windows, Linux): the app
 	// opens it for the user to confirm
 	if strings.HasPrefix(strings.ToLower(args[0]), "magpie:") {
@@ -766,6 +772,9 @@ func run(args []string) error {
 	case "status":
 		return statusCmd(args[1:])
 	case "update":
+		if relayOnlyCLI {
+			return relayUpdateCmd(args)
+		}
 		return updateCmd(args)
 	case "library", "lib":
 		return libraryCmd(args)

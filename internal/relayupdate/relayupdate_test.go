@@ -45,6 +45,29 @@ func TestEmbeddedKeyIsAKey(t *testing.T) {
 	}
 }
 
+func TestDefaultFeedsAreSignedDomesticManifests(t *testing.T) {
+	want := []string{
+		"https://raw.githubusercontent.com/saigonyangan-dev/X6LauncherCN/relay-release/relay/update.json",
+		"https://cdn.jsdelivr.net/gh/saigonyangan-dev/X6LauncherCN@relay-release/relay/update.json",
+	}
+	if len(Feeds) != len(want) {
+		t.Fatalf("Feeds %v", Feeds)
+	}
+	for i, u := range want {
+		if Feeds[i] != u {
+			t.Fatalf("Feeds[%d]=%s want %s", i, Feeds[i], u)
+		}
+	}
+	t.Setenv("RELAY_UPDATE_FEED", "http://127.0.0.1:9/update.json")
+	got := feeds()
+	if len(got) < 1 || got[0] != "http://127.0.0.1:9/update.json" {
+		t.Fatalf("RELAY_UPDATE_FEED override: %v", got)
+	}
+	if got[1] != want[0] {
+		t.Fatalf("override dropped default feeds: %v", got)
+	}
+}
+
 func TestFetchVerifyDownload(t *testing.T) {
 	pk, sk, _ := ed25519.GenerateKey(rand.Reader)
 	pubOverride = pk

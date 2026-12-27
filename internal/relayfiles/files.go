@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/yetone/magpie/internal/settings"
@@ -183,6 +184,9 @@ func Restore(id string) (full bool, err error) {
 	if err := os.Remove(path(id)); err != nil && !os.IsNotExist(err) {
 		return full, err
 	}
+	if err := dropBackups(rec); err != nil {
+		return full, err
+	}
 	return full, nil
 }
 
@@ -212,7 +216,30 @@ func Abort(id string) error {
 			return err
 		}
 	}
-	return os.Remove(path(id))
+	if err := os.Remove(path(id)); err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	return dropBackups(rec)
+}
+
+// dropBackups removes the copies Begin wrote under relay-backups. Only
+// files inside that directory are deleted, so a tampered record cannot
+// name a path elsewhere.
+func dropBackups(rec record) error {
+	root := dir()
+	for _, f := range rec.Files {
+		if f.Backup == "" {
+			continue
+		}
+		rel, err := filepath.Rel(root, f.Backup)
+		if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+			continue
+		}
+		if err := os.Remove(f.Backup); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
+	return nil
 }
 
 // AdoptRename records that oldPath was renamed to newPath after the

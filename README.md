@@ -18,11 +18,11 @@
 go build -tags 'nogui relayonly grpcnotrace' -trimpath -o x6-launcher-cn .
 ```
 
-macOS 的 `.app` 和 `.dmg` 要在 Mac 上用 `sh build/darwin/package-relay.sh` 打包。本机构建的程序没有代码签名。
+macOS 的 `.app` 和 `.dmg` 要在 Mac 上用 `sh build/darwin/package-relay.sh` 打包。本机构建的程序没有代码签名。Windows 安装包和便携包目前也没有代码签名，首次运行时 SmartScreen 可能会警告。请从 [Releases](https://github.com/saigonyangan-dev/X6LauncherCN/releases) 下载 `SHA256SUMS.txt`，用 `Get-FileHash .\\X6LauncherCN-Setup.exe -Algorithm SHA256`（或 `certutil -hashfile X6LauncherCN-Setup.exe SHA256`）核对。
 
-站点默认是 `https://x6.huibuluo.com`。开发站用 `X6_CN_SITE_URL` 覆盖。网关地址以登录后 bootstrap 返回的 `base_url` 为准，不写死。
+站点默认是 `https://x6.huibuluo.com`。开发站用 `X6_CN_SITE_URL` 覆盖，必须是 `https://`；仅本机测试可用 `http://127.0.0.1`、`http://localhost` 或 `http://[::1]`。网关地址以登录后 bootstrap 返回的 `base_url` 为准，不写死，同样要求 https（本机回环除外）。
 
-本版本不读取国际站的更新清单。设置 `RELAY_UPDATE_FEED` 后，才会检查一份已签名的国内更新。
+本版本检查已签名的国内更新清单（`relay-release` 分支上的 `relay/update.json`，以及 jsDelivr 镜像）。`RELAY_UPDATE_FEED` 可以改指向另一份已签名清单。
 
 ## 登录
 
@@ -93,7 +93,7 @@ v0.1.24d 的主窗口。已连接的应用直接打开；已安装的点连接�
 | 日志 | `%LOCALAPPDATA%\x6-launcher-cn\logs` | `~/Library/Logs/x6-launcher-cn` |
 | 网关 | `127.0.0.1:3427` | `127.0.0.1:3427` |
 
-能力规则带签名。校验通过后新规则立即生效，不用重装。程序更新只在设置了 `RELAY_UPDATE_FEED` 时检查。
+能力规则带签名。校验通过后新规则立即生效，不用重装。程序会检查已签名的国内更新清单；校验失败的清单不会安装。
 
 ---
 

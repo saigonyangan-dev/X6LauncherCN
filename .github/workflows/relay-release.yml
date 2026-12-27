@@ -41,6 +41,8 @@ jobs:
       - name: Install NSIS
         run: sudo apt-get update && sudo apt-get install -y nsis zip
       - name: Build the setup and the portable zip
+        env:
+          RELAY_VERSION: ${{ inputs.tag || github.ref_name }}
         run: sh build/windows/package-relay.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -62,6 +64,8 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: Build the app, the disk image and the zip
+        env:
+          RELAY_VERSION: ${{ inputs.tag || github.ref_name }}
         run: sh build/darwin/package-relay.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -88,7 +92,7 @@ jobs:
           ls -l out
           ( cd out && sha256sum * > SHA256SUMS.txt )
           cat out/SHA256SUMS.txt
-          printf 'X6 启动器（国内版） %s\n\nWindows: X6LauncherCN-Setup.exe\nmacOS: X6LauncherCN-macos.dmg\n\nInstalled copies from v0.1.24d on update themselves in the app.\n' "$TAG" > notes.md
+          printf 'X6 启动器（国内版） %s\n\nWindows: X6LauncherCN-Setup.exe\nmacOS: X6LauncherCN-macos.dmg\n\nInstalled copies check the signed domestic manifest at https://raw.githubusercontent.com/saigonyangan-dev/X6LauncherCN/relay-release/relay/update.json (jsDelivr mirror: https://cdn.jsdelivr.net/gh/saigonyangan-dev/X6LauncherCN@relay-release/relay/update.json) and can update themselves in the app after that signature and each file SHA-256 verify.\n\nWindows binaries are not code-signed. SmartScreen may warn on first launch. Download SHA256SUMS.txt from this release and compare, for example: certutil -hashfile X6LauncherCN-Setup.exe SHA256\n\nManual downloads: https://github.com/saigonyangan-dev/X6LauncherCN/releases\n' "$TAG" > notes.md
           # Publishes to the repository this workflow runs in:
           # saigonyangan-dev/X6LauncherCN when that is the GitHub remote.
           gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md --latest

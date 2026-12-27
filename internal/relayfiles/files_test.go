@@ -59,6 +59,45 @@ func TestBackupRestoresByteForByteUnlessSomethingElseChanged(t *testing.T) {
 	if b, _ := os.ReadFile(auth); string(b) != `{"auth_mode":"chatgpt"}` {
 		t.Fatalf("auth changed: %s", b)
 	}
+	left, _ := os.ReadDir(filepath.Join(root, "backups"))
+	for _, e := range left {
+		t.Fatalf("backup left after restore: %s", e.Name())
+	}
+}
+
+func TestAbortRemovesBackupFiles(t *testing.T) {
+	root := t.TempDir()
+	was := dir
+	dir = func() string { return filepath.Join(root, "backups") }
+	t.Cleanup(func() { dir = was })
+
+	cfg := filepath.Join(root, "config.toml")
+	auth := filepath.Join(root, "auth.json")
+	if err := os.WriteFile(cfg, []byte("model = \"mine\"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(auth, []byte(`{"tokens":"secret"}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Begin("codex", []string{cfg, auth}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(cfg, []byte("model = \"relay\"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := Abort("codex"); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(cfg); string(b) != "model = \"mine\"\n" {
+		t.Fatalf("abort did not restore config: %s", b)
+	}
+	left, err := os.ReadDir(filepath.Join(root, "backups"))
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	for _, e := range left {
+		t.Fatalf("backup left after abort: %s", e.Name())
+	}
 }
 
 func TestAChangedFileIsLeftForKeyRemoval(t *testing.T) {

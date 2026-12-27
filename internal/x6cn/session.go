@@ -193,10 +193,13 @@ func (a *App) UseAPIKey(ctx context.Context, key string) (Status, error) {
 		a.mu.Unlock()
 	}
 	if base == "" {
-		base = SiteURL() + "/v1"
-		if a.client().Site != "" {
-			base = a.client().site() + "/v1"
+		site, err := a.client().resolvedSite()
+		if err != nil {
+			return a.Status(), err
 		}
+		base = site + "/v1"
+	} else if _, err := CheckBaseURL(base); err != nil {
+		return a.Status(), err
 	}
 	s, err := Load(a.dir())
 	if err != nil {

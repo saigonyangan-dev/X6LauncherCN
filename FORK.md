@@ -1,6 +1,6 @@
 # X6 启动器（国内版）
 
-Branded fork of [yetone/magpie](https://github.com/yetone/magpie) (MIT). The customer app signs in to the domestic station at `https://x6.huibuluo.com` and sends model calls to the `base_url` that station returns. `X6_CN_SITE_URL` overrides the station for a development host.
+Branded fork of [yetone/magpie](https://github.com/yetone/magpie) (MIT). The customer app signs in to the domestic station at `https://x6.huibuluo.com` and sends model calls to the `base_url` that station returns. `X6_CN_SITE_URL` overrides the station for a development host. The override and the bootstrap `base_url` must be `https://`, except `http://127.0.0.1`, `http://localhost`, or `http://[::1]` for local tests.
 
 A `relayonly` build keeps its own files in `~/.config/x6-launcher-cn` (and the cache, state and log folders of that name). It does not read or import `~/.config/magpie`. Its gateway listens on `127.0.0.1:3427` unless `X6_LAUNCHER_CN_ADDR` is set. `MAGPIE_ADDR` and `RELAY_LAUNCHER_ADDR` are ignored. The provider id it writes into agents is `x6-launcher-cn`, and the preset id is `x6-cn`, so connecting or disconnecting it does not treat an upstream magpie or the international Relay Launcher as its own. `LICENSE` and the upstream copyright stay. The only place the word magpie is meant to be read is Settings › About: `Built on magpie (MIT), © yetone.`
 
@@ -59,11 +59,11 @@ HTTP 403 with no `reason` is the captcha gate when the message is empty or names
 
 ## Windows package
 
-`sh build/windows/package-relay.sh` cross-compiles the windowed app. It writes `dist/X6LauncherCN-Setup.exe` and `dist/X6LauncherCN-windows-amd64.zip` when `makensis` and `zip` are available. The program file is `X6LauncherCN.exe`. Settings stay in `%USERPROFILE%\.config\x6-launcher-cn`. Publisher is `X6`. The binaries are not signed. Published builds are the GitHub releases of [saigonyangan-dev/X6LauncherCN](https://github.com/saigonyangan-dev/X6LauncherCN/releases). The update manifest written by `cmd/relay-release` names `https://github.com/saigonyangan-dev/X6LauncherCN/releases/download/`.
+`sh build/windows/package-relay.sh` cross-compiles the windowed app. It writes `dist/X6LauncherCN-Setup.exe` and `dist/X6LauncherCN-windows-amd64.zip` when `makensis` and `zip` are available. The program file is `X6LauncherCN.exe`. Settings stay in `%USERPROFILE%\.config\x6-launcher-cn`. Publisher is `X6`. The binaries are not signed; SmartScreen may warn. Compare the download's SHA-256 with `SHA256SUMS.txt` on the GitHub release. Published builds are the GitHub releases of [saigonyangan-dev/X6LauncherCN](https://github.com/saigonyangan-dev/X6LauncherCN/releases). The update manifest written by `cmd/relay-release` names `https://github.com/saigonyangan-dev/X6LauncherCN/releases/download/`. Packaging reads the version from `RELAY_VERSION`, a `relay-v*` tag, or `v0.1.30-relay` when the tree is untagged.
 
 macOS packaging needs a Mac. This Linux environment cannot produce the `.app` or `.dmg`.
 
-This build does not check an international update feed. `RELAY_UPDATE_FEED` can point at a signed domestic manifest.
+This build checks the signed domestic update manifest at `https://raw.githubusercontent.com/saigonyangan-dev/X6LauncherCN/relay-release/relay/update.json` and the jsDelivr mirror `https://cdn.jsdelivr.net/gh/saigonyangan-dev/X6LauncherCN@relay-release/relay/update.json`. `RELAY_UPDATE_FEED` can point at another signed manifest. The CLI `update` command and `serve` remote update never contact upstream magpie.
 
 ## Signed rules
 

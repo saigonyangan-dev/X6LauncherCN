@@ -25,10 +25,19 @@ type Client struct {
 }
 
 func (c *Client) site() string {
-	if c != nil && c.Site != "" {
-		return strings.TrimRight(c.Site, "/")
+	s, err := c.resolvedSite()
+	if err != nil {
+		return ""
 	}
-	return SiteURL()
+	return s
+}
+
+func (c *Client) resolvedSite() (string, error) {
+	raw := SiteURL()
+	if c != nil && c.Site != "" {
+		raw = strings.TrimRight(c.Site, "/")
+	}
+	return CheckOrigin(raw)
 }
 
 func (c *Client) http() *http.Client {
@@ -74,7 +83,11 @@ func (c *Client) do(ctx context.Context, method, path string, body any, token st
 		}
 		rdr = bytes.NewReader(b)
 	}
-	req, err := http.NewRequestWithContext(ctx, method, c.site()+path, rdr)
+	site, err := c.resolvedSite()
+	if err != nil {
+		return 0, nil, nil, err
+	}
+	req, err := http.NewRequestWithContext(ctx, method, site+path, rdr)
 	if err != nil {
 		return 0, nil, nil, err
 	}

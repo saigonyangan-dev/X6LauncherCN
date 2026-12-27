@@ -280,6 +280,9 @@ func LastUpdated(pkg string, since time.Time) (Updated, bool) {
 // as waiting. The plugins updated are loaded again, a reply streaming
 // through the old ones finishing first.
 func CheckUpdates(ctx context.Context) (Updates, error) {
+	if !communityAutoUpdateAllowed() {
+		return Updates{}, nil
+	}
 	var es, gits []Entry
 	var names []string
 	for _, e := range Load().Plugins {

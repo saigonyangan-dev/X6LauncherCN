@@ -12,8 +12,9 @@ if [ "$(uname -s)" != "Darwin" ]; then
   exit 1
 fi
 
-VER=v0.1.30-relay
-SHORT=0.1.30
+VERSION_INFO=$(sh build/relay-version.sh)
+VER=$(printf '%s\n' "$VERSION_INFO" | sed -n '1p')
+SHORT=$(printf '%s\n' "$VERSION_INFO" | sed -n '2p')
 ROOT="$(pwd)"
 WORK="$ROOT/dist/relay-macos"
 APP="$WORK/X6 Launcher CN.app"
@@ -96,7 +97,7 @@ Settings stay in ~/.config/x6-launcher-cn. The log is ~/Library/Logs/x6-launcher
 The gateway listens on 127.0.0.1:3427.
 The window follows the Mac's preferred language: any Chinese (zh-*) is Chinese, and every other language is English. Settings can switch that: Follow system / 简体中文 / 繁體中文 / English.
 relay-rules.json in the app is the signed rules copy shipped with this build. The launcher uses the copy embedded in the binary, then a newer signed copy from GitHub when that file verifies, then the jsDelivr mirror.
-This build does not check an international update feed. Set RELAY_UPDATE_FEED to a signed domestic manifest to offer an update.
+This build checks the signed domestic update manifest. RELAY_UPDATE_FEED can point at another signed manifest.
 Built on magpie (MIT), © yetone.
 
 简体中文
@@ -107,7 +108,7 @@ Built on magpie (MIT), © yetone.
 网关监听 127.0.0.1:3427。
 窗口跟随 Mac 的首选语言：任何中文（zh-*）显示中文，其他语言显示英文。可以在设置里切换：跟随系统 / 简体中文 / 繁體中文 / English。
 应用里的 relay-rules.json 是随此版本附带的已签名规则。启动器使用嵌在程序里的副本，校验通过后使用 GitHub 上更新的签名副本，再使用 jsDelivr 镜像。
-此版本不检查国际站的更新源。设置 RELAY_UPDATE_FEED 后，才会读取一份已签名的国内更新清单。
+此版本检查已签名的国内更新清单。可用 RELAY_UPDATE_FEED 指向另一份已签名清单。
 基于 magpie（MIT），© yetone。
 
 繁體中文
@@ -118,7 +119,7 @@ Built on magpie (MIT), © yetone.
 閘道監聽 127.0.0.1:3427。
 視窗跟隨 Mac 的偏好語言：任何中文（zh-*）顯示中文，其他語言顯示英文。可以在設定裡切換：跟隨系統 / 简体中文 / 繁體中文 / English。
 應用程式裡的 relay-rules.json 是隨此版本附帶的已簽名規則。啟動器使用嵌在程式裡的複本，驗證通過後使用 GitHub 上更新的簽名複本，再使用 jsDelivr 鏡像。
-此版本不檢查國際站的更新來源。設定 RELAY_UPDATE_FEED 後，才會讀取一份已簽名的國內更新清單。
+此版本檢查已簽名的國內更新清單。可用 RELAY_UPDATE_FEED 指向另一份已簽名清單。
 基於 magpie（MIT），© yetone。
 EOF
 
