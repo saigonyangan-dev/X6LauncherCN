@@ -26,7 +26,7 @@ import (
 	"github.com/yetone/magpie/internal/relayupdate"
 )
 
-const downloads = "https://github.com/saigonyangan-dev/magpie/releases/download/"
+const downloads = "https://github.com/saigonyangan-dev/X6LauncherCN/releases/download/"
 
 func main() {
 	key := flag.String("key", "", "ed25519 private key file (64 raw bytes)")

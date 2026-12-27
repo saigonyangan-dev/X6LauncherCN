@@ -89,4 +89,6 @@ jobs:
           ( cd out && sha256sum * > SHA256SUMS.txt )
           cat out/SHA256SUMS.txt
           printf 'X6 启动器（国内版） %s\n\nWindows: X6LauncherCN-Setup.exe\nmacOS: X6LauncherCN-macos.dmg\n\nInstalled copies from v0.1.24d on update themselves in the app.\n' "$TAG" > notes.md
+          # Publishes to the repository this workflow runs in:
+          # saigonyangan-dev/X6LauncherCN when that is the GitHub remote.
           gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md --latest

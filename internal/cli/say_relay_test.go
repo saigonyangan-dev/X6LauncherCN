@@ -21,8 +21,8 @@ func TestRelayHelpDropsMagpie(t *testing.T) {
 }
 
 // Web addresses are where requests really go: the rules feed lives in the
-// saigonyangan-dev/magpie repository, and a log that said
-// .../saigonyangan-dev/X6LauncherCN/... pointed at a 404.
+// saigonyangan-dev/magpie repository, so that address keeps the word magpie.
+// A release download is saigonyangan-dev/X6LauncherCN and is printed as it is.
 func TestRelayKeepsMagpieInURLs(t *testing.T) {
 	const u = "https://raw.githubusercontent.com/saigonyangan-dev/magpie/cursor/relay-launcher-82fa/rules/relay-rules.json"
 	got := rewriteVisible("rules: revision 2026-12-13.1 from primary " + u + "\nmagpie gateway on http://127.0.0.1:3426")
@@ -41,7 +41,7 @@ func TestRelayKeepsMagpieInURLs(t *testing.T) {
 			t.Fatalf("other address kept the name: %s", got)
 		}
 	}
-	const rel = "https://github.com/saigonyangan-dev/magpie/releases/download/relay-v0.1.29/manifest.json"
+	const rel = "https://github.com/saigonyangan-dev/X6LauncherCN/releases/download/relay-v0.1.29/manifest.json"
 	if got := rewriteVisible("update: " + rel); !strings.Contains(got, rel) {
 		t.Fatalf("release address rewritten: %s", got)
 	}

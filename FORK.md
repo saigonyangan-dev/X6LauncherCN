@@ -59,7 +59,7 @@ HTTP 403 with no `reason` is the captcha gate when the message is empty or names
 
 ## Windows package
 
-`sh build/windows/package-relay.sh` cross-compiles the windowed app. It writes `dist/X6LauncherCN-Setup.exe` and `dist/X6LauncherCN-windows-amd64.zip` when `makensis` and `zip` are available. The program file is `X6LauncherCN.exe`. Settings stay in `%USERPROFILE%\.config\x6-launcher-cn`. Publisher is `X6`. The binaries are not signed.
+`sh build/windows/package-relay.sh` cross-compiles the windowed app. It writes `dist/X6LauncherCN-Setup.exe` and `dist/X6LauncherCN-windows-amd64.zip` when `makensis` and `zip` are available. The program file is `X6LauncherCN.exe`. Settings stay in `%USERPROFILE%\.config\x6-launcher-cn`. Publisher is `X6`. The binaries are not signed. Published builds are the GitHub releases of [saigonyangan-dev/X6LauncherCN](https://github.com/saigonyangan-dev/X6LauncherCN/releases). The update manifest written by `cmd/relay-release` names `https://github.com/saigonyangan-dev/X6LauncherCN/releases/download/`.
 
 macOS packaging needs a Mac. This Linux environment cannot produce the `.app` or `.dmg`.
 

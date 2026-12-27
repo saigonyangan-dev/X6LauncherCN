@@ -12,7 +12,7 @@ Sign in once, then click Connect on each app. Requests go through the local gate
 
 ## Build
 
-This repository is the domestic launcher. `sh build/windows/package-relay.sh` writes the Windows installer and zip under `dist/`. The Linux command-line build is:
+This repository is the domestic launcher, [saigonyangan-dev/X6LauncherCN](https://github.com/saigonyangan-dev/X6LauncherCN). Release files are on [Releases](https://github.com/saigonyangan-dev/X6LauncherCN/releases). `sh build/windows/package-relay.sh` writes the Windows installer and zip under `dist/`. The Linux command-line build is:
 
 ```bash
 go build -tags 'nogui relayonly grpcnotrace' -trimpath -o x6-launcher-cn .

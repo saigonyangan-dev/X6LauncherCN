@@ -12,7 +12,7 @@
 
 ## 构建
 
-这个仓库是国内版启动器。Windows 安装包和便携包用 `sh build/windows/package-relay.sh` 生成，产物在 `dist/`。Linux 命令行：
+这个仓库是国内版启动器，地址是 [saigonyangan-dev/X6LauncherCN](https://github.com/saigonyangan-dev/X6LauncherCN)。发行文件在 [Releases](https://github.com/saigonyangan-dev/X6LauncherCN/releases)。Windows 安装包和便携包用 `sh build/windows/package-relay.sh` 生成，产物在 `dist/`。Linux 命令行：
 
 ```bash
 go build -tags 'nogui relayonly grpcnotrace' -trimpath -o x6-launcher-cn .

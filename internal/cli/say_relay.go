@@ -17,14 +17,14 @@ import (
 var magpieWord = lazyre.New(`(?i)magpie`)
 
 // visibleURL is a web address or the name. An address in the
-// saigonyangan-dev/magpie repository (the rules feed, update downloads) is
-// kept as it is: it is where a request really goes, and "X6LauncherCN" in
-// it named a repository that does not exist (deep test 2026-12-13: the log
-// said .../saigonyangan-dev/X6LauncherCN/... while magpie was fetched).
-// Any other address is rewritten as before (help's http://magpie.lan:3425).
+// saigonyangan-dev/magpie repository is the signed rules feed. It is kept
+// as it is: rewriting magpie there would name a file this launcher does
+// not fetch. Release downloads are saigonyangan-dev/X6LauncherCN and do
+// not contain that word. Any other address is rewritten as before
+// (help's http://magpie.lan:3425).
 var visibleURL = lazyre.New(`(?i)https?://[^\s"'<>]+|magpie`)
 
-// keptRepo is the repository whose addresses are printed as they are.
+// keptRepo is the rules repository whose addresses are printed as they are.
 const keptRepo = "saigonyangan-dev/magpie"
 
 func rewriteVisible(s string) string {
