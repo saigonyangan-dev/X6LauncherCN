@@ -208,6 +208,9 @@ func updateFlagsForce(args []string) (rest []string, proxy, mirror string, force
 // updateCmd is `magpie update [check] [--proxy <url>] [--mirror <prefix>]`:
 // the app replaces its bundle, the terminal build its binary.
 func updateCmd(args []string) error {
+	if handled, err := relayUpdateInstead(args); handled {
+		return err
+	}
 	args, proxy, mirror, force, err := updateFlagsForce(args)
 	if err != nil {
 		return err

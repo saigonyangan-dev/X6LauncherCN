@@ -18,11 +18,11 @@ This repository is the domestic launcher, [saigonyangan-dev/X6LauncherCN](https:
 go build -tags 'nogui relayonly grpcnotrace' -trimpath -o x6-launcher-cn .
 ```
 
-The macOS `.app` and `.dmg` have to be packaged on a Mac with `sh build/darwin/package-relay.sh`. A local build is not code-signed.
+The macOS `.app` and `.dmg` have to be packaged on a Mac with `sh build/darwin/package-relay.sh`. A local build is not code-signed. Published Windows binaries are unsigned as well, so SmartScreen may warn. Download `SHA256SUMS.txt` from [Releases](https://github.com/saigonyangan-dev/X6LauncherCN/releases) and compare with `Get-FileHash .\\X6LauncherCN-Setup.exe -Algorithm SHA256` or `certutil -hashfile X6LauncherCN-Setup.exe SHA256`.
 
-The default station is `https://x6.huibuluo.com`. `X6_CN_SITE_URL` overrides it for a development host. The model gateway comes from the `base_url` bootstrap returns.
+The default station is `https://x6.huibuluo.com`. `X6_CN_SITE_URL` overrides it for a development host and must be `https://`, except `http://127.0.0.1`, `http://localhost`, or `http://[::1]` for local tests. The model gateway comes from the `base_url` bootstrap returns, which is checked the same way.
 
-This build does not read the international update manifest. Set `RELAY_UPDATE_FEED` to check a signed domestic manifest.
+This build checks the signed domestic update manifest on the `relay-release` branch (`relay/update.json`, plus the jsDelivr mirror). `RELAY_UPDATE_FEED` can point at another signed manifest.
 
 ## Sign in
 
@@ -93,7 +93,7 @@ When the system language is any `zh-*`, the window is Chinese: `zh-TW`, `zh-HK` 
 | Log | `%LOCALAPPDATA%\x6-launcher-cn\logs` | `~/Library/Logs/x6-launcher-cn` |
 | Gateway | `127.0.0.1:3427` | `127.0.0.1:3427` |
 
-Capability rules are signed. A file that verifies takes effect at once, with no reinstall. The program checks for an update only when `RELAY_UPDATE_FEED` is set.
+Capability rules are signed. A file that verifies takes effect at once, with no reinstall. The program checks the signed domestic update manifest; a manifest that does not verify is not installed.
 
 ---
 

@@ -20,14 +20,27 @@ print(f"WebView2 bootstrapper bytes {len(b)}")
 PY
 cp "$boot" internal/gui/webview2bootstrap.exe
 go run ./build/assetpack internal/gui/assets internal/gui/assets.zip
+VERSION_INFO=$(sh build/relay-version.sh)
+VER=$(printf '%s\n' "$VERSION_INFO" | sed -n '1p')
+SHORT=$(printf '%s\n' "$VERSION_INFO" | sed -n '2p')
+FILEVER=$(printf '%s\n' "$VERSION_INFO" | sed -n '3p')
 CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false \
   -tags relayonly -ldflags="-s -w" -o internal/update/launcher-amd64.com ./internal/update/launcher
 go run github.com/tc-hib/go-winres@v0.3.3 make --in build/windows/winres-relay.json \
-  --arch amd64 --out rsrc --file-version 0.1.30.0 --product-version 0.1.30.0
+  --arch amd64 --out rsrc --file-version "$FILEVER" --product-version "$FILEVER"
 CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -buildvcs=false \
   -tags "production,relayonly,comlauncher,packedassets,grpcnotrace" \
-  -trimpath -ldflags "-s -w -X main.version=v0.1.30-relay -H windowsgui" \
+  -trimpath -ldflags "-s -w -X main.version=$VER -H windowsgui" \
   -o dist/relay/X6LauncherCN.exe .
+python3 - "$VER" << 'PY'
+import sys
+from pathlib import Path
+ver = sys.argv[1].encode()
+blob = Path("dist/relay/X6LauncherCN.exe").read_bytes()
+if ver not in blob:
+    raise SystemExit(f"embedded version {ver.decode()!r} is missing from X6LauncherCN.exe")
+print("embedded version", ver.decode())
+PY
 rm -f rsrc_windows_*.syso
 # X6LauncherCN.com runs the program named in its trailer. Named this way,
 # a terminal's X6LauncherCN resolves to the console helper, which starts
@@ -46,7 +59,7 @@ Double-click X6LauncherCN.exe, or use the Start menu shortcut from the installer
 In a terminal, X6LauncherCN.com beside it runs that program. Settings stay in %USERPROFILE%\.config\x6-launcher-cn.
 Opening X6LauncherCN.exe installs Microsoft Edge WebView2 when it is missing, then opens the window.
 The installer does the same before it copies the program.
-This build does not check an international update feed. Set RELAY_UPDATE_FEED to a signed domestic manifest to offer an update.
+This build checks the signed domestic update manifest. RELAY_UPDATE_FEED can point at another signed manifest. Windows binaries are not code-signed; SmartScreen may warn. Verify the SHA-256 of the download against SHA256SUMS.txt on the GitHub release.
 relay-rules.json is the signed rules copy shipped with this installer. The launcher uses a newer signed copy from GitHub when that file verifies, then from the jsDelivr mirror; every copy must verify, and an older one never replaces newer rules. A failed fetch is retried after 1, 2, 5 and then every 10 minutes, and each fetch is noted in app.log.
 The window follows the Windows display language: any Chinese (zh-*) is Chinese, and every other language is English. Settings can switch that.
 Built on magpie (MIT), © yetone.
@@ -55,7 +68,7 @@ Built on magpie (MIT), © yetone.
 双击 X6LauncherCN.exe，或使用安装程序创建的开始菜单快捷方式。
 在终端中，旁边的 X6LauncherCN.com 会启动这个程序。设置保存在 %USERPROFILE%\.config\x6-launcher-cn。
 打开 X6LauncherCN.exe 时，如果缺少 Microsoft Edge WebView2，会先自动安装再打开窗口。安装程序在复制程序之前也会这样做。
-此版本不检查国际站的更新源。设置 RELAY_UPDATE_FEED 后，才会读取一份已签名的国内更新清单。
+此版本检查已签名的国内更新清单。可用 RELAY_UPDATE_FEED 指向另一份已签名清单。Windows 程序尚未代码签名，SmartScreen 可能会警告。请用 GitHub Release 中的 SHA256SUMS.txt 核对下载文件的 SHA-256。
 relay-rules.json 是随安装程序附带的已签名规则。启动器会在校验通过后使用 GitHub 上更新的签名副本，其次是 jsDelivr 镜像；每一份都必须验签通过，较旧的副本不会覆盖较新的规则。拉取失败会在 1、2、5 分钟后及之后每 10 分钟重试，每次拉取结果写入 app.log。
 窗口跟随 Windows 显示语言：任何中文（zh-*）显示中文，其他语言显示英文。可以在设置里切换。
 基于 magpie（MIT），© yetone。
@@ -64,7 +77,7 @@ relay-rules.json 是随安装程序附带的已签名规则。启动器会在校
 按兩下 X6LauncherCN.exe，或使用安裝程式建立的開始功能表捷徑。
 在終端機中，旁邊的 X6LauncherCN.com 會啟動這個程式。設定保存在 %USERPROFILE%\.config\x6-launcher-cn。
 打開 X6LauncherCN.exe 時，如果缺少 Microsoft Edge WebView2，會先自動安裝再打開視窗。安裝程式在複製程式之前也會這樣做。
-此版本不檢查國際站的更新來源。設定 RELAY_UPDATE_FEED 後，才會讀取一份已簽名的國內更新清單。
+此版本檢查已簽名的國內更新清單。可用 RELAY_UPDATE_FEED 指向另一份已簽名清單。Windows 程式尚未程式碼簽名，SmartScreen 可能會警告。請用 GitHub Release 中的 SHA256SUMS.txt 核對下載檔案的 SHA-256。
 relay-rules.json 是隨安裝程式附帶的已簽名規則。啟動器會在驗證通過後使用 GitHub 上更新的簽名複本，其次是 jsDelivr 鏡像；每一份都必須驗證通過，較舊的複本不會覆蓋較新的規則。拉取失敗會在 1、2、5 分鐘後及之後每 10 分鐘重試，每次拉取結果寫入 app.log。
 視窗跟隨 Windows 顯示語言：任何中文（zh-*）顯示中文，其他語言顯示英文。可以在設定裡切換。
 基於 magpie（MIT），© yetone。

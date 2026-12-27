@@ -45,6 +45,9 @@ var serveLatest = update.Latest
 // that couldn't tell its own program, which wouldn't restart.
 func serveUpdateAsked(follow *serveFollow) func(want string) provider.RemoteUpdate {
 	return func(want string) provider.RemoteUpdate {
+		if relayServeUpdateRefuse() {
+			return provider.RemoteUpdate{State: "unsupported", Why: "domestic"}
+		}
 		switch {
 		case !update.Released(version):
 			return provider.RemoteUpdate{State: "unsupported", Why: "source"}

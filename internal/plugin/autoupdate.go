@@ -31,6 +31,9 @@ const (
 // default: the community's npm packages update by themselves, anyone
 // else's, or one from a git repository, waits for the reader.
 func AutoUpdates(e Entry) bool {
+	if !communityAutoUpdateAllowed() {
+		return false
+	}
 	if e.Off || IsPath(e.Spec) || Pinned(e.Spec) {
 		return false
 	}

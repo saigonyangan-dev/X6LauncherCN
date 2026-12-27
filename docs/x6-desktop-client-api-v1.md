@@ -8,7 +8,7 @@ date: 2026-12-24
 
 - 版本：v1（对应服务端分支 x6-console，sub2api v0.2.32 + X6 改动）
 - 读者：桌面客户端（x6-desktop 等）开发者
-- 状态：开发站可联调；生产地址待定
+- 状态：开发站可联调；生产地址 `https://x6.huibuluo.com`
 
 > 本文所有字段名、错误码均取自服务端代码。示例里的数值（价格、余额、时间、token）只是示意，字段与结构与真实响应一致。
 
@@ -67,7 +67,7 @@ date: 2026-12-24
 | 环境 | 站点 | 管理接口前缀 | OpenAI 兼容网关 |
 |---|---|---|---|
 | 开发 | `https://test.huibuluo.com` | `https://test.huibuluo.com/api/v1` | `https://test.huibuluo.com/v1` |
-| 生产 | 待定（预计 `https://x6.huibuluo.com`） | `<站点>/api/v1` | `<站点>/v1` |
+| 生产 | `https://x6.huibuluo.com` | `https://x6.huibuluo.com/api/v1` | `https://x6.huibuluo.com/v1` |
 
 - 开发站已实测（2026-12-24）：bootstrap、同设备复用、models、devices、logout 后 404 再 bootstrap 换新 Key、用返回的 Key 调 `zhipu/glm-5.3-discount` 均正常。
 - 模型 id 带厂商前缀（如 `zhipu/glm-5.4-discount`），直接原样传给 `model` 字段。

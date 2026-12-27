@@ -50,12 +50,19 @@ func pub() ed25519.PublicKey {
 	return ed25519.PublicKey(releasePub)
 }
 
-// Feeds are where the manifest is read, in order. The first one that
-// answers with a manifest whose signature verifies wins. The domestic
-// build ships with no feed: the international Relay Launcher manifests
-// would offer that app's installer. RELAY_UPDATE_FEED puts one address
-// in front (testing against a local server, or a later domestic feed).
-var Feeds = []string{}
+// SetPubForTest replaces the embedded release public key. Tests restore
+// it with SetPubForTest(nil).
+func SetPubForTest(k ed25519.PublicKey) { pubOverride = k }
+
+// Feeds are where the signed domestic manifest is read, in order. The
+// first one that answers with a manifest whose signature verifies wins.
+// RELAY_UPDATE_FEED puts one address in front (testing against a local
+// server). The files live on the relay-release branch at relay/update.json,
+// matching cmd/relay-release's default -out path.
+var Feeds = []string{
+	"https://raw.githubusercontent.com/saigonyangan-dev/X6LauncherCN/relay-release/relay/update.json",
+	"https://cdn.jsdelivr.net/gh/saigonyangan-dev/X6LauncherCN@relay-release/relay/update.json",
+}
 
 // Schema is the manifest format this build reads.
 const Schema = 1

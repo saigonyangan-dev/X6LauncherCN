@@ -13,6 +13,11 @@ import (
 var ApplyKey = applyKey
 
 func applyKey(apiKey, baseURL string, models []Model) (int, error) {
+	checked, err := CheckBaseURL(baseURL)
+	if err != nil {
+		return 0, err
+	}
+	baseURL = checked
 	p, err := provider.FromPreset("x6-cn")
 	if err != nil {
 		return 0, err

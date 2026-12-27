@@ -1077,7 +1077,7 @@ func Routings() ([]string, error) {
 // file cut short.
 func store(f file) error {
 	p := Path()
-	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
 		return err
 	}
 	// a group as it was read has the models its patterns matched then
